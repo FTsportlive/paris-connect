@@ -396,3 +396,462 @@ restoreTracks();
 render();
 </script>
 </body></html>
+<div class="welcome"><div class="eyebrow">🇫🇷 LE RENDEZ-VOUS DES GENS D'ICI</div><h1>Paris, c'est nous.<br>Et ça se passe ici.</h1><p>Un espace pour les Parisiens : discuter, suivre le PSG, partager ses bons plans, découvrir des sites et se retrouver en vocal.</p><button class="primary" onclick="switchRoom('general')">Rejoindre la discussion →</button> <button class="secondary" onclick="switchRoom('sites')">Découvrir les sites</button></div>
+ <div class="paris-banner"><strong>🔴🔵 FIER D’ÊTRE PARISIEN · PARIS EST MAGIQUE</strong><div>Notre ville, nos couleurs, notre passion.</div></div>
+ <div class="ticker"><span class="ticker-label">PARIS INFO</span><div class="ticker-track"><span class="ticker-text">🗼 Les Parisiens se retrouvent ici · 🔴🔵 Toute l'actu du PSG dans #actu-psg · 🌐 FTLive est le site à découvrir dans #nouveaux-sites · 🎙️ Rejoins les salons vocaux ·</span></div></div>
+ <div class="section-head"><h2>✨ Les espaces de la communauté</h2><span class="muted">Choisis ton salon</span></div>
+ <div class="tiles">
+ <div class="tile"><div class="big">💬</div><strong>Discussions générales</strong><p>Rencontre les autres membres et parle de tout.</p></div>
+ <div class="tile"><div class="big">⚽</div><strong>Passion PSG</strong><p>News, matchs, transferts et supporters.</p></div>
+ <div class="tile"><div class="big">🗼</div><strong>Vie parisienne</strong><p>Quartiers, sorties, événements et adresses.</p></div>
+ <div class="tile"><div class="big">🌐</div><strong>Nouveaux sites</strong><p>Découvre FTLive et les projets du web.</p></div>
+ <div class="tile"><div class="big">🎙️</div><strong>Salons vocaux</strong><p>Retrouve les membres pour discuter en direct.</p></div>
+ <div class="tile"><div class="big">🖥️</div><strong>Partage d'écran</strong><p>Présente un site ou partage une fenêtre.</p></div></div>
+ <div class="section-head"><h2>🌐 Site à la une</h2><span class="muted">Mis en avant par la communauté</span></div>
+ <div class="site-card"><div class="site-logo">FT</div><div style="flex:1"><strong>FTLive</strong><a href="https://ftsportive.github.io/FTlive/" target="_blank" rel="noopener">https://ftsportive.github.io/FTlive/</a><p class="muted">Le site principal du salon #nouveaux-sites</p></div><a class="primary" href="https://ftsportive.github.io/FTlive/" target="_blank" rel="noopener">Visiter ↗</a></div>
+ <div class="section-head"><h2>🔊 Rejoindre un vocal</h2></div>
+ <div class="tiles">
+ <div class="tile"><strong>🔊 Place de la République</strong><p>Discussions libres</p><button class="secondary" onclick="switchRoom('vocalgeneral')">Rejoindre</button></div>
+ <div class="tile"><strong>🎙️ Le virage Auteuil</strong><p>Entre supporters</p><button class="secondary" onclick="switchRoom('vocalpsg')">Rejoindre</button></div>
+ <div class="tile"><strong>☕ Café du coin</strong><p>Chill et rencontres</p><button class="secondary" onclick="switchRoom('vocalchill')">Rejoindre</button></div>
+ </div>`;
+ return;
+ }
+ if(active.startsWith("vocal")){
+ c.innerHTML=`<div class="chat-intro"><h2>${info[0]}</h2><div class="muted">${info[1]}</div></div>
+ <div class="voice-card">
+ <div style="font-size:35px">🎙️</div>
+ <h2>Le salon vient d'ouvrir</h2>
+ <p class="muted">Aucun membre n'est présent pour le moment. Active ton micro pour tester ton matériel sur cet appareil.</p>
+ <div class="voice-users"><span class="muted">Personne dans ce vocal pour le moment.</span></div>
+ <div class="modal-actions">
+ <button class="primary" id="micBtn">🎤 Activer mon micro</button>
+ <button class="secondary" id="screenBtn">🖥️ Partager mon écran</button>
+ </div>
+ <p id="voiceStatus" class="muted">Tu n'es pas connecté au vocal.</p>
+ <video id="screenPreview" autoplay muted playsinline style="display:none;width:100%;border-radius:10px;margin-top:12px"></video>
+ </div>
+ <div class="voice-card"><strong>📜 Règles de ce vocal</strong><p class="muted">${vocalRules[active]}</p></div>
+ <div class="voice-card">
+ <strong>💬 Messages du vocal</strong>
+ <div class="messages" id="voiceMessages" style="max-height:260px;min-height:45px;margin:12px 0">
+ ${(messages[active]||[]).map((m,i)=>messageHTML(m,"user",i,active)).join("")||'<p class="muted">Aucun message pour le moment.</p>'}
+ </div>
+ <form class="composer" id="voiceComposer">
+ <input id="voiceMessageInput" maxlength="700" autocomplete="off" placeholder="Écrire dans ce vocal..." aria-label="Message dans le vocal">
+ <button class="primary" type="submit">Envoyer</button>
+ </form>
+ </div>`;
+ document.querySelectorAll("[data-delete-message]").forEach(btn=>btn.addEventListener("click",()=>{
+ const room=btn.dataset.room,index=Number(btn.dataset.index),kind=btn.dataset.kind;
+ if(kind==="seed"){
+ (seedMessages[room]||[]).splice(index,1);
+ localStorage.setItem("pc_seed_messages",JSON.stringify(seedMessages));
+ }else{
+ (messages[room]||[]).splice(index,1);
+ localStorage.setItem("pc_messages",JSON.stringify(messages));
+ }
+ render();
+ toast("Message supprimé.");
+ }));
+ document.getElementById("voiceComposer").onsubmit=e=>{
+ e.preventDefault();
+ let input=document.getElementById("voiceMessageInput"),value=input.value.trim();
+ if(!value)return;
+ let pseudo=sessionStorage.getItem("pc_pseudo")||"Membre";
+ let now=new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
+ (messages[active]??=[]).push([pseudo,pseudo.charAt(0).toUpperCase(),value,now]);
+ localStorage.setItem("pc_messages",JSON.stringify(messages));
+ render();
+ };
+ document.getElementById("micBtn").onclick=async()=>{
+ try{
+ let stream=await navigator.mediaDevices.getUserMedia({audio:true});
+ window.pcMic=stream;
+ document.getElementById("voiceStatus").textContent="Micro local activé. La conversation avec les autres membres sera disponible après connexion du serveur vocal.";
+ toast("Micro autorisé sur cet appareil.");
+ }catch(e){toast("Accès au micro refusé ou indisponible.");}
+ };
+ document.getElementById("screenBtn").onclick=async()=>{
+ try{
+ let s=await navigator.mediaDevices.getDisplayMedia({video:true,audio:true});
+ window.pcScreen=s;
+ let v=document.getElementById("screenPreview");
+ v.srcObject=s;
+ v.style.display="block";
+ document.getElementById("voiceStatus").textContent="Partage d'écran local actif (aperçu sur cet appareil).";
+ s.getVideoTracks()[0].addEventListener("ended",()=>{
+ v.style.display="none";
+ document.getElementById("voiceStatus").textContent="Partage d'écran arrêté.";
+ });
+ }catch(e){toast("Partage d'écran annulé ou non disponible.");}
+ };
+ return;
+ } let all=[...(seedMessages[active]||[]).map((m,i)=>({data:m,kind:"seed",index:i})),...(messages[active]||[]).map((m,i)=>({data:m,kind:"user",index:i}))];
+
+ c.innerHTML=`<div class="chat-layout">
+ <div class="chat-intro">
+ <h2>${info[0]}</h2>
+ <div class="muted">${info[1]} · Sois sympa, respecte les autres et profite !</div>
+ </div>
+ <div class="messages" id="messages">
+ ${all.map(item=>messageHTML(item.data,item.kind,item.index,active)).join("")}
+ </div>
+ <form class="composer" id="composer">
+ <span>＋</span>
+ <input id="messageInput" maxlength="700" autocomplete="off" placeholder="Écrire dans #${active}..." aria-label="Ton message">
+ <button class="primary" type="submit">Envoyer</button>
+ </form>
+ </div>`;
+
+ document.getElementById("composer").onsubmit=e=>{
+  e.preventDefault();
+  let input=document.getElementById("messageInput");
+  let value=input.value.trim();
+  if(!value)return;
+  let now=new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
+  let pseudo=sessionStorage.getItem("pc_pseudo")||"Membre";
+  (messages[active]??=[]).push([pseudo,pseudo.charAt(0).toUpperCase(),value,now]);
+  localStorage.setItem("pc_messages",JSON.stringify(messages));
+  render();
+  document.getElementById("messageInput").focus();
+ };
+
+ document.querySelectorAll("[data-delete-message]").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+   const room=btn.dataset.room;
+   const index=Number(btn.dataset.index);
+   const kind=btn.dataset.kind;
+
+   if(kind==="seed"){
+    (seedMessages[room]||[]).splice(index,1);
+    localStorage.setItem("pc_seed_messages",JSON.stringify(seedMessages));
+   }else{
+    (messages[room]||[]).splice(index,1);
+    localStorage.setItem("pc_messages",JSON.stringify(messages));
+   }
+
+   render();
+   toast("Message supprimé.");
+  });
+ });
+}
+
+function messageHTML(m,kind,index,room){
+ let colors={
+  "M":"#4b83ff",
+  "S":"#a34e7d",
+  "A":"#398b83",
+  "L":"#bd8745",
+  "FT":"#ed334d",
+  "✦":"#ed334d",
+  "P":"#477cff"
+ };
+
+ return `<div class="message">
+ <div class="avatar" style="background:${colors[m[1]]||"#536987"}">${escapeHTML(m[1])}</div>
+ <div>
+ <div class="msg-meta">
+ ${escapeHTML(m[0])}
+ <time>${escapeHTML(m[3]||"")}</time>
+ <button type="button"
+ data-delete-message
+ data-room="${room}"
+ data-kind="${kind}"
+ data-index="${index}">
+ Supprimer
+ </button>
+ </div>
+ <div class="msg-text">${escapeHTML(m[2])}</div>
+ </div>
+ </div>`;
+}
+
+function switchRoom(r){
+ active=r;
+ render();
+ document.getElementById("sidebar").classList.remove("open");
+}
+
+document.querySelectorAll(".channel").forEach(b=>{
+ b.addEventListener("click",()=>switchRoom(b.dataset.room));
+});
+
+document.getElementById("menuBtn").onclick=()=>{
+ document.getElementById("sidebar").classList.toggle("open");
+};
+
+
+// MODALE
+function openModal(title,body){
+ document.getElementById("modalBody").innerHTML=`<h2>${title}</h2>${body}`;
+ document.getElementById("modalBackdrop").style.display="grid";
+}
+
+document.getElementById("closeModal").onclick=()=>{
+ document.getElementById("modalBackdrop").style.display="none";
+};
+
+
+// ADMINISTRATION
+const ADMIN_DEMO_PASSWORD="PSG";
+const ADMIN_LOG_KEY="pc_admin_connection_log";
+const ADMIN_ACTIVITY_KEY="pc_admin_activity_log";
+
+function adminRead(key){
+ try{return JSON.parse(localStorage.getItem(key)||"[]")}
+ catch(e){return []}
+}
+
+function adminDate(v){
+ const d=new Date(v);
+ return isNaN(d)?"Date inconnue":d.toLocaleString("fr-FR");
+}
+
+function recordSiteEntry(pseudo){
+ const now=new Date().toISOString();
+ const rows=adminRead(ADMIN_LOG_KEY);
+
+ rows.unshift({pseudo,timestamp:now});
+
+ localStorage.setItem(
+  ADMIN_LOG_KEY,
+  JSON.stringify(rows.slice(0,1000))
+ );
+
+ const acts=adminRead(ADMIN_ACTIVITY_KEY);
+ acts.unshift({
+  type:"Connexion au site",
+  pseudo,
+  timestamp:now
+ });
+
+ localStorage.setItem(
+  ADMIN_ACTIVITY_KEY,
+  JSON.stringify(acts.slice(0,1500))
+ );
+}
+
+function adminTab(tab){
+ const rows=adminRead(ADMIN_LOG_KEY);
+ const acts=adminRead(ADMIN_ACTIVITY_KEY);
+ const names=[...new Set(rows.map(x=>x.pseudo))];
+
+ const content=document.getElementById("adminContent");
+
+ if(tab==="overview"){
+  content.innerHTML=`
+  <h3>Vue d'ensemble</h3>
+  <p>Connexions : ${rows.length}</p>
+  <p>Pseudos différents : ${names.length}</p>
+  <p>Événements : ${acts.length}</p>`;
+ }
+
+ if(tab==="connections"){
+  content.innerHTML=`
+  <h3>Historique des connexions</h3>
+  ${rows.map(x=>`
+   <p>${escapeHTML(x.pseudo)} — ${escapeHTML(adminDate(x.timestamp))}</p>
+  `).join("")}`;
+ }
+
+ if(tab==="members"){
+  content.innerHTML=`
+  <h3>Pseudos enregistrés</h3>
+  ${names.map(n=>`<p>${escapeHTML(n)}</p>`).join("")}`;
+ }
+
+ if(tab==="activity"){
+  content.innerHTML=`
+  <h3>Journal d'activité</h3>
+  ${acts.map(x=>`
+   <p>${escapeHTML(x.type)} — ${escapeHTML(x.pseudo)} — ${escapeHTML(adminDate(x.timestamp))}</p>
+  `).join("")}`;
+ }
+}
+
+document.getElementById("adminOpen").onclick=()=>{
+ document.getElementById("adminOverlay").style.display="block";
+ document.getElementById("adminLogin").style.display="block";
+ document.getElementById("adminDashboard").style.display="none";
+};
+
+document.getElementById("cancelAdmin").onclick=()=>{
+ document.getElementById("adminOverlay").style.display="none";
+};
+
+document.getElementById("closeAdmin").onclick=()=>{
+ document.getElementById("adminOverlay").style.display="none";
+};
+
+document.getElementById("adminLogout").onclick=()=>{
+ document.getElementById("adminLogin").style.display="block";
+ document.getElementById("adminDashboard").style.display="none";
+};
+
+document.getElementById("adminLoginForm").onsubmit=e=>{
+ e.preventDefault();
+
+ if(document.getElementById("adminPassword").value!==ADMIN_DEMO_PASSWORD){
+  document.getElementById("adminError").textContent="Mot de passe incorrect.";
+  return;
+ }
+
+ document.getElementById("adminLogin").style.display="none";
+ document.getElementById("adminDashboard").style.display="block";
+ adminTab("overview");
+};
+
+document.querySelectorAll(".admin-tab").forEach(b=>{
+ b.onclick=()=>adminTab(b.dataset.adminTab);
+});
+
+
+// CONNEXION PAR PSEUDO
+const loginOverlay=document.getElementById("loginOverlay");
+const appShell=document.getElementById("appShell");
+const loginForm=document.getElementById("loginForm");
+
+loginForm.addEventListener("submit",event=>{
+ event.preventDefault();
+
+ const pseudo=document.getElementById("loginPseudo").value.trim();
+
+ if(!/^[\p{L}\p{N}_-]{2,20}$/u.test(pseudo)){
+  document.getElementById("loginError").textContent=
+  "Utilise 2 à 20 caractères : lettres, chiffres, _ ou -.";
+  return;
+ }
+
+ recordSiteEntry(pseudo);
+
+ sessionStorage.setItem("pc_pseudo",pseudo);
+
+ document.getElementById("profilePseudo").textContent=pseudo;
+ document.querySelector(".profile .avatar").textContent=pseudo.charAt(0).toUpperCase();
+
+ loginOverlay.style.display="none";
+ appShell.style.display="block";
+ render();
+});
+
+
+// RETROUVER LA SESSION
+const savedPseudo=sessionStorage.getItem("pc_pseudo");
+
+if(savedPseudo){
+ document.getElementById("profilePseudo").textContent=savedPseudo;
+ document.querySelector(".profile .avatar").textContent=savedPseudo.charAt(0).toUpperCase();
+ loginOverlay.style.display="none";
+ appShell.style.display="block";
+}
+
+
+// DÉCONNEXION
+document.getElementById("logoutBtn").onclick=()=>{
+ sessionStorage.removeItem("pc_pseudo");
+ location.reload();
+};
+
+
+// PARAMÈTRES
+const prefKey="pc_visual_preferences_v1";
+
+let prefs={};
+
+try{
+ prefs=JSON.parse(localStorage.getItem(prefKey)||"{}");
+}catch(e){
+ prefs={};
+}
+
+document.getElementById("settingsBtn").onclick=()=>{
+ document.getElementById("settingsOverlay").style.display="block";
+};
+
+document.getElementById("closeSettings").onclick=()=>{
+ document.getElementById("settingsOverlay").style.display="none";
+};
+
+
+// THÈMES
+document.getElementById("themeParis").onclick=()=>{
+ document.body.dataset.theme="paris";
+ localStorage.setItem(prefKey,JSON.stringify({...prefs,theme:"paris"}));
+ toast("Thème Parisien activé.");
+};
+
+document.getElementById("themeUltra").onclick=()=>{
+ document.body.dataset.theme="ultra";
+ localStorage.setItem(prefKey,JSON.stringify({...prefs,theme:"ultra"}));
+ toast("Thème Ultra Parisien activé.");
+};
+
+
+// FOND PERSONNALISÉ
+document.getElementById("wallpaperInput").onchange=e=>{
+ const file=e.target.files[0];
+ if(!file)return;
+
+ const reader=new FileReader();
+
+ reader.onload=()=>{
+  document.body.style.backgroundImage=`url("${reader.result}")`;
+  document.body.style.backgroundSize="cover";
+  document.body.style.backgroundPosition="center";
+  toast("Fond personnalisé appliqué.");
+ };
+
+ reader.readAsDataURL(file);
+};
+
+
+// MUSIQUE PERSONNELLE
+let audioFiles=[];
+let currentAudioUrl="";
+
+const audioPlayer=new Audio();
+audioPlayer.loop=false;
+
+document.getElementById("musicInput").onchange=e=>{
+ audioFiles=Array.from(e.target.files||[]);
+
+ const playlist=document.getElementById("playlist");
+ playlist.innerHTML="";
+
+ audioFiles.forEach((file,index)=>{
+  const button=document.createElement("button");
+  button.type="button";
+  button.textContent="▶ "+file.name;
+
+  button.onclick=()=>{
+   if(currentAudioUrl)URL.revokeObjectURL(currentAudioUrl);
+
+   currentAudioUrl=URL.createObjectURL(file);
+   audioPlayer.src=currentAudioUrl;
+   audioPlayer.play().catch(()=>toast("Clique pour autoriser la lecture."));
+  };
+
+  playlist.appendChild(button);
+ });
+};
+
+
+// VOLUME
+document.getElementById("musicVolume").oninput=e=>{
+ audioPlayer.volume=Number(e.target.value);
+};
+
+
+// RESTAURATION DU THÈME
+document.body.dataset.theme=prefs.theme||"paris";
+
+
+// AFFICHAGE INITIAL
+if(sessionStorage.getItem("pc_pseudo")){
+ render();
+}
+
+</script>
+</body>
+</html>
