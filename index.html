@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -65,9 +66,35 @@ main{min-width:0;display:flex;flex-direction:column;height:100vh}
 .psg-minute{color:#ff8c9a;font-weight:900;min-width:30px}
 .psg-note{font-size:10px;color:#8fa1bd;line-height:1.45;margin:10px 0 0}
 
+/* Connexion par pseudo */
+.login-overlay{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 20% 10%,#20345a 0,transparent 38%),#080d18}
+.login-box{width:min(440px,100%);background:#131e33;border:1px solid #34466b;border-radius:20px;padding:30px;box-shadow:0 25px 90px #000b}
+.login-mark{display:flex;align-items:center;gap:12px;margin-bottom:8px}.login-mark .logo{flex:none}
+.login-box h1{font-size:25px;margin:0}.login-box p{color:#9baac2;font-size:13px;margin:8px 0 22px}
+.login-box label{display:block;font-size:12px;font-weight:800;color:#dce6f6;margin:0 0 7px}
+.login-box input{width:100%;padding:13px 14px;border-radius:10px;border:1px solid #34466b;background:#0d1424;color:white;outline:none}
+.login-box input:focus{border-color:#477cff}.login-box button{width:100%;margin-top:13px}
+.login-error{display:none;margin-top:12px;padding:10px;border-radius:9px;background:#3b1b2b;color:#ff9baa;font-size:12px}
+.login-help{font-size:11px!important;margin:15px 0 0!important}
+#appShell{display:none}
 </style>
 </head>
 <body>
+
+<!-- ÉCRAN DE CONNEXION -->
+<div class="login-overlay" id="loginOverlay">
+ <form class="login-box" id="loginForm">
+  <div class="login-mark"><div class="logo">✦</div><div><h1>PARIS CONNECT</h1><div class="muted">LA COMMUNAUTÉ PARISIENNE</div></div></div>
+  <p>Entre avec ton pseudo pour rejoindre les salons publics de la communauté.</p>
+  <label for="loginPseudo">Ton pseudo</label>
+  <input id="loginPseudo" maxlength="20" autocomplete="nickname" placeholder="Ex. Parisien75" required>
+  <button class="primary" type="submit">Entrer sur PARIS CONNECT →</button>
+  <div class="login-error" id="loginError"></div>
+  <p class="login-help">Pas besoin d'adresse e-mail. Les salons publics sont visibles après connexion.</p>
+ </form>
+</div>
+
+<div id="appShell">
 <div class="app">
 <aside class="sidebar" id="sidebar">
   <div class="brand"><div class="logo">✦</div><div><strong>PARIS CONNECT</strong><small>LA COMMUNAUTÉ PARISIENNE</small></div></div>
@@ -91,8 +118,9 @@ main{min-width:0;display:flex;flex-direction:column;height:100vh}
     <button class="channel" data-room="vocalpsg"><span class="ico">🎙️</span> Le virage Auteuil</button>
     <button class="channel" data-room="vocalchill"><span class="ico">☕</span> Café du coin</button>
   </nav>
-  <div class="sidebar-bottom"><div class="profile"><div class="avatar">P</div><div><b>Parisien invité</b><small><span class="online-dot"></span>En ligne · Démo locale</small></div><span style="margin-left:auto">⚙️</span></div></div>
+  <div class="sidebar-bottom"><div class="profile"><div class="avatar">P</div><div><b id="profilePseudo">Membre</b><small><span class="online-dot"></span>En ligne · Démo locale</small></div><span style="margin-left:auto">⚙️</span></div></div>
 </aside>
+
 <main>
 <header class="topbar">
   <div style="display:flex;align-items:center;gap:12px"><button class="icon-btn mobile-menu" id="menuBtn">☰</button><div class="channel-heading" id="heading">🏙️ Accueil <span>Bienvenue chez toi</span></div></div>
@@ -100,6 +128,7 @@ main{min-width:0;display:flex;flex-direction:column;height:100vh}
 </header>
 <section class="content" id="content"></section>
 </main>
+
 <aside class="rightbar">
   <h3>📍 À LA UNE À PARIS</h3>
   <div class="ticker" aria-label="Fil d'actualités défilant"><span class="ticker-label">À LA UNE</span><div class="ticker-track"><span class="ticker-text">🔴 PARIS CONNECT · Prochain match : PSG – Paris FC, samedi 12 décembre à 17h15 · ⚽ Les compositions et événements du match seront affichés ici · 🗼 Partage tes bons plans parisiens · 🌐 Découvre les sites de la communauté ·</span></div></div>
@@ -130,11 +159,28 @@ main{min-width:0;display:flex;flex-direction:column;height:100vh}
   <p class="muted" style="margin-top:18px">Aperçu de démonstration · membres fictifs</p>
 </aside>
 </div>
+</div>
+
 <div class="modal-backdrop" id="modalBackdrop"><div class="modal"><button class="close" id="closeModal">×</button><div id="modalBody"></div></div></div>
 <div class="toast" id="toast"></div>
+
 <script>
 const roomInfo={
- accueil:["🏙️ Accueil","Bienvenue chez toi"],general:["💬 général","Le grand salon où tout le monde se retrouve"],psg:["🔴 actu-psg","Toute l'actualité du Paris Saint-Germain"],paris:["🗼 vie-parisienne","La vie dans nos quartiers"],sorties:["🍻 sorties-et-rencontres","On se retrouve dans Paris"],bonsplans:["💡 bons-plans","Les bonnes adresses et bons plans"],entraide:["🤝 entraide-paris","Un coup de main entre Parisiens"],sites:["🌐 nouveaux-sites","Les sites et projets web à découvrir"],tech:["🧑‍💻 tech-et-gaming","Tech, jeux vidéo et discussions numériques"],creations:["🎨 vos-creations","Montre ce que tu fabriques"],vocalgeneral:["🔊 Place de la République","Salon vocal · discussions libres"],vocalpsg:["🎙️ Le virage Auteuil","Salon vocal · supporters du PSG"],vocalchill:["☕ Café du coin","Salon vocal · détente et rencontres"]};
+ accueil:["🏙️ Accueil","Bienvenue chez toi"],
+ general:["💬 général","Le grand salon où tout le monde se retrouve"],
+ psg:["🔴 actu-psg","Toute l'actualité du Paris Saint-Germain"],
+ paris:["🗼 vie-parisienne","La vie dans nos quartiers"],
+ sorties:["🍻 sorties-et-rencontres","On se retrouve dans Paris"],
+ bonsplans:["💡 bons-plans","Les bonnes adresses et bons plans"],
+ entraide:["🤝 entraide-paris","Un coup de main entre Parisiens"],
+ sites:["🌐 nouveaux-sites","Les sites et projets web à découvrir"],
+ tech:["🧑‍💻 tech-et-gaming","Tech, jeux vidéo et discussions numériques"],
+ creations:["🎨 vos-creations","Montre ce que tu fabriques"],
+ vocalgeneral:["🔊 Place de la République","Salon vocal · discussions libres"],
+ vocalpsg:["🎙️ Le virage Auteuil","Salon vocal · supporters du PSG"],
+ vocalchill:["☕ Café du coin","Salon vocal · détente et rencontres"]
+};
+
 const seed={
  general:[["Mathieu","M","Salut Paris ! 👋 Bienvenue dans le salon général.","16:30"],["Sarah","S","Quelqu'un a une bonne adresse de brunch vers République ?","16:34"]],
  psg:[["Amine","A","Ici on partage les infos, les compos et les réactions autour du PSG ! 🔴🔵","16:25"],["Léo","L","Prochain rendez-vous : PSG – Paris FC, le derby s'annonce chaud ! ⚽","16:38"]],
@@ -146,14 +192,29 @@ const seed={
  tech:[["Léo","L","Vous utilisez quoi comme outils pour créer vos sites ?","15:45"]],
  creations:[["Léa","L","Partage ici tes créations, projets et réalisations ! 🎨","15:40"]]
 };
-let active="accueil";const messages=JSON.parse(localStorage.getItem("pc_messages")||"{}");
-function escapeHTML(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function toast(t){let x=document.getElementById("toast");x.textContent=t;x.style.display="block";setTimeout(()=>x.style.display="none",2600)}
+
+let active="accueil";
+const messages=JSON.parse(localStorage.getItem("pc_messages")||"{}");
+
+function escapeHTML(s){
+ return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function toast(t){
+ let x=document.getElementById("toast");
+ x.textContent=t;
+ x.style.display="block";
+ setTimeout(()=>x.style.display="none",2600);
+}
+
 function render(){
  document.querySelectorAll(".channel").forEach(b=>b.classList.toggle("active",b.dataset.room===active));
- let info=roomInfo[active];document.getElementById("heading").innerHTML=info[0]+" <span>"+info[1]+"</span>";
+ let info=roomInfo[active];
+ document.getElementById("heading").innerHTML=info[0]+" <span>"+info[1]+"</span>";
  const c=document.getElementById("content");
- if(active==="accueil"){c.innerHTML=`
+
+ if(active==="accueil"){
+ c.innerHTML=`
  <div class="welcome"><div class="eyebrow">🇫🇷 LE RENDEZ-VOUS DES GENS D'ICI</div><h1>Paris, c'est nous.<br>Et ça se passe ici.</h1><p>Un espace pour les Parisiens : discuter, suivre le PSG, partager ses bons plans, découvrir des sites et se retrouver en vocal.</p><button class="primary" onclick="switchRoom('general')">Rejoindre la discussion →</button> <button class="secondary" onclick="switchRoom('sites')">Découvrir les sites</button></div>
  <div class="ticker"><span class="ticker-label">PARIS INFO</span><div class="ticker-track"><span class="ticker-text">🗼 Les Parisiens se retrouvent ici · 🔴🔵 Toute l'actu du PSG dans #actu-psg · 🌐 FTLive est le site à découvrir dans #nouveaux-sites · 🎙️ Rejoins les salons vocaux ·</span></div></div><div class="section-head"><h2>✨ Les espaces de la communauté</h2><span class="muted">Choisis ton salon</span></div>
  <div class="tiles">
@@ -165,24 +226,127 @@ function render(){
  <div class="tile"><div class="big">🖥️</div><strong>Partage d'écran</strong><p>Présente un site ou partage une fenêtre.</p></div></div>
  <div class="section-head"><h2>🌐 Site à la une</h2><span class="muted">Mis en avant par la communauté</span></div>
  <div class="site-card"><div class="site-logo">FT</div><div style="flex:1"><strong>FTLive</strong><a href="https://ftsportive.github.io/FTlive/" target="_blank" rel="noopener">https://ftsportive.github.io/FTlive/</a><p class="muted">Le site principal du salon #nouveaux-sites</p></div><a class="primary" style="text-decoration:none" href="https://ftsportive.github.io/FTlive/" target="_blank" rel="noopener">Visiter ↗</a></div>
- <div class="section-head"><h2>🔊 Rejoindre un vocal</h2></div><div class="tiles"><div class="tile"><strong>🔊 Place de la République</strong><p>Discussions libres</p><button class="secondary" style="margin-top:12px" onclick="switchRoom('vocalgeneral')">Rejoindre</button></div><div class="tile"><strong>🎙️ Le virage Auteuil</strong><p>Entre supporters</p><button class="secondary" style="margin-top:12px" onclick="switchRoom('vocalpsg')">Rejoindre</button></div><div class="tile"><strong>☕ Café du coin</strong><p>Chill et rencontres</p><button class="secondary" style="margin-top:12px" onclick="switchRoom('vocalchill')">Rejoindre</button></div></div>`;return;}
- if(active.startsWith("vocal")){c.innerHTML=`<div class="chat-intro"><h2>${info[0]}</h2><div class="muted">${info[1]}</div></div><div class="voice-card"><div style="font-size:35px">🎙️</div><h2>Retrouve les Parisiens en direct</h2><p class="muted">Cette maquette permet de tester l'interface et l'accès au micro local. Les conversations entre plusieurs membres nécessitent un serveur vocal et une signalisation WebRTC.</p><div class="voice-users"><div class="avatar">M</div><div class="avatar" style="background:#a34e7d">S</div><div class="avatar" style="background:#398b83">A</div></div><div class="modal-actions"><button class="primary" id="micBtn">🎤 Activer mon micro</button><button class="secondary" id="screenBtn">🖥️ Partager mon écran</button></div><p id="voiceStatus" class="muted">Tu n'es pas connecté au vocal.</p><video id="screenPreview" autoplay muted playsinline style="display:none;width:100%;border-radius:10px;margin-top:12px"></video></div><div class="voice-card"><strong>Règles du vocal</strong><p class="muted">Respecte les autres, évite les nuisances et demande l'accord avant d'enregistrer ou de partager des contenus privés.</p></div>`;
- document.getElementById("micBtn").onclick=async()=>{try{let stream=await navigator.mediaDevices.getUserMedia({audio:true});window.pcMic=stream;document.getElementById("voiceStatus").textContent="Micro local activé. Pour parler aux autres membres, le serveur vocal devra être connecté.";toast("Micro autorisé sur cet appareil.");}catch(e){toast("Accès au micro refusé ou indisponible.");}};
- document.getElementById("screenBtn").onclick=async()=>{try{let s=await navigator.mediaDevices.getDisplayMedia({video:true,audio:true});window.pcScreen=s;let v=document.getElementById("screenPreview");v.srcObject=s;v.style.display="block";document.getElementById("voiceStatus").textContent="Partage d'écran local actif (aperçu sur cet appareil).";s.getVideoTracks()[0].addEventListener("ended",()=>{v.style.display="none";document.getElementById("voiceStatus").textContent="Partage d'écran arrêté.";});}catch(e){toast("Partage d'écran annulé ou non disponible.");}};
- return;}
+ <div class="section-head"><h2>🔊 Rejoindre un vocal</h2></div><div class="tiles"><div class="tile"><strong>🔊 Place de la République</strong><p>Discussions libres</p><button class="secondary" style="margin-top:12px" onclick="switchRoom('vocalgeneral')">Rejoindre</button></div><div class="tile"><strong>🎙️ Le virage Auteuil</strong><p>Entre supporters</p><button class="secondary" style="margin-top:12px" onclick="switchRoom('vocalpsg')">Rejoindre</button></div><div class="tile"><strong>☕ Café du coin</strong><p>Chill et rencontres</p><button class="secondary" style="margin-top:12px" onclick="switchRoom('vocalchill')">Rejoindre</button></div></div>`;
+ return;
+ }
+
+ if(active.startsWith("vocal")){
+ c.innerHTML=`<div class="chat-intro"><h2>${info[0]}</h2><div class="muted">${info[1]}</div></div><div class="voice-card"><div style="font-size:35px">🎙️</div><h2>Retrouve les Parisiens en direct</h2><p class="muted">Cette maquette permet de tester l'interface et l'accès au micro local. Les conversations entre plusieurs membres nécessitent un serveur vocal et une signalisation WebRTC.</p><div class="voice-users"><div class="avatar">M</div><div class="avatar" style="background:#a34e7d">S</div><div class="avatar" style="background:#398b83">A</div></div><div class="modal-actions"><button class="primary" id="micBtn">🎤 Activer mon micro</button><button class="secondary" id="screenBtn">🖥️ Partager mon écran</button></div><p id="voiceStatus" class="muted">Tu n'es pas connecté au vocal.</p><video id="screenPreview" autoplay muted playsinline style="display:none;width:100%;border-radius:10px;margin-top:12px"></video></div><div class="voice-card"><strong>Règles du vocal</strong><p class="muted">Respecte les autres, évite les nuisances et demande l'accord avant d'enregistrer ou de partager des contenus privés.</p></div>`;
+
+ document.getElementById("micBtn").onclick=async()=>{
+  try{
+   let stream=await navigator.mediaDevices.getUserMedia({audio:true});
+   window.pcMic=stream;
+   document.getElementById("voiceStatus").textContent="Micro local activé. Pour parler aux autres membres, le serveur vocal devra être connecté.";
+   toast("Micro autorisé sur cet appareil.");
+  }catch(e){toast("Accès au micro refusé ou indisponible.");}
+ };
+
+ document.getElementById("screenBtn").onclick=async()=>{
+  try{
+   let s=await navigator.mediaDevices.getDisplayMedia({video:true,audio:true});
+   window.pcScreen=s;
+   let v=document.getElementById("screenPreview");
+   v.srcObject=s;
+   v.style.display="block";
+   document.getElementById("voiceStatus").textContent="Partage d'écran local actif (aperçu sur cet appareil).";
+   s.getVideoTracks()[0].addEventListener("ended",()=>{
+    v.style.display="none";
+    document.getElementById("voiceStatus").textContent="Partage d'écran arrêté.";
+   });
+  }catch(e){toast("Partage d'écran annulé ou non disponible.");}
+ };
+ return;
+ }
+
  let all=[...(seed[active]||[]),...(messages[active]||[])];
+
  c.innerHTML=`<div class="chat-layout"><div class="chat-intro"><h2>${info[0]}</h2><div class="muted">${info[1]} · Sois sympa, respecte les autres et profite !</div></div><div class="messages" id="messages">${all.map(m=>messageHTML(m)).join("")}</div><form class="composer" id="composer"><span style="font-size:21px;color:#8294b2">＋</span><input id="messageInput" maxlength="700" autocomplete="off" placeholder="Écrire dans #${active}..." aria-label="Ton message"><button class="primary" type="submit">Envoyer</button></form></div>`;
- document.getElementById("composer").onsubmit=e=>{e.preventDefault();let input=document.getElementById("messageInput"),value=input.value.trim();if(!value)return;let now=new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});(messages[active]??=[]).push(["Toi","P",value,now]);localStorage.setItem("pc_messages",JSON.stringify(messages));render();document.getElementById("messageInput").focus();};
+
+ document.getElementById("composer").onsubmit=e=>{
+  e.preventDefault();
+  let input=document.getElementById("messageInput"),value=input.value.trim();
+  if(!value)return;
+  let now=new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
+  (messages[active]??=[]).push(["Toi","P",value,now]);
+  localStorage.setItem("pc_messages",JSON.stringify(messages));
+  render();
+  document.getElementById("messageInput").focus();
+ };
 }
-function messageHTML(m){let colors={"M":"linear-gradient(135deg,#4b83ff,#9a5ce8)","S":"#a34e7d","A":"#398b83","L":"#bd8745","FT":"#ed334d","✦":"#ed334d","P":"#477cff"};return `<div class="message"><div class="avatar" style="background:${colors[m[1]]||"#536987"}">${escapeHTML(m[1])}</div><div><div class="msg-meta">${escapeHTML(m[0])}<time>${escapeHTML(m[3])}</time></div><div class="msg-text">${escapeHTML(m[2]).replace(/(https:\/\/ftsportive\.github\.io\/FTlive\/)/g,'<a href="$1" target="_blank" rel="noopener" style="color:#9fc0ff">$1</a>')}</div></div></div>`;}
-function switchRoom(r){active=r;render();document.getElementById("sidebar").classList.remove("open");}
+
+function messageHTML(m){
+ let colors={"M":"linear-gradient(135deg,#4b83ff,#9a5ce8)","S":"#a34e7d","A":"#398b83","L":"#bd8745","FT":"#ed334d","✦":"#ed334d","P":"#477cff"};
+ return `<div class="message"><div class="avatar" style="background:${colors[m[1]]||"#536987"}">${escapeHTML(m[1])}</div><div><div class="msg-meta">${escapeHTML(m[0])}<time>${escapeHTML(m[3])}</time></div><div class="msg-text">${escapeHTML(m[2]).replace(/(https:\/\/ftsportive\.github\.io\/FTlive\/)/g,'<a href="$1" target="_blank" rel="noopener" style="color:#9fc0ff">$1</a>')}</div></div></div>`;
+}
+
+function switchRoom(r){
+ active=r;
+ render();
+ document.getElementById("sidebar").classList.remove("open");
+}
+
 document.querySelectorAll(".channel").forEach(b=>b.addEventListener("click",()=>switchRoom(b.dataset.room)));
 document.getElementById("menuBtn").onclick=()=>document.getElementById("sidebar").classList.toggle("open");
-function openModal(title,body){document.getElementById("modalBody").innerHTML=`<h2>${title}</h2>${body}`;document.getElementById("modalBackdrop").style.display="grid";}
+
+function openModal(title,body){
+ document.getElementById("modalBody").innerHTML=`<h2>${title}</h2>${body}`;
+ document.getElementById("modalBackdrop").style.display="grid";
+}
+
 document.getElementById("closeModal").onclick=()=>document.getElementById("modalBackdrop").style.display="none";
-document.getElementById("modalBackdrop").onclick=e=>{if(e.target.id==="modalBackdrop")e.currentTarget.style.display="none"};
+document.getElementById("modalBackdrop").onclick=e=>{
+ if(e.target.id==="modalBackdrop")e.currentTarget.style.display="none";
+};
+
 document.getElementById("inviteBtn").onclick=()=>openModal("＋ Inviter des Parisiens",`<p>Fais découvrir PARIS CONNECT à tes amis. Copie l'adresse de cette page et envoie-la leur.</p><div class="modal-actions"><button class="primary" onclick="navigator.clipboard?.writeText(location.href).then(()=>toast('Lien copié !')).catch(()=>toast('Copie non disponible'))">Copier le lien</button></div>`);
+
 document.getElementById("helpBtn").onclick=()=>openModal("À propos de PARIS CONNECT",`<p>Une maquette de communauté parisienne : salons de discussion, espace PSG, vie locale, découvertes web, vocaux et partage d'écran.</p><p><b>À savoir :</b> les messages de cette démo sont stockés uniquement dans le navigateur. Les comptes, la modération multi-utilisateur, les appels collectifs et le partage d'écran entre membres nécessitent un backend, une authentification et un serveur temps réel.</p>`);
+
+/* CONNEXION PAR PSEUDO */
+const RESERVED_ADMIN_PSEUDO = "ADMIN_PSG";
+const loginOverlay = document.getElementById("loginOverlay");
+const appShell = document.getElementById("appShell");
+const loginForm = document.getElementById("loginForm");
+const loginPseudo = document.getElementById("loginPseudo");
+const loginError = document.getElementById("loginError");
+
+loginForm.addEventListener("submit", (event) => {
+ event.preventDefault();
+
+ const pseudo = loginPseudo.value.trim().replace(/\s+/g," ");
+
+ if (!/^[\p{L}\p{N}_-]{2,20}$/u.test(pseudo)) {
+  loginError.textContent = "Utilise 2 à 20 caractères : lettres, chiffres, _ ou -.";
+  loginError.style.display = "block";
+  return;
+ }
+
+ if (pseudo.toUpperCase() === RESERVED_ADMIN_PSEUDO) {
+  loginError.textContent = "Ce pseudo est déjà pris ou réservé aux administrateurs du site.";
+  loginError.style.display = "block";
+  return;
+ }
+
+ sessionStorage.setItem("pc_pseudo", pseudo);
+ document.getElementById("profilePseudo").textContent = pseudo;
+ document.querySelector(".profile .avatar").textContent = pseudo.charAt(0).toUpperCase();
+
+ loginError.style.display = "none";
+ loginOverlay.style.display = "none";
+ appShell.style.display = "block";
+});
+
+const savedPseudo = sessionStorage.getItem("pc_pseudo");
+
+if (savedPseudo && savedPseudo.toUpperCase() !== RESERVED_ADMIN_PSEUDO) {
+ document.getElementById("profilePseudo").textContent = savedPseudo;
+ document.querySelector(".profile .avatar").textContent = savedPseudo.charAt(0).toUpperCase();
+ loginOverlay.style.display = "none";
+ appShell.style.display = "block";
+}
+
 render();
 </script>
-</body></html>
+</body>
+</html>
