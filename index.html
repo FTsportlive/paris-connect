@@ -1,469 +1,398 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PARIS CONNECT</title>
+```html
+:root{--bg:#0d1424;--panel:#131e33;--panel2:#192641;--line:#263653;--text:#f4f7fc;--muted:#9baac2;--red:#ed334d;--blue:#477cff;--green:#32c48d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input{font:inherit}button{cursor:pointer;border:0;color:inherit}.app{min-height:100vh;display:grid;grid-template-columns:250px minmax(0,1fr) 280px}
+.sidebar{background:#101a2d;border-right:1px solid var(--line);padding:18px 13px;display:flex;flex-direction:column;gap:18px}
+.brand{display:flex;align-items:center;gap:11px;padding:4px 8px 14px;border-bottom:1px solid var(--line)}
+.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#ed334d,#9d1e40);display:grid;place-items:center;font-size:23px;box-shadow:0 7px 22px #ed334d40}
+.brand strong{font-size:17px;letter-spacing:1.2px}.brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:1.5px}
+.server-pill{margin:0 7px;background:#1a2945;border:1px solid #2a3d60;border-radius:11px;padding:10px 12px;color:#dbe5f6;font-size:12px}
+.group-title{color:#71829f;font-size:10px;font-weight:800;letter-spacing:1.5px;padding:0 9px;margin:5px 0}
+.channel{width:100%;display:flex;align-items:center;gap:10px;padding:9px 10px;background:transparent;border-radius:9px;color:#b8c5d9;text-align:left;margin:2px 0}
+.channel:hover,.channel.active{background:#243553;color:white}.channel.active{box-shadow:inset 3px 0 var(--red)}
+.channel .ico{width:20px;text-align:center}.count{margin-left:auto;background:#ed334d;color:white;border-radius:20px;font-size:10px;padding:2px 7px}
+.sidebar-bottom{margin-top:auto;border-top:1px solid var(--line);padding:14px 5px 0}
+.profile{display:flex;align-items:center;gap:10px}.avatar{width:35px;height:35px;border-radius:50%;background:linear-gradient(135deg,#4b83ff,#9a5ce8);display:grid;place-items:center;font-weight:800}
+.profile small{display:block;color:var(--muted);font-size:11px}.online-dot{width:8px;height:8px;border-radius:50%;background:var(--green);display:inline-block;margin-right:5px}
+main{min-width:0;display:flex;flex-direction:column;height:100vh}
+.topbar{height:68px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 25px;background:#101a2de8}
+.channel-heading{display:flex;align-items:center;gap:10px;font-weight:750;font-size:17px}.channel-heading span{color:var(--muted);font-weight:400;font-size:13px}
+.top-actions{display:flex;gap:8px}.icon-btn,.small-btn{background:#1b2942;border:1px solid #2a3b59;border-radius:9px;padding:8px 11px;color:#dce6f6}.icon-btn:hover,.small-btn:hover{background:#2b3d60}
+.content{padding:25px;overflow:auto;flex:1}
+.welcome{background:linear-gradient(115deg,#18294a,#24264a 60%,#421f39);border:1px solid #34466b;border-radius:17px;padding:24px;margin-bottom:22px;position:relative;overflow:hidden}
+.welcome:after{content:"PARIS";position:absolute;right:10px;bottom:-36px;font-size:100px;font-weight:950;letter-spacing:8px;color:#ffffff0b}
+.eyebrow{font-size:11px;color:#ff8795;font-weight:800;letter-spacing:2px}.welcome h1{font-size:clamp(24px,4vw,36px);line-height:1.1;margin:9px 0}.welcome p{color:#c3cee0;max-width:570px;margin:0 0 18px}
+.primary{background:var(--red);padding:10px 15px;border-radius:9px;font-weight:750;color:white}.primary:hover{background:#ff4d65}.secondary{background:#273a5c;padding:10px 15px;border-radius:9px;color:white;font-weight:650}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:22px 0 12px}.section-head h2{font-size:16px;margin:0}.muted{color:var(--muted);font-size:12px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:15px;min-height:105px}.tile .big{font-size:22px}.tile strong{display:block;margin:7px 0 3px}.tile p{margin:0;color:var(--muted);font-size:12px}
+.chat-layout{display:flex;flex-direction:column;height:100%;min-height:400px}.chat-intro{padding:3px 0 17px;border-bottom:1px solid var(--line);margin-bottom:16px}.chat-intro h2{margin:0 0 5px;font-size:20px}.messages{flex:1;overflow:auto;display:flex;flex-direction:column;gap:15px;padding:5px 2px 18px}
+.message{display:flex;gap:11px;align-items:flex-start}.message .avatar{flex:0 0 37px}.msg-meta{font-size:13px;font-weight:750}.msg-meta time{font-weight:400;color:#71829f;font-size:11px;margin-left:7px}.msg-text{color:#d4deed;margin-top:3px;white-space:pre-wrap;overflow-wrap:anywhere}
+.composer{display:flex;gap:9px;background:#17243a;border:1px solid #2a3c5b;border-radius:12px;padding:9px}.composer input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:white;padding:5px}.composer input::placeholder{color:#7889a5}
+.rightbar{background:#101a2d;border-left:1px solid var(--line);padding:20px 16px;overflow:auto}.rightbar h3{font-size:12px;letter-spacing:1.2px;color:#aab8ce;margin:5px 0 14px}.event{background:#17243a;border:1px solid var(--line);padding:12px;border-radius:11px;margin-bottom:10px}.event strong{display:block;font-size:13px}.event p{font-size:11px;color:var(--muted);margin:5px 0 0}
+.member{display:flex;align-items:center;gap:9px;padding:7px 2px;color:#d6dfed;font-size:12px}.member .avatar{width:27px;height:27px;font-size:10px}
+.site-card{display:flex;gap:12px;align-items:center;background:#182944;border:1px solid #30496e;border-radius:13px;padding:13px;margin:15px 0}.site-logo{width:45px;height:45px;border-radius:10px;background:#ed334d;display:grid;place-items:center;font-weight:900;font-size:18px}.site-card strong{display:block}.site-card a{color:#9fc0ff;font-size:12px;overflow-wrap:anywhere}
+.voice-card{background:#17243a;border:1px solid var(--line);border-radius:13px;padding:15px;margin-bottom:12px}.voice-users{display:flex;gap:7px;margin:12px 0}.voice-users .avatar{width:30px;height:30px;font-size:11px}
+.modal-backdrop{position:fixed;inset:0;background:#050914c9;display:none;place-items:center;padding:18px;z-index:5}.modal{width:min(520px,100%);background:#17243a;border:1px solid #344968;border-radius:16px;padding:22px;box-shadow:0 20px 80px #0009}.modal h2{margin:0 0 8px}.modal p{color:#b4c1d5;font-size:13px}.modal-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}.close{float:right;background:transparent;color:#9eacc2;font-size:22px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#263957;border:1px solid #49648d;padding:10px 15px;border-radius:10px;display:none;z-index:8;font-size:13px}
+.mobile-menu{display:none}
+@media(max-width:1050px){.app{grid-template-columns:220px minmax(0,1fr)}.rightbar{display:none}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.app{display:block}.sidebar{display:none;position:fixed;z-index:4;inset:0 auto 0 0;width:270px;box-shadow:20px 0 60px #0009}.sidebar.open{display:flex}main{height:100vh}.topbar{padding:0 13px}.mobile-menu{display:inline-block}.content{padding:15px}.tiles{grid-template-columns:1fr 1fr}.welcome{padding:19px}.welcome:after{font-size:60px}.top-actions .hide-mobile{display:none}}
+@media(max-width:390px){.tiles{grid-template-columns:1fr}.channel-heading span{display:none}}
+
+/* PSG live corner */
+.ticker{display:flex;align-items:center;gap:12px;overflow:hidden;background:#261b32;border:1px solid #55314b;border-radius:10px;padding:10px 12px;margin:0 0 14px}
+.ticker-label{flex:0 0 auto;background:#ed334d;color:white;border-radius:6px;padding:4px 7px;font-size:10px;font-weight:900;letter-spacing:1px}
+.ticker-track{overflow:hidden;white-space:nowrap;min-width:0}
+.ticker-text{display:inline-block;padding-left:100%;animation:parisTicker 27s linear infinite;color:#f1dce5;font-size:12px}
+@keyframes parisTicker{to{transform:translateX(-100%)}}
+.psg-match{background:linear-gradient(145deg,#172947,#241c37);border:1px solid #3c4568;border-radius:13px;padding:14px;margin:10px 0 13px}
+.psg-match-top{display:flex;justify-content:space-between;align-items:center;color:#b8c5d9;font-size:10px;letter-spacing:1px;font-weight:800}
+.psg-match-top .upcoming{color:#ffbd6d}
+.psg-score{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;text-align:center;gap:8px;padding:15px 0 10px}
+.psg-team{font-size:12px;font-weight:800}.psg-crest{font-size:26px;display:block;margin-bottom:5px}
+.psg-score-num{font-size:24px;font-weight:900;letter-spacing:2px;color:#fff}
+.psg-details{text-align:center;color:#bdc9dc;font-size:11px}
+.psg-events{border-top:1px solid #ffffff1a;margin-top:12px;padding-top:10px}
+.psg-events strong{font-size:11px}.psg-event{display:flex;gap:8px;align-items:flex-start;color:#cbd6e7;font-size:11px;margin-top:8px}
+.psg-minute{color:#ff8c9a;font-weight:900;min-width:30px}
+.psg-note{font-size:10px;color:#8fa1bd;line-height:1.45;margin:10px 0 0}
+
+.login-overlay{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 20% 10%,#20345a 0,transparent 38%),#080d18}
+.login-box{width:min(440px,100%);background:#131e33;border:1px solid #34466b;border-radius:20px;padding:30px;box-shadow:0 25px 90px #000b}.login-mark{display:flex;align-items:center;gap:12px;margin-bottom:8px}.login-mark .logo{flex:none}
+.login-box h1{font-size:25px;margin:0}.login-box p{color:#9baac2;font-size:13px;margin:8px 0 22px}
+.login-box label{display:block;font-size:12px;font-weight:800;color:#dce6f6;margin:0 0 7px}
+.login-box input{width:100%;padding:13px 14px;border-radius:10px;border:1px solid #34466b;background:#0d1424;color:white;outline:none}
+.login-box input:focus{border-color:#477cff}.login-box button{width:100%;margin-top:13px}
+.login-error{display:none;margin-top:12px;padding:10px;border-radius:9px;background:#3b1b2b;color:#ff9baa;font-size:12px}
+.login-help{font-size:11px!important;margin:15px 0 0!important}
+#appShell{display:none}
+
+.admin-entry{width:100%;margin-top:12px;padding:10px 11px;border-radius:9px;background:#1b2942;border:1px solid #35496b;color:#e8effb;text-align:left;font-weight:700}
+.admin-entry:hover{background:#293d60}
+.admin-overlay{position:fixed;inset:0;z-index:30;background:#080e1b;display:none;overflow:auto;padding:22px}
+.admin-wrap{max-width:1100px;margin:0 auto}
+.admin-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0 20px;border-bottom:1px solid #2a3b59}
+.admin-head h1{font-size:22px;margin:0}.admin-head p{margin:4px 0 0;color:#9baac2;font-size:12px}
+.admin-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+.admin-tab{padding:10px 14px;background:#17243a;border:1px solid #2a3b59;border-radius:9px;color:#c9d6e9}
+.admin-tab.active{background:#293d60;border-color:#6484bd;color:#fff}
+.admin-card{background:#131e33;border:1px solid #2a3b59;border-radius:13px;padding:17px;margin:12px 0}
+.admin-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.admin-stat{background:#192943;border:1px solid #304667;border-radius:12px;padding:16px}
+.admin-stat b{display:block;font-size:27px}.admin-stat span{font-size:12px;color:#aab8ce}
+.admin-table{width:100%;border-collapse:collapse;font-size:13px}
+.admin-table th,.admin-table td{text-align:left;padding:11px 9px;border-bottom:1px solid #2a3b59}
+.admin-table th{color:#9eafc9;font-size:11px;text-transform:uppercase;letter-spacing:.7px}
+.admin-table-wrap{overflow:auto}.admin-empty{color:#9baac2;padding:20px 5px}
+.admin-login{max-width:420px;margin:12vh auto;background:#131e33;border:1px solid #34466b;border-radius:18px;padding:25px}
+.admin-login h2{margin:0 0 8px}.admin-login p{color:#9baac2;font-size:13px}
+.admin-login input{width:100%;padding:13px;border-radius:9px;background:#0d1424;border:1px solid #34466b;color:white;margin:8px 0}
+.admin-warning{font-size:11px;color:#ffbd78;margin-top:12px;line-height:1.5}
+@media(max-width:650px){.admin-overlay{padding:12px}.admin-stats{grid-template-columns:1fr}.admin-head{align-items:flex-start}}
+
+/* Identité visuelle parisienne et thèmes personnalisables */
+:root{--accent:#e32645;--accent2:#17428c;--bg:#081326;--panel:#101f39;--panel2:#172b4c;--line:#29466e}
+body{background-color:var(--bg);background-image:radial-gradient(ellipse at 12% 8%,#173b70 0,transparent 35%),radial-gradient(ellipse at 90% 85%,#681d36 0,transparent 32%),linear-gradient(135deg,#071326,#101b34 55%,#180f27);background-attachment:fixed}
+.brand .logo,.site-logo{background:linear-gradient(145deg,#ed1b3b,#164194);box-shadow:0 0 24px #e3264555}
+.primary{background:linear-gradient(100deg,#e32645,#b51d42 55%,#17428c)}
+.channel.active{box-shadow:inset 3px 0 #ed1b3b,0 0 18px #ed1b3b20}
+.welcome{background:linear-gradient(115deg,#102e5aee,#19264bee 55%,#641d3eee),repeating-linear-gradient(45deg,#fff0 0 10px,#ffffff08 10px 12px);border-color:#d52c4e88;box-shadow:0 15px 50px #0005}
+.paris-banner{position:relative;overflow:hidden;border:1px solid #e33a5c88;border-radius:16px;padding:18px;margin:12px 0;background:linear-gradient(110deg,#0b2d62,#182a4b 48%,#8d1738);box-shadow:0 10px 35px #0005}
+.paris-banner:after{content:'ICI C’EST PARIS';display:block;font-weight:1000;font-size:clamp(25px,6vw,58px);letter-spacing:3px;color:#ffffff17;text-align:right;line-height:1}
+body[data-theme="ultra"]{--bg:#070b16;--panel:#101a31;--panel2:#172746;--line:#3a4f79;--red:#ff163e;--blue:#1260d6;background-image:radial-gradient(ellipse at 50% 0%,#b01237aa,transparent 40%),radial-gradient(ellipse at 5% 90%,#073d91aa,transparent 38%),repeating-linear-gradient(135deg,#ffffff06 0 2px,transparent 2px 12px),linear-gradient(130deg,#050914,#111b34 50%,#240d22)}
+body[data-theme="ultra"] .welcome,body[data-theme="ultra"] .paris-banner{border:1px solid #ff315e;box-shadow:0 0 0 1px #164eaa,0 0 35px #ed174b55,0 15px 50px #0009;animation:ultraGlow 4s ease-in-out infinite alternate}
+body[data-theme="ultra"] .brand .logo{animation:ultraPulse 2.8s ease-in-out infinite}
+body[data-theme="ultra"] .channel.active{background:linear-gradient(90deg,#8e1536,#173f83);box-shadow:inset 3px 0 #fff,0 0 20px #ed174b33}
+@keyframes ultraGlow{from{filter:saturate(1)}to{filter:saturate(1.35) brightness(1.12)}}
+@keyframes ultraPulse{50%{box-shadow:0 0 28px #ed174b,0 0 45px #164a9a}}
+#settingsOverlay{position:fixed;inset:0;z-index:40;background:#030814eF;display:none;overflow:auto;padding:20px}
+.settings-panel{max-width:760px;margin:3vh auto;background:#111f38;border:1px solid #45618c;border-radius:18px;padding:22px;box-shadow:0 20px 80px #000b}
+.settings-panel h2{margin-top:0}.settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.setting-card{background:#192b49;border:1px solid #344d75;border-radius:12px;padding:14px}.setting-card label{display:block;font-size:12px;color:#cbd8ed;font-weight:750;margin:7px 0}
+.setting-card select,.setting-card input[type="text"],.setting-card input[type="file"]{max-width:100%;width:100%;padding:9px;background:#0b1528;color:#fff;border:1px solid #405b83;border-radius:8px}
+.setting-card input[type="range"]{width:100%;accent-color:#ed2548}.setting-note{font-size:11px;color:#aabbd4;line-height:1.5}
+.theme-preview{height:95px;border-radius:10px;margin-top:10px;border:1px solid #ffffff44;background:linear-gradient(135deg,#0c3470,#ed2448 55%,#09162d);position:relative;overflow:hidden}
+.theme-preview:after{content:'PARIS';font-weight:1000;font-size:40px;color:#ffffff55;position:absolute;right:10px;bottom:-8px}
+.settings-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:16px}
+#musicStatus{font-size:11px;color:#b8c8df;margin-top:8px;overflow-wrap:anywhere}
+@media(max-width:600px){.settings-grid{grid-template-columns:1fr}#settingsOverlay{padding:10px}}
+
+</style>
 </head>
 <body>
-
-<div id="loginOverlay">
-    <h1>✦ PARIS CONNECT</h1>
-    <p>La communauté parisienne</p>
-    <form id="loginForm">
-        <label for="loginPseudo">Ton pseudo</label>
-        <input id="loginPseudo" maxlength="20" placeholder="Ex. Parisien75" required>
-        <p>ADMIN_PSG est réservé aux admins.</p>
-        <button type="submit">Entrer sur PARIS CONNECT</button>
-        <p id="loginError"></p>
-    </form>
+<div class="login-overlay" id="loginOverlay">
+ <form class="login-box" id="loginForm">
+  <div class="login-mark"><div class="logo">✦</div><div><h1>PARIS CONNECT</h1><div class="muted">LA COMMUNAUTÉ PARISIENNE</div></div></div>
+  <p>Entre avec ton pseudo pour rejoindre les salons publics de la communauté.</p>
+  <label for="loginPseudo">Ton pseudo</label>
+  <input id="loginPseudo" maxlength="20" autocomplete="nickname" placeholder="Ex. Parisien75" required>
+  <div class="login-help" style="margin:8px 0 0!important">ADMIN_PSG est réservé aux admins.</div>
+  <button class="primary" type="submit">Entrer sur PARIS CONNECT →</button>
+  <div class="login-error" id="loginError"></div>
+  <p class="login-help">Pas besoin d'adresse e-mail. Les salons publics sont visibles après connexion.</p>
+ </form>
 </div>
-
-<div id="appShell" hidden>
-    <header>
-        <h1>✦ PARIS CONNECT</h1>
-        <p>Bienvenue <strong id="profilePseudo"></strong></p>
-        <button id="openAdmin">🔒 Espace privé · Admin</button>
-    </header>
-
-    <nav>
-        <h3>ACCUEIL</h3>
-        <button data-room="accueil">🏙️ Accueil</button>
-        <button data-room="general">💬 général</button>
-
-        <h3>COMMUNAUTÉ</h3>
-        <button data-room="psg">🔴 actu-psg</button>
-        <button data-room="paris">🗼 vie-parisienne</button>
-        <button data-room="sorties">🍻 sorties-et-rencontres</button>
-        <button data-room="bonsplans">💡 bons-plans</button>
-        <button data-room="entraide">🤝 entraide-paris</button>
-
-        <h3>LE COIN DU WEB</h3>
-        <button data-room="sites">🌐 nouveaux-sites</button>
-        <button data-room="tech">🧑‍💻 tech-et-gaming</button>
-        <button data-room="creations">🎨 vos-creations</button>
-
-        <h3>SALONS VOCAUX</h3>
-        <button data-room="vocalgeneral">🔊 Place de la République</button>
-        <button data-room="vocalpsg">🎙️ Le virage Auteuil</button>
-        <button data-room="vocalchill">☕ Café du coin</button>
-    </nav>
-
-    <main>
-        <h2 id="heading">🏙️ Accueil</h2>
-        <section id="content"></section>
-    </main>
-
-    <aside>
-        <h2>📍 À LA UNE À PARIS</h2>
-        <h3>⚽ PSG – Paris FC</h3>
-        <p>Samedi 12 décembre 2026 à 17h15</p>
-        <p>Parc des Princes</p>
-        <p>Les informations du match seront affichées ici.</p>
-
-        <h3>🌐 Site à découvrir</h3>
-        <a href="https://ftsportive.github.io/FTlive/" target="_blank">
-            FTLive
-        </a>
-
-        <h3>🟢 Membres en ligne</h3>
-        <p>Mathieu</p>
-        <p>Sarah</p>
-        <p>Amine</p>
-        <p>Léa</p>
-    </aside>
+<div id="appShell">
+<div class="app">
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><div class="logo">✦</div><div><strong>PARIS CONNECT</strong><small>LA COMMUNAUTÉ PARISIENNE</small></div></div>
+  <div class="server-pill">🇫🇷 &nbsp; Le serveur des Parisiens <span style="float:right;color:#32c48d">●</span></div>
+  <nav>
+    <div class="group-title">ACCUEIL</div>
+    <button class="channel active" data-room="accueil"><span class="ico">🏙️</span> Accueil</button>
+    <button class="channel" data-room="general"><span class="ico">💬</span> général <span class="count">12</span></button>
+    <div class="group-title">COMMUNAUTÉ</div>
+    <button class="channel" data-room="psg"><span class="ico">🔴</span> actu-psg</button>
+    <button class="channel" data-room="paris"><span class="ico">🗼</span> vie-parisienne</button>
+    <button class="channel" data-room="sorties"><span class="ico">🍻</span> sorties-et-rencontres</button>
+    <button class="channel" data-room="bonsplans"><span class="ico">💡</span> bons-plans</button>
+    <button class="channel" data-room="entraide"><span class="ico">🤝</span> entraide-paris</button>
+    <div class="group-title">LE COIN DU WEB</div>
+    <button class="channel" data-room="sites"><span class="ico">🌐</span> nouveaux-sites <span class="count">NEW</span></button>
+    <button class="channel" data-room="tech"><span class="ico">🧑‍💻</span> tech-et-gaming</button>
+    <button class="channel" data-room="creations"><span class="ico">🎨</span> vos-creations</button>
+    <div class="group-title">SALONS VOCAUX · EN DIRECT</div>
+    <button class="channel" data-room="vocalgeneral"><span class="ico">🔊</span> Place de la République</button>
+    <button class="channel" data-room="vocalpsg"><span class="ico">🎙️</span> Le virage Auteuil</button>
+    <button class="channel" data-room="vocalchill"><span class="ico">☕</span> Café du coin</button>
+  </nav>  <div class="sidebar-bottom"><div class="profile"><div class="avatar">P</div><div><b id="profilePseudo">Membre</b><small><span class="online-dot"></span>En ligne · Démo locale</small></div><span style="margin-left:auto">⚙️</span></div><button class="admin-entry" id="openAdmin">🔒 Espace privé · Admin</button></div>
+</aside>
+<main>
+<header class="topbar">
+  <div style="display:flex;align-items:center;gap:12px"><button class="icon-btn mobile-menu" id="menuBtn">☰</button><div class="channel-heading" id="heading">🏙️ Accueil <span>Bienvenue chez toi</span></div></div>
+  <div class="top-actions"><button class="icon-btn hide-mobile" id="inviteBtn">＋ Inviter</button><button class="icon-btn" id="openSettings">🎨 Thèmes & musique</button><button class="icon-btn" id="helpBtn">ⓘ</button></div>
+</header>
+<section class="content" id="content"></section>
+</main>
+<aside class="rightbar">
+  <h3>📍 À LA UNE À PARIS</h3>
+  <div class="ticker" aria-label="Fil d'actualités défilant"><span class="ticker-label">À LA UNE</span><div class="ticker-track"><span class="ticker-text">🔴 PARIS CONNECT · Prochain match : PSG – Paris FC, samedi 12 décembre à 17h15 · ⚽ Les compositions et événements du match seront affichés ici · 🗼 Partage tes bons plans parisiens · 🌐 Découvre les sites de la communauté ·</span></div></div>
+  <div class="psg-match">
+    <div class="psg-match-top"><span>⚽ PROCHAIN MATCH · LIGUE 1</span><span class="upcoming">À VENIR</span></div>
+    <div class="psg-score">
+      <div class="psg-team"><span class="psg-crest">🔴🔵</span>PARIS SG</div>
+      <div class="psg-score-num">VS</div>
+      <div class="psg-team"><span class="psg-crest">🔵🔴</span>PARIS FC</div>
+    </div>
+    <div class="psg-details">Samedi 12 décembre 2026 · 17h15 · Parc des Princes</div>
+    <div class="psg-events">
+      <strong>📋 FIL DU MATCH</strong>
+      <div class="psg-event"><span class="psg-minute">—</span><span>Le match n'a pas encore commencé.</span></div>
+      <div class="psg-event"><span class="psg-minute">⚽</span><span>Les buteurs, minutes des buts, cartons et remplacements apparaîtront dans cette zone pendant/après la rencontre.</span></div>
+    </div>
+    <p class="psg-note">Horaire du calendrier disponible. Les scores et événements en direct nécessitent une connexion à une source de données football.</p>
+  </div>
+  <div class="event"><strong>🗼 Le coin des Parisiens</strong><p>Présente ton quartier, partage tes adresses et tes découvertes.</p></div>
+  <div class="event"><strong>⚽ PSG – Paris FC</strong><p>Le derby parisien approche : rendez-vous dans #actu-psg pour en parler !</p></div>
+  <div class="event"><strong>🌐 Le site à découvrir</strong><p>FTLive : le lien mis en avant par la communauté.</p></div>
+  <div class="site-card"><div class="site-logo">FT</div><div><strong>FTLive</strong><a href="https://ftsportive.github.io/FTlive/" target="_blank" rel="noopener">ftsportive.github.io/FTlive/ ↗</a></div></div>
+  <h3 style="margin-top:24px">🟢 MEMBRES EN LIGNE</h3>
+  <div class="member"><div class="avatar">M</div> Mathieu <span style="margin-left:auto;color:#32c48d">●</span></div>
+  <div class="member"><div class="avatar" style="background:#a34e7d">S</div> Sarah <span style="margin-left:auto;color:#32c48d">●</span></div>
+  <div class="member"><div class="avatar" style="background:#398b83">A</div> Amine <span style="margin-left:auto;color:#32c48d">●</span></div>
+  <div class="member"><div class="avatar" style="background:#bd8745">L</div> Léa <span style="margin-left:auto;color:#32c48d">●</span></div>
+  <p class="muted" style="margin-top:18px">Aperçu de démonstration · membres fictifs</p>
+</aside>
 </div>
-
-<div id="adminOverlay" hidden>
-    <section id="adminLogin">
-        <h2>🔒 Espace privé</h2>
-        <p>Réservé aux administrateurs de PARIS CONNECT.</p>
-
-        <form id="adminLoginForm">
-            <label for="adminPassword">Mot de passe administrateur</label>
-            <input id="adminPassword" type="password" placeholder="Mot de passe" required>
-            <button type="submit">Déverrouiller</button>
-            <p id="adminError"></p>
-        </form>
-
-        <button id="cancelAdmin">Retour au site</button>
-    </section>
-
-    <section id="adminDashboard" hidden>
-        <h1>🔐 Administration PARIS CONNECT</h1>
-
-        <button data-admin-tab="overview">Vue d'ensemble</button>
-        <button data-admin-tab="connections">Historique des connexions</button>
-        <button data-admin-tab="members">Pseudos enregistrés</button>
-        <button data-admin-tab="activity">Journal d'activité</button>
-
-        <div id="adminContent"></div>
-
-        <button id="adminLogout">Verrouiller</button>
-        <button id="closeAdmin">Fermer</button>
-    </section>
 </div>
+<div class="modal-backdrop" id="modalBackdrop"><div class="modal"><button class="close" id="closeModal">×</button><div id="modalBody"></div></div></div>
 
-<script>
+<div class="admin-overlay" id="adminOverlay"><div class="admin-wrap">
+ <div class="admin-login" id="adminLogin"><h2>🔒 Espace privé</h2><p>Réservé aux administrateurs de PARIS CONNECT.</p>
+  <form id="adminLoginForm"><label for="adminPassword">Mot de passe administrateur</label><input id="adminPassword" type="password" autocomplete="current-password" placeholder="Mot de passe" required><button class="primary" type="submit">Déverrouiller</button><div class="login-error" id="adminError"></div></form>
+  <div class="admin-warning">Prototype local : le mot de passe présent dans un fichier HTML peut être retrouvé dans le code source. Une vraie protection doit être vérifiée côté serveur.</div>
+  <button class="small-btn" id="cancelAdmin" style="margin-top:14px">← Retour au site</button>
+ </div>
+ <div id="adminDashboard" style="display:none">
+  <div class="admin-head"><div><h1>🔐 Administration PARIS CONNECT</h1><p>Historique et activité</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="small-btn" id="adminLogout">Verrouiller</button><button class="small-btn" id="closeAdmin">✕ Fermer</button></div></div>
+  <div class="admin-tabs"><button class="admin-tab active" data-admin-tab="overview">Vue d'ensemble</button><button class="admin-tab" data-admin-tab="connections">Historique des connexions</button><button class="admin-tab" data-admin-tab="members">Pseudos enregistrés</button><button class="admin-tab" data-admin-tab="activity">Journal d'activité</button></div>
+  <div id="adminContent"></div>
+ </div>
+</div></div>
+
+<div id="settingsOverlay"><div class="settings-panel">
+ <button class="close" id="closeSettings" aria-label="Fermer">×</button>
+ <h2>🎨 Ambiance PARIS CONNECT</h2>
+ <p class="muted">Choisis ton identité visuelle, ton fond et ta musique. Tes préférences sont conservées sur cet appareil.</p>
+ <div class="settings-grid">
+  <div class="setting-card"><label for="themeChoice">Thème du site</label><select id="themeChoice"><option value="paris">🇫🇷 Parisien — thème officiel (par défaut)</option><option value="ultra">🔥 Ultra Parisien — ambiance tribune</option></select><div class="theme-preview"></div><p class="setting-note">Le thème Ultra ajoute des contrastes, des lueurs rouge/bleu et des animations.</p></div>
+  <div class="setting-card"><label for="wallpaperChoice">Motif de fond</label><select id="wallpaperChoice"><option value="stadium">🏟️ Tribune rouge & bleu</option><option value="flag">🇫🇷 Bleu, blanc, rouge</option><option value="night">🌃 Paris de nuit</option><option value="smoke">💨 Fumée de tribune stylisée</option></select><label for="wallpaperFile">Ou ajouter ta propre photo de tifo</label><input id="wallpaperFile" type="file" accept="image/*"><p class="setting-note">Utilise une photo que tu as le droit de publier. Les tifos de clubs et photographes peuvent être protégés.</p></div>
+  <div class="setting-card"><label for="musicFiles">🎵 Tes chants et musiques</label><input id="musicFiles" type="file" accept="audio/*" multiple><p class="setting-note">Ajoute les fichiers audio que tu possèdes ou que tu as le droit d'utiliser. Aucun enregistrement de chant protégé n'est fourni avec le site.</p><label for="trackChoice">Musique sélectionnée</label><select id="trackChoice"><option value="">Aucun fichier ajouté</option></select><div id="musicStatus">Aucune musique chargée.</div></div>
+  <div class="setting-card"><label for="musicVolume">🔊 Volume</label><input id="musicVolume" type="range" min="0" max="100" value="35"><output id="volumeValue">35%</output><label><input id="musicAutoplay" type="checkbox"> Reprendre automatiquement ma dernière musique</label><p class="setting-note">Les navigateurs peuvent bloquer le démarrage automatique du son. Si cela arrive, appuie une fois sur « Lancer ma musique ».</p><button class="primary" id="playMusic" type="button">▶ Lancer ma musique</button><button class="secondary" id="stopMusic" type="button">■ Arrêter</button></div>
+ </div>
+ <div class="settings-actions"><button class="secondary" id="resetSettings">Réinitialiser</button><button class="primary" id="saveSettings">Enregistrer mes choix</button></div>
+</div></div>
+<audio id="parisAudio" loop preload="none"></audio>
+
+<div class="toast" id="toast"></div>
+<script>const roomInfo={
+ accueil:["🏙️ Accueil","Bienvenue chez toi"],general:["💬 général","Le grand salon où tout le monde se retrouve"],psg:["🔴 actu-psg","Toute l'actualité du Paris Saint-Germain"],paris:["🗼 vie-parisienne","La vie dans nos quartiers"],sorties:["🍻 sorties-et-rencontres","On se retrouve dans Paris"],bonsplans:["💡 bons-plans","Les bonnes adresses et bons plans"],entraide:["🤝 entraide-paris","Un coup de main entre Parisiens"],sites:["🌐 nouveaux-sites","Les sites et projets web à découvrir"],tech:["🧑‍💻 tech-et-gaming","Tech, jeux vidéo et discussions numériques"],creations:["🎨 vos-creations","Montre ce que tu fabriques"],vocalgeneral:["🔊 Place de la République","Salon vocal · discussions libres"],vocalpsg:["🎙️ Le virage Auteuil","Salon vocal · supporters du PSG"],vocalchill:["☕ Café du coin","Salon vocal · détente et rencontres"]};
+const seed={
+ general:[["Mathieu","M","Salut Paris ! 👋 Bienvenue dans le salon général.","16:30"],["Sarah","S","Quelqu'un a une bonne adresse de brunch vers République ?","16:34"]],
+ psg:[["Amine","A","Ici on partage les infos, les compos et les réactions autour du PSG ! 🔴🔵","16:25"],["Léo","L","Prochain rendez-vous : PSG – Paris FC, le derby s'annonce chaud ! ⚽","16:38"]],
+ paris:[["Léa","L","Vous êtes de quel arrondissement ? Moi je suis dans le 11e 🗼","16:20"]],
+ sorties:[["Sarah","S","Ça tente quelqu'un une expo ou un verre ce week-end ?","16:10"]],
+ bonsplans:[["Mathieu","M","Partagez vos bonnes adresses, restos et bons plans du quartier !","15:58"]],
+ entraide:[["Amine","A","Besoin d'un conseil ou envie de donner un coup de main ? C'est ici 🤝","15:50"]],
+ sites:[["Paris Connect","✦","Bienvenue dans le coin du web ! Découvrez les projets de la communauté.","16:00"],["FTLive","FT","⭐ SITE MIS EN AVANT — FTLive\nhttps://ftsportive.github.io/FTlive/\nLe lien principal à découvrir et à partager avec la communauté.","16:05"]],
+ tech:[["Léo","L","Vous utilisez quoi comme outils pour créer vos sites ?","15:45"]],
+ creations:[["Léa","L","Partage ici tes créations, projets et réalisations ! 🎨","15:40"]]
+};
+let active="accueil";const messages=JSON.parse(localStorage.getItem("pc_messages")||"{}");
+function escapeHTML(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function toast(t){let x=document.getElementById("toast");x.textContent=t;x.style.display="block";setTimeout(()=>x.style.display="none",2600)}
+function render(){
+ document.querySelectorAll(".channel").forEach(b=>b.classList.toggle("active",b.dataset.room===active));
+ let info=roomInfo[active];document.getElementById("heading").innerHTML=info[0]+" <span>"+info[1]+"</span>";
+ const c=document.getElementById("content");
+ if(active==="accueil"){c.innerHTML=`
+ <div class="welcome"><div class="eyebrow">🇫🇷 LE RENDEZ-VOUS DES GENS D'ICI</div><h1>Paris, c'est nous.<br>Et ça se passe ici.</h1><p>Un espace pour les Parisiens : discuter, suivre le PSG, partager ses bons plans, découvrir des sites et se retrouver en vocal.</p><button class="primary" onclick="switchRoom('general')">Rejoindre la discussion →</button> <button class="secondary" onclick="switchRoom('sites')">Découvrir les sites</button></div>
+ <div class="paris-banner"><strong>🔴🔵 FIER D’ÊTRE PARISIEN · PARIS EST MAGIQUE</strong><div>Notre ville, nos couleurs, notre passion.</div></div>
+ <div class="ticker"><span class="ticker-label">PARIS INFO</span><div class="ticker-track"><span class="ticker-text">🗼 Les Parisiens se retrouvent ici · 🔴🔵 Toute l'actu du PSG dans #actu-psg · 🌐 FTLive est le site à découvrir dans #nouveaux-sites · 🎙️ Rejoins les salons vocaux ·</span></div></div><div class="section-head"><h2>✨ Les espaces de la communauté</h2><span class="muted">Choisis ton salon</span></div>
+ <div class="tiles">
+ <div class="tile"><div class="big">💬</div><strong>Discussions générales</strong><p>Rencontre les autres membres et parle de tout.</p></div>
+ <div class="tile"><div class="big">⚽</div><strong>Passion PSG</strong><p>News, matchs, transferts et supporters.</p></div>
+ <div class="tile"><div class="big">🗼</div><strong>Vie parisienne</strong><p>Quartiers, sorties, événements et adresses.</p></div>
+ <div class="tile"><div class="big">🌐</div><strong>Nouveaux sites</strong><p>Découvre FTLive et les projets du web.</p></div>
+ <div class="tile"><div class="big">🎙️</div><strong>Salons vocaux</strong><p>Retrouve les membres pour discuter en direct.</p></div>
+ <div class="tile"><div class="big">🖥️</div><strong>Partage d'écran</strong><p>Présente un site ou partage une fenêtre.</p></div></div>
+ <div class="section-head"><h2>🌐 Site à la une</h2><span class="muted">Mis en avant par la communauté</span></div>
+ <div class="site-card"><div class="site-logo">FT</div><div style="flex:1"><strong>FTLive</strong><a href="https://ftsportive.github.io/FTlive/" target="_blank" rel="noopener">https://ftsportive.github.io/FTlive/</a><p class="muted">Le site principal du salon #nouveaux-sites</p></div><a class="primary" style="text-decoration:none" href="https://ftsportive.github.io/FTlive/" target="_blank" rel="noopener">Visiter ↗</a></div>
+ <div class="section-head"><h2>🔊 Rejoindre un vocal</h2></div><div class="tiles"><div class="tile"><strong>🔊 Place de la République</strong><p>Discussions libres</p><button class="secondary" style="margin-top:12px" onclick="switchRoom('vocalgeneral')">Rejoindre</button></div><div class="tile"><strong>🎙️ Le virage Auteuil</strong><p>Entre supporters</p><button class="secondary" style="margin-top:12px" onclick="switchRoom('vocalpsg')">Rejoindre</button></div><div class="tile"><strong>☕ Café du coin</strong><p>Chill et rencontres</p><button class="secondary" style="margin-top:12px" onclick="switchRoom('vocalchill')">Rejoindre</button></div></div>`;return;}
+ if(active.startsWith("vocal")){c.innerHTML=`<div class="chat-intro"><h2>${info[0]}</h2><div class="muted">${info[1]}</div></div><div class="voice-card"><div style="font-size:35px">🎙️</div><h2>Retrouve les Parisiens en direct</h2><p class="muted">Cette maquette permet de tester l'interface et l'accès au micro local. Les conversations entre plusieurs membres nécessitent un serveur vocal et une signalisation WebRTC.</p><div class="voice-users"><div class="avatar">M</div><div class="avatar" style="background:#a34e7d">S</div><div class="avatar" style="background:#398b83">A</div></div><div class="modal-actions"><button class="primary" id="micBtn">🎤 Activer mon micro</button><button class="secondary" id="screenBtn">🖥️ Partager mon écran</button></div><p id="voiceStatus" class="muted">Tu n'es pas connecté au vocal.</p><video id="screenPreview" autoplay muted playsinline style="display:none;width:100%;border-radius:10px;margin-top:12px"></video></div><div class="voice-card"><strong>Règles du vocal</strong><p class="muted">Respecte les autres, évite les nuisances et demande l'accord avant d'enregistrer ou de partager des contenus privés.</p></div>`;
+ document.getElementById("micBtn").onclick=async()=>{try{let stream=await navigator.mediaDevices.getUserMedia({audio:true});window.pcMic=stream;document.getElementById("voiceStatus").textContent="Micro local activé. Pour parler aux autres membres, le serveur vocal devra être connecté.";toast("Micro autorisé sur cet appareil.");}catch(e){toast("Accès au micro refusé ou indisponible.");}};
+ document.getElementById("screenBtn").onclick=async()=>{try{let s=await navigator.mediaDevices.getDisplayMedia({video:true,audio:true});window.pcScreen=s;let v=document.getElementById("screenPreview");v.srcObject=s;v.style.display="block";document.getElementById("voiceStatus").textContent="Partage d'écran local actif (aperçu sur cet appareil).";s.getVideoTracks()[0].addEventListener("ended",()=>{v.style.display="none";document.getElementById("voiceStatus").textContent="Partage d'écran arrêté.";});}catch(e){toast("Partage d'écran annulé ou non disponible.");}};
+ return;}
+ let all=[...(seed[active]||[]),...(messages[active]||[])];
+ c.innerHTML=`<div class="chat-layout"><div class="chat-intro"><h2>${info[0]}</h2><div class="muted">${info[1]} · Sois sympa, respecte les autres et profite !</div></div><div class="messages" id="messages">${all.map(m=>messageHTML(m)).join("")}</div><form class="composer" id="composer"><span style="font-size:21px;color:#8294b2">＋</span><input id="messageInput" maxlength="700" autocomplete="off" placeholder="Écrire dans #${active}..." aria-label="Ton message"><button class="primary" type="submit">Envoyer</button></form></div>`;
+ document.getElementById("composer").onsubmit=e=>{e.preventDefault();let input=document.getElementById("messageInput"),value=input.value.trim();if(!value)return;let now=new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});(messages[active]??=[]).push(["Toi","P",value,now]);localStorage.setItem("pc_messages",JSON.stringify(messages));render();document.getElementById("messageInput").focus();};
+}
+function messageHTML(m){let colors={"M":"linear-gradient(135deg,#4b83ff,#9a5ce8)","S":"#a34e7d","A":"#398b83","L":"#bd8745","FT":"#ed334d","✦":"#ed334d","P":"#477cff"};return `<div class="message"><div class="avatar" style="background:${colors[m[1]]||"#536987"}">${escapeHTML(m[1])}</div><div><div class="msg-meta">${escapeHTML(m[0])}<time>${escapeHTML(m[3])}</time></div><div class="msg-text">${escapeHTML(m[2]).replace(/(https:\/\/ftsportive\.github\.io\/FTlive\/)/g,'<a href="$1" target="_blank" rel="noopener" style="color:#9fc0ff">$1</a>')}</div></div></div>`;}
+function switchRoom(r){active=r;render();document.getElementById("sidebar").classList.remove("open");}
+document.querySelectorAll(".channel").forEach(b=>b.addEventListener("click",()=>switchRoom(b.dataset.room)));
+document.getElementById("menuBtn").onclick=()=>document.getElementById("sidebar").classList.toggle("open");
+function openModal(title,body){document.getElementById("modalBody").innerHTML=`<h2>${title}</h2>${body}`;document.getElementById("modalBackdrop").style.display="grid";}
+document.getElementById("closeModal").onclick=()=>document.getElementById("modalBackdrop").style.display="none";
+document.getElementById("modalBackdrop").onclick=e=>{if(e.target.id==="modalBackdrop")e.currentTarget.style.display="none"};
+document.getElementById("inviteBtn").onclick=()=>openModal("＋ Inviter des Parisiens",`<p>Fais découvrir PARIS CONNECT à tes amis. Copie l'adresse de cette page et envoie-la leur.</p><div class="modal-actions"><button class="primary" onclick="navigator.clipboard?.writeText(location.href).then(()=>toast('Lien copié !')).catch(()=>toast('Copie non disponible'))">Copier le lien</button></div>`);document.getElementById("helpBtn").onclick=()=>openModal("À propos de PARIS CONNECT",`<p>Une maquette de communauté parisienne : salons de discussion, espace PSG, vie locale, découvertes web, vocaux et partage d'écran.</p><p><b>À savoir :</b> les messages de cette démo sont stockés uniquement dans le navigateur. Les comptes, la modération multi-utilisateur, les appels collectifs et le partage d'écran entre membres nécessitent un backend, une authentification et un serveur temps réel.</p>`);
+
+
+// ESPACE ADMINISTRATEUR — mode démonstration local.
+// Remplace le mot de passe ci-dessous. Ne pas considérer cela comme une sécurité serveur.
 const ADMIN_DEMO_PASSWORD = "PSG";
-
-const roomInfo = {
-    accueil: ["🏙️ Accueil", "Bienvenue chez toi"],
-    general: ["💬 général", "Le grand salon de discussion"],
-    psg: ["🔴 actu-psg", "Toute l'actualité du Paris Saint-Germain"],
-    paris: ["🗼 vie-parisienne", "La vie dans nos quartiers"],
-    sorties: ["🍻 sorties-et-rencontres", "Les sorties à Paris"],
-    bonsplans: ["💡 bons-plans", "Les bonnes adresses"],
-    entraide: ["🤝 entraide-paris", "Entraide entre Parisiens"],
-    sites: ["🌐 nouveaux-sites", "Les sites à découvrir"],
-    tech: ["🧑‍💻 tech-et-gaming", "Tech et jeux vidéo"],
-    creations: ["🎨 vos-creations", "Les créations des membres"],
-    vocalgeneral: ["🔊 Place de la République", "Salon vocal"],
-    vocalpsg: ["🎙️ Le virage Auteuil", "Salon vocal supporters"],
-    vocalchill: ["☕ Café du coin", "Salon vocal détente"]
-};
-
-let activeRoom = "accueil";
-
-const messages = JSON.parse(
-    localStorage.getItem("pc_messages") || "{}"
-);
-
-const seed = {
-    general: [
-        ["Mathieu", "Salut Paris ! Bienvenue !"],
-        ["Sarah", "Quelqu'un connaît un bon brunch vers République ?"]
-    ],
-    psg: [
-        ["Amine", "Bienvenue dans le salon des supporters du PSG ! 🔴🔵"],
-        ["Léo", "On parle du prochain match ici ! ⚽"]
-    ],
-    paris: [
-        ["Léa", "Vous êtes de quel arrondissement ?"]
-    ],
-    sorties: [
-        ["Sarah", "Ça tente quelqu'un une sortie ce week-end ?"]
-    ],
-    bonsplans: [
-        ["Mathieu", "Partageons nos bonnes adresses !"]
-    ],
-    entraide: [
-        ["Amine", "Bienvenue dans l'entraide parisienne."]
-    ],
-    sites: [
-        ["Paris Connect", "Découvrez FTLive : https://ftsportive.github.io/FTlive/"]
-    ],
-    tech: [
-        ["Léo", "Bienvenue dans le salon tech et gaming."]
-    ],
-    creations: [
-        ["Léa", "Partage ici tes créations !"]
-    ]
-};
-
-function escapeHTML(value) {
-    return String(value).replace(/[&<>"']/g, char => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
-    }[char]));
-}
-
-function readLog(key) {
-    try {
-        return JSON.parse(localStorage.getItem(key) || "[]");
-    } catch {
-        return [];
-    }
-}
-
-function recordSiteEntry(pseudo) {
-    const now = new Date().toISOString();
-
-    const connections = readLog("pc_admin_connection_log");
-    connections.unshift({pseudo, timestamp: now});
-
-    localStorage.setItem(
-        "pc_admin_connection_log",
-        JSON.stringify(connections.slice(0, 1000))
-    );
-
-    const activity = readLog("pc_admin_activity_log");
-    activity.unshift({
-        type: "Connexion au site",
-        pseudo,
-        timestamp: now
-    });
-
-    localStorage.setItem(
-        "pc_admin_activity_log",
-        JSON.stringify(activity.slice(0, 1500))
-    );
-}
-
-function switchRoom(room) {
-    activeRoom = room;
-    render();
-}
-
-document.querySelectorAll("[data-room]").forEach(button => {
-    button.addEventListener("click", () => {
-        switchRoom(button.dataset.room);
-    });
-});
-
-function render() {
-    const info = roomInfo[activeRoom];
-
-    document.getElementById("heading").textContent = info[0];
-
-    const content = document.getElementById("content");
-
-    if (activeRoom === "accueil") {
-        content.innerHTML = `
-            <h1>Paris, c'est nous.</h1>
-            <p>Et ça se passe ici.</p>
-            <p>Un espace pour les Parisiens : discuter,
-            suivre le PSG, partager ses bons plans
-            et se retrouver.</p>
-
-            <button onclick="switchRoom('general')">
-                Rejoindre la discussion
-            </button>
-
-            <button onclick="switchRoom('sites')">
-                Découvrir les sites
-            </button>
-
-            <h2>✨ Les espaces de la communauté</h2>
-            <p>💬 Discussions générales</p>
-            <p>⚽ Passion PSG</p>
-            <p>🗼 Vie parisienne</p>
-            <p>🌐 Nouveaux sites</p>
-            <p>🎙️ Salons vocaux</p>
-            <p>🖥️ Partage d'écran</p>
-
-            <h2>🌐 Site à la une</h2>
-            <a href="https://ftsportive.github.io/FTlive/" target="_blank">
-                FTLive
-            </a>
-        `;
-        return;
-    }
-
-    if (activeRoom.startsWith("vocal")) {
-        content.innerHTML = `
-            <h2>${info[0]}</h2>
-            <p>${info[1]}</p>
-            <p>Les appels entre membres nécessitent
-            un serveur vocal connecté.</p>
-        `;
-        return;
-    }
-
-    const allMessages = [
-        ...(seed[activeRoom] || []),
-        ...(messages[activeRoom] || [])
-    ];
-
-    content.innerHTML = `
-        <h2>${info[0]}</h2>
-        <p>${info[1]}</p>
-
-        <div id="messages">
-            ${allMessages.map(message => `
-                <p><strong>${escapeHTML(message[0])} :</strong>
-                ${escapeHTML(message[1])}</p>
-            `).join("")}
-        </div>
-
-        <form id="composer">
-            <input id="messageInput"
-                maxlength="700"
-                placeholder="Écrire un message..."
-                required>
-            <button type="submit">Envoyer</button>
-        </form>
-    `;
-
-    document.getElementById("composer").onsubmit = event => {
-        event.preventDefault();
-
-        const input = document.getElementById("messageInput");
-        const value = input.value.trim();
-
-        if (!value) return;
-
-        messages[activeRoom] ??= [];
-
-        messages[activeRoom].push([
-            sessionStorage.getItem("pc_pseudo") || "Membre",
-            value
-        ]);
-
-        localStorage.setItem(
-            "pc_messages",
-            JSON.stringify(messages)
-        );
-
-        render();
-    };
-}
-
-// Connexion par pseudo
-document.getElementById("loginForm").onsubmit = event => {
-    event.preventDefault();
-
-    const pseudo = document.getElementById("loginPseudo")
-        .value.trim();
-
-    if (!/^[\p{L}\p{N}_-]{2,20}$/u.test(pseudo)) {
-        document.getElementById("loginError").textContent =
-            "Utilise 2 à 20 caractères : lettres, chiffres, _ ou -.";
-        return;
-    }
-
-    recordSiteEntry(pseudo);
-
-    sessionStorage.setItem("pc_pseudo", pseudo);
-
-    document.getElementById("profilePseudo").textContent = pseudo;
-    document.getElementById("loginOverlay").hidden = true;
-    document.getElementById("appShell").hidden = false;
-
-    render();
-};
-
-// Restaurer la session
-const savedPseudo = sessionStorage.getItem("pc_pseudo");
-
-if (savedPseudo) {
-    document.getElementById("profilePseudo").textContent = savedPseudo;
-    document.getElementById("loginOverlay").hidden = true;
-    document.getElementById("appShell").hidden = false;
-}
-
-// Espace administrateur
+const ADMIN_LOG_KEY = "pc_admin_connection_log";
+const ADMIN_ACTIVITY_KEY = "pc_admin_activity_log";
 const adminOverlay = document.getElementById("adminOverlay");
 const adminLogin = document.getElementById("adminLogin");
 const adminDashboard = document.getElementById("adminDashboard");
 const adminContent = document.getElementById("adminContent");
+function adminRead(key){try{return JSON.parse(localStorage.getItem(key)||"[]")}catch(e){return []}}
+function adminDate(v){const d=new Date(v);return isNaN(d)? "Date inconnue":d.toLocaleString("fr-FR")}
+function recordSiteEntry(pseudo){
+ const now=new Date().toISOString();
+ const rows=adminRead(ADMIN_LOG_KEY);rows.unshift({pseudo,timestamp:now});localStorage.setItem(ADMIN_LOG_KEY,JSON.stringify(rows.slice(0,1000)));
+ const acts=adminRead(ADMIN_ACTIVITY_KEY);acts.unshift({type:"Connexion au site",pseudo,timestamp:now});localStorage.setItem(ADMIN_ACTIVITY_KEY,JSON.stringify(acts.slice(0,1500)));
+}
+function adminTab(tab){
+ document.querySelectorAll(".admin-tab").forEach(b=>b.classList.toggle("active",b.dataset.adminTab===tab));
+ const rows=adminRead(ADMIN_LOG_KEY),acts=adminRead(ADMIN_ACTIVITY_KEY),names=[...new Set(rows.map(x=>x.pseudo))];
+ if(tab==="overview"){
+  adminContent.innerHTML=`<div class="admin-stats"><div class="admin-stat"><b>${rows.length}</b><span>Connexions enregistrées sur ce navigateur</span></div><div class="admin-stat"><b>${names.length}</b><span>Pseudos différents</span></div><div class="admin-stat"><b>${acts.length}</b><span>Événements locaux</span></div></div><div class="admin-card"><h3>Dernières connexions</h3>${rows.length?`<div class="admin-table-wrap"><table class="admin-table"><tr><th>Pseudo</th><th>Date et heure</th></tr>${rows.slice(0,8).map(x=>`<tr><td>${escapeHTML(x.pseudo)}</td><td>${escapeHTML(adminDate(x.timestamp))}</td></tr>`).join("")}</table></div>`:`<div class="admin-empty">Aucune connexion enregistrée.</div>`}</div>`;
+ }else if(tab==="connections"){
+  adminContent.innerHTML=`<div class="admin-card"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><h3>Historique des connexions</h3><button class="small-btn" id="exportConnections">Exporter en CSV</button></div>${rows.length?`<div class="admin-table-wrap"><table class="admin-table"><tr><th>#</th><th>Pseudo saisi</th><th>Date</th><th>Heure</th></tr>${rows.map((x,i)=>{const d=new Date(x.timestamp);return `<tr><td>${i+1}</td><td>${escapeHTML(x.pseudo)}</td><td>${escapeHTML(d.toLocaleDateString("fr-FR"))}</td><td>${escapeHTML(d.toLocaleTimeString("fr-FR"))}</td></tr>`}).join("")}</table></div>`:`<div class="admin-empty">Aucune connexion enregistrée.</div>`}</div>`;
+  document.getElementById("exportConnections").onclick=()=>{
+   const csv=["Pseudo;Date;Heure",...rows.map(x=>{const d=new Date(x.timestamp);return `${x.pseudo};${d.toLocaleDateString("fr-FR")};${d.toLocaleTimeString("fr-FR")}`})].join("\n");
+   const url=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}));const a=document.createElement("a");a.href=url;a.download="historique-paris-connect.csv";a.click();URL.revokeObjectURL(url);
+  };
+ }else if(tab==="members"){
+  adminContent.innerHTML=`<div class="admin-card"><h3>Pseudos enregistrés</h3>${names.length?`<div class="admin-table-wrap"><table class="admin-table"><tr><th>Pseudo</th><th>Nombre de connexions</th><th>Dernière connexion</th></tr>${names.map(n=>{const a=rows.filter(x=>x.pseudo===n);return `<tr><td>${escapeHTML(n)}</td><td>${a.length}</td><td>${escapeHTML(adminDate(a[0].timestamp))}</td></tr>`}).join("")}</table></div>`:`<div class="admin-empty">Aucun pseudo enregistré.</div>`}</div>`;
+ }else{
+  adminContent.innerHTML=`<div class="admin-card"><h3>Journal d'activité</h3>${acts.length?`<div class="admin-table-wrap"><table class="admin-table"><tr><th>Événement</th><th>Pseudo</th><th>Date et heure</th></tr>${acts.map(x=>`<tr><td>${escapeHTML(x.type)}</td><td>${escapeHTML(x.pseudo)}</td><td>${escapeHTML(adminDate(x.timestamp))}</td></tr>`).join("")}</table></div>`:`<div class="admin-empty">Aucune activité enregistrée.</div>`}</div>`;
+ }
+}
+document.getElementById("openAdmin").onclick=()=>{adminOverlay.style.display="block";adminLogin.style.display="block";adminDashboard.style.display="none";document.getElementById("adminPassword").value="";document.getElementById("adminError").style.display="none";};
+document.getElementById("cancelAdmin").onclick=()=>adminOverlay.style.display="none";
+document.getElementById("closeAdmin").onclick=()=>adminOverlay.style.display="none";
+document.getElementById("adminLogout").onclick=()=>{adminLogin.style.display="block";adminDashboard.style.display="none";document.getElementById("adminPassword").value="";};
+document.getElementById("adminLoginForm").onsubmit=e=>{e.preventDefault();if(document.getElementById("adminPassword").value!==ADMIN_DEMO_PASSWORD){const x=document.getElementById("adminError");x.textContent="Mot de passe incorrect.";x.style.display="block";return;}adminLogin.style.display="none";adminDashboard.style.display="block";adminTab("overview");};
+document.querySelectorAll(".admin-tab").forEach(b=>b.onclick=()=>adminTab(b.dataset.adminTab));
 
-document.getElementById("openAdmin").onclick = () => {
-    adminOverlay.hidden = false;
-    adminLogin.hidden = false;
-    adminDashboard.hidden = true;
-    document.getElementById("adminPassword").value = "";
-};
-
-document.getElementById("cancelAdmin").onclick = () => {
-    adminOverlay.hidden = true;
-};
-
-document.getElementById("closeAdmin").onclick = () => {
-    adminOverlay.hidden = true;
-};
-
-document.getElementById("adminLogout").onclick = () => {
-    adminLogin.hidden = false;
-    adminDashboard.hidden = true;
-};
-
-document.getElementById("adminLoginForm").onsubmit = event => {
-    event.preventDefault();
-
-    const password = document.getElementById("adminPassword").value;
-
-    if (password !== ADMIN_DEMO_PASSWORD) {
-        document.getElementById("adminError").textContent =
-            "Mot de passe incorrect.";
-        return;
-    }
-
-    adminLogin.hidden = true;
-    adminDashboard.hidden = false;
-
-    adminTab("overview");
-};
-
-function adminTab(tab) {
-    const connections = readLog("pc_admin_connection_log");
-    const activity = readLog("pc_admin_activity_log");
-
-    const names = [...new Set(connections.map(item => item.pseudo))];
-
-    const dateFormat = value =>
-        new Date(value).toLocaleString("fr-FR");
-
-    if (tab === "overview") {
-        adminContent.innerHTML = `
-            <h2>Vue d'ensemble</h2>
-            <p>Connexions : ${connections.length}</p>
-            <p>Pseudos différents : ${names.length}</p>
-            <p>Événements : ${activity.length}</p>
-        `;
-    }
-
-    if (tab === "connections") {
-        adminContent.innerHTML = `
-            <h2>Historique des connexions</h2>
-            ${connections.map(item => `
-                <p>${escapeHTML(item.pseudo)}
-                — ${dateFormat(item.timestamp)}</p>
-            `).join("") || "<p>Aucune connexion.</p>"}
-            <button id="exportConnections">Exporter en CSV</button>
-        `;
-
-        document.getElementById("exportConnections").onclick = () => {
-            const csv = [
-                "Pseudo;Date",
-                ...connections.map(item =>
-                    `${item.pseudo};${dateFormat(item.timestamp)}`
-                )
-            ].join("\n");
-
-            const url = URL.createObjectURL(
-                new Blob(["\ufeff" + csv], {type: "text/csv"})
-            );
-
-            const link = document.createElement("a");
-            link.href = url;
-            link.download = "historique-paris-connect.csv";
-            link.click();
-
-            URL.revokeObjectURL(url);
-        };
-    }
-
-    if (tab === "members") {
-        adminContent.innerHTML = `
-            <h2>Pseudos enregistrés</h2>
-            ${names.map(name => `
-                <p>${escapeHTML(name)}</p>
-            `).join("") || "<p>Aucun pseudo enregistré.</p>"}
-        `;
-    }
-
-    if (tab === "activity") {
-        adminContent.innerHTML = `
-            <h2>Journal d'activité</h2>
-            ${activity.map(item => `
-                <p>${escapeHTML(item.type)}
-                — ${escapeHTML(item.pseudo)}
-                — ${dateFormat(item.timestamp)}</p>
-            `).join("") || "<p>Aucune activité.</p>"}
-        `;
-    }
+// Connexion par pseudo (mode prototype local).
+const RESERVED_ADMIN_PSEUDO = "ADMIN_PSG";
+const loginOverlay = document.getElementById("loginOverlay");
+const appShell = document.getElementById("appShell");
+const loginForm = document.getElementById("loginForm");
+const loginPseudo = document.getElementById("loginPseudo");
+const loginError = document.getElementById("loginError");
+loginForm.addEventListener("submit", (event) => {
+ event.preventDefault();
+ const pseudo = loginPseudo.value.trim().replace(/\s+/g," ");
+ if (!/^[\p{L}\p{N}_-]{2,20}$/u.test(pseudo)) {
+  loginError.textContent = "Utilise 2 à 20 caractères : lettres, chiffres, _ ou -.";
+  loginError.style.display = "block"; return;
+ }
+ recordSiteEntry(pseudo);
+ sessionStorage.setItem("pc_pseudo", pseudo);
+ document.getElementById("profilePseudo").textContent = pseudo;
+ document.querySelector(".profile .avatar").textContent = pseudo.charAt(0).toUpperCase();
+ loginError.style.display = "none";
+ loginOverlay.style.display = "none";
+ appShell.style.display = "block";
+ try{const p=JSON.parse(localStorage.getItem(prefKey)||"{}");if(p.autoplay&&audioPlayer.src)audioPlayer.play().catch(()=>updateMusicStatus("Clique sur Lancer ma musique pour reprendre la lecture."));}catch{}
+});
+const savedPseudo = sessionStorage.getItem("pc_pseudo");
+if (savedPseudo) {
+ document.getElementById("profilePseudo").textContent = savedPseudo;
+ document.querySelector(".profile .avatar").textContent = savedPseudo.charAt(0).toUpperCase();
+ loginOverlay.style.display = "none";
+ appShell.style.display = "block";
 }
 
-document.querySelectorAll("[data-admin-tab]").forEach(button => {
-    button.onclick = () => adminTab(button.dataset.adminTab);
-});
+// Préférences personnelles : thèmes, fonds, playlist audio locale.
+const prefKey="pc_visual_preferences_v1";
+const prefs=(()=>{try{return JSON.parse(localStorage.getItem(prefKey)||"{}")}catch{return {}}})();
+const settingsOverlay=document.getElementById("settingsOverlay");
+const audioPlayer=document.getElementById("parisAudio");
+let audioFiles=[];
+let selectedAudioUrl="";
+function applyTheme(theme){document.body.dataset.theme=theme||"paris";}
+function applyWallpaper(name){
+ const patterns={
+  stadium:"radial-gradient(ellipse at 15% 15%,#17458a88,transparent 38%),radial-gradient(ellipse at 85% 85%,#d51e4380,transparent 38%),repeating-linear-gradient(45deg,#ffffff07 0 3px,transparent 3px 18px),linear-gradient(135deg,#071326,#111c36)",
+  flag:"linear-gradient(90deg,#123d86 0 33%,#f2f4f8 33% 66%,#e32645 66%)",
+  night:"radial-gradient(circle at 20% 20%,#f6c65b44 0 2px,transparent 3px),radial-gradient(circle at 70% 40%,#ffffff33 0 2px,transparent 3px),linear-gradient(145deg,#07142b,#172e55 55%,#4a1735)",
+  smoke:"radial-gradient(ellipse at 20% 70%,#1d5bc088,transparent 45%),radial-gradient(ellipse at 80% 30%,#e3264588,transparent 45%),linear-gradient(120deg,#081326,#1c2340)"
+ };
+ document.body.style.backgroundImage=patterns[name]||patterns.stadium;
+ document.body.style.backgroundAttachment="fixed";
+}
+function refreshTrackList(){const select=document.getElementById("trackChoice");select.innerHTML="";if(!audioFiles.length){select.add(new Option("Aucun fichier ajouté",""));return;}audioFiles.forEach((f,i)=>select.add(new Option(f.name,String(i))));}
+function updateMusicStatus(text){document.getElementById("musicStatus").textContent=text;}function loadTrack(index,autoPlay=false){if(!audioFiles[index])return; if(selectedAudioUrl)URL.revokeObjectURL(selectedAudioUrl);selectedAudioUrl=URL.createObjectURL(audioFiles[index]);audioPlayer.src=selectedAudioUrl;audioPlayer.volume=(Number(document.getElementById("musicVolume").value)||35)/100;document.getElementById("trackChoice").value=String(index);localStorage.setItem(prefKey,JSON.stringify({...prefs,trackName:audioFiles[index].name,volume:audioPlayer.volume,autoplay:document.getElementById("musicAutoplay").checked}));updateMusicStatus("Sélection : "+audioFiles[index].name);if(autoPlay)audioPlayer.play().then(()=>updateMusicStatus("Lecture : "+audioFiles[index].name)).catch(()=>updateMusicStatus("Lecture bloquée par le navigateur : appuie sur Lancer ma musique."));}
+document.getElementById("openSettings").addEventListener("click",()=>{settingsOverlay.style.display="block";document.getElementById("themeChoice").value=document.body.dataset.theme||"paris";document.getElementById("wallpaperChoice").value=prefs.wallpaper||"stadium";document.getElementById("musicVolume").value=prefs.volume!==undefined?Math.round(prefs.volume*100):35;document.getElementById("volumeValue").textContent=document.getElementById("musicVolume").value+"%";document.getElementById("musicAutoplay").checked=!!prefs.autoplay;});
+document.getElementById("closeSettings").onclick=()=>settingsOverlay.style.display="none";
+document.getElementById("themeChoice").onchange=e=>applyTheme(e.target.value);
+document.getElementById("wallpaperChoice").onchange=e=>{applyWallpaper(e.target.value);prefs.wallpaper=e.target.value;};
+const MEDIA_DB="parisConnectMedia", MEDIA_STORE="tracks";
+function openMediaDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(MEDIA_DB,1);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains(MEDIA_STORE))req.result.createObjectStore(MEDIA_STORE,{keyPath:"id"});};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}
+async function saveTracks(files){const db=await openMediaDB();await new Promise((resolve,reject)=>{const tx=db.transaction(MEDIA_STORE,"readwrite"),store=tx.objectStore(MEDIA_STORE);store.clear();files.forEach((f,i)=>store.put({id:String(i),name:f.name,type:f.type,blob:f}));tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});db.close();}
+async function restoreTracks(){try{const db=await openMediaDB();const rows=await new Promise((resolve,reject)=>{const req=db.transaction(MEDIA_STORE).objectStore(MEDIA_STORE).getAll();req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});db.close();audioFiles=rows.sort((a,b)=>Number(a.id)-Number(b.id)).map(x=>new File([x.blob],x.name,{type:x.type}));refreshTrackList();const saved=JSON.parse(localStorage.getItem(prefKey)||"{}");if(audioFiles.length){const index=Math.max(0,audioFiles.findIndex(f=>f.name===saved.trackName));loadTrack(index,false);if(saved.autoplay){audioPlayer.play().then(()=>updateMusicStatus("Reprise de ta musique : "+audioFiles[index].name)).catch(()=>updateMusicStatus("Ta musique est prête. Appuie sur Lancer ma musique si le navigateur bloque la reprise automatique."));}}}catch(err){updateMusicStatus("Le stockage audio persistant n'est pas disponible dans ce navigateur.");}}
+document.getElementById("musicFiles").addEventListener("change",async e=>{audioFiles=Array.from(e.target.files||[]);refreshTrackList();if(audioFiles.length){try{await saveTracks(audioFiles);document.getElementById("trackChoice").value="0";loadTrack(0,false);updateMusicStatus(audioFiles.length+" fichier(s) audio enregistré(s) sur cet appareil.");}catch(err){updateMusicStatus("Impossible de mémoriser les fichiers audio sur cet appareil.");}}});
+document.getElementById("trackChoice").onchange=e=>{if(e.target.value!=="")loadTrack(Number(e.target.value),false);};
+document.getElementById("musicVolume").oninput=e=>{audioPlayer.volume=Number(e.target.value)/100;document.getElementById("volumeValue").textContent=e.target.value+"%";};
+document.getElementById("playMusic").onclick=()=>{if(!audioPlayer.src){updateMusicStatus("Ajoute d'abord un fichier audio personnel.");return;}audioPlayer.play().then(()=>updateMusicStatus("Lecture en cours.")).catch(()=>updateMusicStatus("Impossible de lancer ce fichier audio."));};
+document.getElementById("stopMusic").onclick=()=>{audioPlayer.pause();updateMusicStatus("Musique arrêtée.");};
+document.getElementById("wallpaperFile").addEventListener("change",e=>{const file=e.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{document.body.style.backgroundImage=`linear-gradient(#07132688,#07132699),url("${reader.result}")`;document.body.style.backgroundSize="cover";document.body.style.backgroundPosition="center";try{localStorage.setItem("pc_custom_wallpaper",reader.result);localStorage.setItem(prefKey,JSON.stringify({...prefs,wallpaper:"custom"}));}catch{toast("Image trop volumineuse pour être mémorisée. Elle reste visible jusqu'à fermeture.");}};reader.readAsDataURL(file);});
+document.getElementById("saveSettings").onclick=()=>{const p={theme:document.getElementById("themeChoice").value,wallpaper:document.getElementById("wallpaperChoice").value,volume:Number(document.getElementById("musicVolume").value)/100,autoplay:document.getElementById("musicAutoplay").checked};localStorage.setItem(prefKey,JSON.stringify(p));applyTheme(p.theme);if(p.wallpaper!=="custom")applyWallpaper(p.wallpaper);audioPlayer.volume=p.volume;settingsOverlay.style.display="none";toast("Tes préférences parisiennes sont enregistrées !");};
+document.getElementById("resetSettings").onclick=()=>{localStorage.removeItem(prefKey);localStorage.removeItem("pc_custom_wallpaper");applyTheme("paris");applyWallpaper("stadium");audioPlayer.pause();document.getElementById("themeChoice").value="paris";document.getElementById("wallpaperChoice").value="stadium";document.getElementById("musicAutoplay").checked=false;document.getElementById("musicVolume").value=35;document.getElementById("volumeValue").textContent="35%";toast("Thème parisien par défaut restauré.");};
+// Appliquer les préférences conservées à la prochaine visite.
+applyTheme(prefs.theme||"paris");
+if(prefs.wallpaper==="custom"){const saved=localStorage.getItem("pc_custom_wallpaper");if(saved){document.body.style.backgroundImage=`linear-gradient(#07132666,#07132677),url("${saved}")`;document.body.style.backgroundSize="cover";document.body.style.backgroundPosition="center";}}else applyWallpaper(prefs.wallpaper||"stadium");
+audioPlayer.volume=prefs.volume!==undefined?prefs.volume:.35;
+// Les fichiers audio importés sont conservés dans IndexedDB sur cet appareil.
+// Reprise automatique tentée si elle a été activée ; le navigateur peut exiger un clic.
+restoreTracks();
 
 render();
 </script>
-
-</body>
-</html>
+</body></html>
