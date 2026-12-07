@@ -1,125 +1,469 @@
-const roomInfo={
- accueil:["🏙️ Accueil","Bienvenue chez toi"],general:["💬 général","Le grand salon où tout le monde se retrouve"],psg:["🔴 actu-psg","Toute l'actualité du Paris Saint-Germain"],paris:["🗼 vie-parisienne","La vie dans nos quartiers"],sorties:["🍻 sorties-et-rencontres","On se retrouve dans Paris"],bonsplans:["💡 bons-plans","Les bonnes adresses et bons plans"],entraide:["🤝 entraide-paris","Un coup de main entre Parisiens"],sites:["🌐 nouveaux-sites","Les sites et projets web à découvrir"],tech:["🧑‍💻 tech-et-gaming","Tech, jeux vidéo et discussions numériques"],creations:["🎨 vos-creations","Montre ce que tu fabriques"],vocalgeneral:["🔊 Place de la République","Salon vocal · discussions libres"],vocalpsg:["🎙️ Le virage Auteuil","Salon vocal · supporters du PSG"],vocalchill:["☕ Café du coin","Salon vocal · détente et rencontres"]};
-const seed={
- general:[["Mathieu","M","Salut Paris ! 👋 Bienvenue dans le salon général.","16:30"],["Sarah","S","Quelqu'un a une bonne adresse de brunch vers République ?","16:34"]],
- psg:[["Amine","A","Ici on partage les infos, les compos et les réactions autour du PSG ! 🔴🔵","16:25"],["Léo","L","Prochain rendez-vous : PSG – Paris FC, le derby s'annonce chaud ! ⚽","16:38"]],
- paris:[["Léa","L","Vous êtes de quel arrondissement ? Moi je suis dans le 11e 🗼","16:20"]],
- sorties:[["Sarah","S","Ça tente quelqu'un une expo ou un verre ce week-end ?","16:10"]],
- bonsplans:[["Mathieu","M","Partagez vos bonnes adresses, restos et bons plans du quartier !","15:58"]],
- entraide:[["Amine","A","Besoin d'un conseil ou envie de donner un coup de main ? C'est ici 🤝","15:50"]],
- sites:[["Paris Connect","✦","Bienvenue dans le coin du web ! Découvrez les projets de la communauté.","16:00"],["FTLive","FT","⭐ SITE MIS EN AVANT — FTLive\nhttps://ftsportive.github.io/FTlive/\nLe lien principal à découvrir et à partager avec la communauté.","16:05"]],
- tech:[["Léo","L","Vous utilisez quoi comme outils pour créer vos sites ?","15:45"]],
- creations:[["Léa","L","Partage ici tes créations, projets et réalisations ! 🎨","15:40"]]
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PARIS CONNECT</title>
+</head>
+<body>
+
+<div id="loginOverlay">
+    <h1>✦ PARIS CONNECT</h1>
+    <p>La communauté parisienne</p>
+    <form id="loginForm">
+        <label for="loginPseudo">Ton pseudo</label>
+        <input id="loginPseudo" maxlength="20" placeholder="Ex. Parisien75" required>
+        <p>ADMIN_PSG est réservé aux admins.</p>
+        <button type="submit">Entrer sur PARIS CONNECT</button>
+        <p id="loginError"></p>
+    </form>
+</div>
+
+<div id="appShell" hidden>
+    <header>
+        <h1>✦ PARIS CONNECT</h1>
+        <p>Bienvenue <strong id="profilePseudo"></strong></p>
+        <button id="openAdmin">🔒 Espace privé · Admin</button>
+    </header>
+
+    <nav>
+        <h3>ACCUEIL</h3>
+        <button data-room="accueil">🏙️ Accueil</button>
+        <button data-room="general">💬 général</button>
+
+        <h3>COMMUNAUTÉ</h3>
+        <button data-room="psg">🔴 actu-psg</button>
+        <button data-room="paris">🗼 vie-parisienne</button>
+        <button data-room="sorties">🍻 sorties-et-rencontres</button>
+        <button data-room="bonsplans">💡 bons-plans</button>
+        <button data-room="entraide">🤝 entraide-paris</button>
+
+        <h3>LE COIN DU WEB</h3>
+        <button data-room="sites">🌐 nouveaux-sites</button>
+        <button data-room="tech">🧑‍💻 tech-et-gaming</button>
+        <button data-room="creations">🎨 vos-creations</button>
+
+        <h3>SALONS VOCAUX</h3>
+        <button data-room="vocalgeneral">🔊 Place de la République</button>
+        <button data-room="vocalpsg">🎙️ Le virage Auteuil</button>
+        <button data-room="vocalchill">☕ Café du coin</button>
+    </nav>
+
+    <main>
+        <h2 id="heading">🏙️ Accueil</h2>
+        <section id="content"></section>
+    </main>
+
+    <aside>
+        <h2>📍 À LA UNE À PARIS</h2>
+        <h3>⚽ PSG – Paris FC</h3>
+        <p>Samedi 12 décembre 2026 à 17h15</p>
+        <p>Parc des Princes</p>
+        <p>Les informations du match seront affichées ici.</p>
+
+        <h3>🌐 Site à découvrir</h3>
+        <a href="https://ftsportive.github.io/FTlive/" target="_blank">
+            FTLive
+        </a>
+
+        <h3>🟢 Membres en ligne</h3>
+        <p>Mathieu</p>
+        <p>Sarah</p>
+        <p>Amine</p>
+        <p>Léa</p>
+    </aside>
+</div>
+
+<div id="adminOverlay" hidden>
+    <section id="adminLogin">
+        <h2>🔒 Espace privé</h2>
+        <p>Réservé aux administrateurs de PARIS CONNECT.</p>
+
+        <form id="adminLoginForm">
+            <label for="adminPassword">Mot de passe administrateur</label>
+            <input id="adminPassword" type="password" placeholder="Mot de passe" required>
+            <button type="submit">Déverrouiller</button>
+            <p id="adminError"></p>
+        </form>
+
+        <button id="cancelAdmin">Retour au site</button>
+    </section>
+
+    <section id="adminDashboard" hidden>
+        <h1>🔐 Administration PARIS CONNECT</h1>
+
+        <button data-admin-tab="overview">Vue d'ensemble</button>
+        <button data-admin-tab="connections">Historique des connexions</button>
+        <button data-admin-tab="members">Pseudos enregistrés</button>
+        <button data-admin-tab="activity">Journal d'activité</button>
+
+        <div id="adminContent"></div>
+
+        <button id="adminLogout">Verrouiller</button>
+        <button id="closeAdmin">Fermer</button>
+    </section>
+</div>
+
+<script>
+const ADMIN_DEMO_PASSWORD = "PSG";
+
+const roomInfo = {
+    accueil: ["🏙️ Accueil", "Bienvenue chez toi"],
+    general: ["💬 général", "Le grand salon de discussion"],
+    psg: ["🔴 actu-psg", "Toute l'actualité du Paris Saint-Germain"],
+    paris: ["🗼 vie-parisienne", "La vie dans nos quartiers"],
+    sorties: ["🍻 sorties-et-rencontres", "Les sorties à Paris"],
+    bonsplans: ["💡 bons-plans", "Les bonnes adresses"],
+    entraide: ["🤝 entraide-paris", "Entraide entre Parisiens"],
+    sites: ["🌐 nouveaux-sites", "Les sites à découvrir"],
+    tech: ["🧑‍💻 tech-et-gaming", "Tech et jeux vidéo"],
+    creations: ["🎨 vos-creations", "Les créations des membres"],
+    vocalgeneral: ["🔊 Place de la République", "Salon vocal"],
+    vocalpsg: ["🎙️ Le virage Auteuil", "Salon vocal supporters"],
+    vocalchill: ["☕ Café du coin", "Salon vocal détente"]
 };
-let active="accueil";const messages=JSON.parse(localStorage.getItem("pc_messages")||"{}");
-function escapeHTML(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function toast(t){let x=document.getElementById("toast");x.textContent=t;x.style.display="block";setTimeout(()=>x.style.display="none",2600)}
-function render(){
- document.querySelectorAll(".channel").forEach(b=>b.classList.toggle("active",b.dataset.room===active));
- let info=roomInfo[active];document.getElementById("heading").innerHTML=info[0]+" <span>"+info[1]+"</span>";
- const c=document.getElementById("content");
- if(active==="accueil"){c.innerHTML=`
- <div class="welcome"><div class="eyebrow">🇫🇷 LE RENDEZ-VOUS DES GENS D'ICI</div><h1>Paris, c'est nous.<br>Et ça se passe ici.</h1><p>Un espace pour les Parisiens : discuter, suivre le PSG, partager ses bons plans, découvrir des sites et se retrouver en vocal.</p><button class="primary" onclick="switchRoom('general')">Rejoindre la discussion →</button> <button class="secondary" onclick="switchRoom('sites')">Découvrir les sites</button></div>
- <div class="ticker"><span class="ticker-label">PARIS INFO</span><div class="ticker-track"><span class="ticker-text">🗼 Les Parisiens se retrouvent ici · 🔴🔵 Toute l'actu du PSG dans #actu-psg · 🌐 FTLive est le site à découvrir dans #nouveaux-sites · 🎙️ Rejoins les salons vocaux ·</span></div></div><div class="section-head"><h2>✨ Les espaces de la communauté</h2><span class="muted">Choisis ton salon</span></div>
- <div class="tiles">
- <div class="tile"><div class="big">💬</div><strong>Discussions générales</strong><p>Rencontre les autres membres et parle de tout.</p></div>
- <div class="tile"><div class="big">⚽</div><strong>Passion PSG</strong><p>News, matchs, transferts et supporters.</p></div>
- <div class="tile"><div class="big">🗼</div><strong>Vie parisienne</strong><p>Quartiers, sorties, événements et adresses.</p></div>
- <div class="tile"><div class="big">🌐</div><strong>Nouveaux sites</strong><p>Découvre FTLive et les projets du web.</p></div>
- <div class="tile"><div class="big">🎙️</div><strong>Salons vocaux</strong><p>Retrouve les membres pour discuter en direct.</p></div>
- <div class="tile"><div class="big">🖥️</div><strong>Partage d'écran</strong><p>Présente un site ou partage une fenêtre.</p></div></div>
- <div class="section-head"><h2>🌐 Site à la une</h2><span class="muted">Mis en avant par la communauté</span></div>
- <div class="site-card"><div class="site-logo">FT</div><div style="flex:1"><strong>FTLive</strong><a href="https://ftsportive.github.io/FTlive/" target="_blank" rel="noopener">https://ftsportive.github.io/FTlive/</a><p class="muted">Le site principal du salon #nouveaux-sites</p></div><a class="primary" style="text-decoration:none" href="https://ftsportive.github.io/FTlive/" target="_blank" rel="noopener">Visiter ↗</a></div>
- <div class="section-head"><h2>🔊 Rejoindre un vocal</h2></div><div class="tiles"><div class="tile"><strong>🔊 Place de la République</strong><p>Discussions libres</p><button class="secondary" style="margin-top:12px" onclick="switchRoom('vocalgeneral')">Rejoindre</button></div><div class="tile"><strong>🎙️ Le virage Auteuil</strong><p>Entre supporters</p><button class="secondary" style="margin-top:12px" onclick="switchRoom('vocalpsg')">Rejoindre</button></div><div class="tile"><strong>☕ Café du coin</strong><p>Chill et rencontres</p><button class="secondary" style="margin-top:12px" onclick="switchRoom('vocalchill')">Rejoindre</button></div></div>`;return;}
- if(active.startsWith("vocal")){c.innerHTML=`<div class="chat-intro"><h2>${info[0]}</h2><div class="muted">${info[1]}</div></div><div class="voice-card"><div style="font-size:35px">🎙️</div><h2>Retrouve les Parisiens en direct</h2><p class="muted">Cette maquette permet de tester l'interface et l'accès au micro local. Les conversations entre plusieurs membres nécessitent un serveur vocal et une signalisation WebRTC.</p><div class="voice-users"><div class="avatar">M</div><div class="avatar" style="background:#a34e7d">S</div><div class="avatar" style="background:#398b83">A</div></div><div class="modal-actions"><button class="primary" id="micBtn">🎤 Activer mon micro</button><button class="secondary" id="screenBtn">🖥️ Partager mon écran</button></div><p id="voiceStatus" class="muted">Tu n'es pas connecté au vocal.</p><video id="screenPreview" autoplay muted playsinline style="display:none;width:100%;border-radius:10px;margin-top:12px"></video></div><div class="voice-card"><strong>Règles du vocal</strong><p class="muted">Respecte les autres, évite les nuisances et demande l'accord avant d'enregistrer ou de partager des contenus privés.</p></div>`;
- document.getElementById("micBtn").onclick=async()=>{try{let stream=await navigator.mediaDevices.getUserMedia({audio:true});window.pcMic=stream;document.getElementById("voiceStatus").textContent="Micro local activé. Pour parler aux autres membres, le serveur vocal devra être connecté.";toast("Micro autorisé sur cet appareil.");}catch(e){toast("Accès au micro refusé ou indisponible.");}};
- document.getElementById("screenBtn").onclick=async()=>{try{let s=await navigator.mediaDevices.getDisplayMedia({video:true,audio:true});window.pcScreen=s;let v=document.getElementById("screenPreview");v.srcObject=s;v.style.display="block";document.getElementById("voiceStatus").textContent="Partage d'écran local actif (aperçu sur cet appareil).";s.getVideoTracks()[0].addEventListener("ended",()=>{v.style.display="none";document.getElementById("voiceStatus").textContent="Partage d'écran arrêté.";});}catch(e){toast("Partage d'écran annulé ou non disponible.");}};
- return;}
- let all=[...(seed[active]||[]),...(messages[active]||[])];
- c.innerHTML=`<div class="chat-layout"><div class="chat-intro"><h2>${info[0]}</h2><div class="muted">${info[1]} · Sois sympa, respecte les autres et profite !</div></div><div class="messages" id="messages">${all.map(m=>messageHTML(m)).join("")}</div><form class="composer" id="composer"><span style="font-size:21px;color:#8294b2">＋</span><input id="messageInput" maxlength="700" autocomplete="off" placeholder="Écrire dans #${active}..." aria-label="Ton message"><button class="primary" type="submit">Envoyer</button></form></div>`;
- document.getElementById("composer").onsubmit=e=>{e.preventDefault();let input=document.getElementById("messageInput"),value=input.value.trim();if(!value)return;let now=new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});(messages[active]??=[]).push(["Toi","P",value,now]);localStorage.setItem("pc_messages",JSON.stringify(messages));render();document.getElementById("messageInput").focus();};
+
+let activeRoom = "accueil";
+
+const messages = JSON.parse(
+    localStorage.getItem("pc_messages") || "{}"
+);
+
+const seed = {
+    general: [
+        ["Mathieu", "Salut Paris ! Bienvenue !"],
+        ["Sarah", "Quelqu'un connaît un bon brunch vers République ?"]
+    ],
+    psg: [
+        ["Amine", "Bienvenue dans le salon des supporters du PSG ! 🔴🔵"],
+        ["Léo", "On parle du prochain match ici ! ⚽"]
+    ],
+    paris: [
+        ["Léa", "Vous êtes de quel arrondissement ?"]
+    ],
+    sorties: [
+        ["Sarah", "Ça tente quelqu'un une sortie ce week-end ?"]
+    ],
+    bonsplans: [
+        ["Mathieu", "Partageons nos bonnes adresses !"]
+    ],
+    entraide: [
+        ["Amine", "Bienvenue dans l'entraide parisienne."]
+    ],
+    sites: [
+        ["Paris Connect", "Découvrez FTLive : https://ftsportive.github.io/FTlive/"]
+    ],
+    tech: [
+        ["Léo", "Bienvenue dans le salon tech et gaming."]
+    ],
+    creations: [
+        ["Léa", "Partage ici tes créations !"]
+    ]
+};
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    }[char]));
 }
-function messageHTML(m){let colors={"M":"linear-gradient(135deg,#4b83ff,#9a5ce8)","S":"#a34e7d","A":"#398b83","L":"#bd8745","FT":"#ed334d","✦":"#ed334d","P":"#477cff"};return `<div class="message"><div class="avatar" style="background:${colors[m[1]]||"#536987"}">${escapeHTML(m[1])}</div><div><div class="msg-meta">${escapeHTML(m[0])}<time>${escapeHTML(m[3])}</time></div><div class="msg-text">${escapeHTML(m[2]).replace(/(https:\/\/ftsportive\.github\.io\/FTlive\/)/g,'<a href="$1" target="_blank" rel="noopener" style="color:#9fc0ff">$1</a>')}</div></div></div>`;}
-function switchRoom(r){active=r;render();document.getElementById("sidebar").classList.remove("open");}
-document.querySelectorAll(".channel").forEach(b=>b.addEventListener("click",()=>switchRoom(b.dataset.room)));
-document.getElementById("menuBtn").onclick=()=>document.getElementById("sidebar").classList.toggle("open");
-function openModal(title,body){document.getElementById("modalBody").innerHTML=`<h2>${title}</h2>${body}`;document.getElementById("modalBackdrop").style.display="grid";}
-document.getElementById("closeModal").onclick=()=>document.getElementById("modalBackdrop").style.display="none";
-document.getElementById("modalBackdrop").onclick=e=>{if(e.target.id==="modalBackdrop")e.currentTarget.style.display="none"};
-document.getElementById("inviteBtn").onclick=()=>openModal("＋ Inviter des Parisiens",`<p>Fais découvrir PARIS CONNECT à tes amis. Copie l'adresse de cette page et envoie-la leur.</p><div class="modal-actions"><button class="primary" onclick="navigator.clipboard?.writeText(location.href).then(()=>toast('Lien copié !')).catch(()=>toast('Copie non disponible'))">Copier le lien</button></div>`);
-document.getElementById("helpBtn").onclick=()=>openModal("À propos de PARIS CONNECT",`<p>Une maquette de communauté parisienne : salons de discussion, espace PSG, vie locale, découvertes web, vocaux et partage d'écran.</p><p><b>À savoir :</b> les messages de cette démo sont stockés uniquement dans le navigateur. Les comptes, la modération multi-utilisateur, les appels collectifs et le partage d'écran entre membres nécessitent un backend, une authentification et un serveur temps réel.</p>`);
 
+function readLog(key) {
+    try {
+        return JSON.parse(localStorage.getItem(key) || "[]");
+    } catch {
+        return [];
+    }
+}
 
-// ESPACE ADMINISTRATEUR — mode démonstration local.
-// Remplace le mot de passe ci-dessous. Ne pas considérer cela comme une sécurité serveur.
-const ADMIN_DEMO_PASSWORD = "CHANGE-MOI-AVANT-PUBLICATION";
-const ADMIN_LOG_KEY = "pc_admin_connection_log";
-const ADMIN_ACTIVITY_KEY = "pc_admin_activity_log";
+function recordSiteEntry(pseudo) {
+    const now = new Date().toISOString();
+
+    const connections = readLog("pc_admin_connection_log");
+    connections.unshift({pseudo, timestamp: now});
+
+    localStorage.setItem(
+        "pc_admin_connection_log",
+        JSON.stringify(connections.slice(0, 1000))
+    );
+
+    const activity = readLog("pc_admin_activity_log");
+    activity.unshift({
+        type: "Connexion au site",
+        pseudo,
+        timestamp: now
+    });
+
+    localStorage.setItem(
+        "pc_admin_activity_log",
+        JSON.stringify(activity.slice(0, 1500))
+    );
+}
+
+function switchRoom(room) {
+    activeRoom = room;
+    render();
+}
+
+document.querySelectorAll("[data-room]").forEach(button => {
+    button.addEventListener("click", () => {
+        switchRoom(button.dataset.room);
+    });
+});
+
+function render() {
+    const info = roomInfo[activeRoom];
+
+    document.getElementById("heading").textContent = info[0];
+
+    const content = document.getElementById("content");
+
+    if (activeRoom === "accueil") {
+        content.innerHTML = `
+            <h1>Paris, c'est nous.</h1>
+            <p>Et ça se passe ici.</p>
+            <p>Un espace pour les Parisiens : discuter,
+            suivre le PSG, partager ses bons plans
+            et se retrouver.</p>
+
+            <button onclick="switchRoom('general')">
+                Rejoindre la discussion
+            </button>
+
+            <button onclick="switchRoom('sites')">
+                Découvrir les sites
+            </button>
+
+            <h2>✨ Les espaces de la communauté</h2>
+            <p>💬 Discussions générales</p>
+            <p>⚽ Passion PSG</p>
+            <p>🗼 Vie parisienne</p>
+            <p>🌐 Nouveaux sites</p>
+            <p>🎙️ Salons vocaux</p>
+            <p>🖥️ Partage d'écran</p>
+
+            <h2>🌐 Site à la une</h2>
+            <a href="https://ftsportive.github.io/FTlive/" target="_blank">
+                FTLive
+            </a>
+        `;
+        return;
+    }
+
+    if (activeRoom.startsWith("vocal")) {
+        content.innerHTML = `
+            <h2>${info[0]}</h2>
+            <p>${info[1]}</p>
+            <p>Les appels entre membres nécessitent
+            un serveur vocal connecté.</p>
+        `;
+        return;
+    }
+
+    const allMessages = [
+        ...(seed[activeRoom] || []),
+        ...(messages[activeRoom] || [])
+    ];
+
+    content.innerHTML = `
+        <h2>${info[0]}</h2>
+        <p>${info[1]}</p>
+
+        <div id="messages">
+            ${allMessages.map(message => `
+                <p><strong>${escapeHTML(message[0])} :</strong>
+                ${escapeHTML(message[1])}</p>
+            `).join("")}
+        </div>
+
+        <form id="composer">
+            <input id="messageInput"
+                maxlength="700"
+                placeholder="Écrire un message..."
+                required>
+            <button type="submit">Envoyer</button>
+        </form>
+    `;
+
+    document.getElementById("composer").onsubmit = event => {
+        event.preventDefault();
+
+        const input = document.getElementById("messageInput");
+        const value = input.value.trim();
+
+        if (!value) return;
+
+        messages[activeRoom] ??= [];
+
+        messages[activeRoom].push([
+            sessionStorage.getItem("pc_pseudo") || "Membre",
+            value
+        ]);
+
+        localStorage.setItem(
+            "pc_messages",
+            JSON.stringify(messages)
+        );
+
+        render();
+    };
+}
+
+// Connexion par pseudo
+document.getElementById("loginForm").onsubmit = event => {
+    event.preventDefault();
+
+    const pseudo = document.getElementById("loginPseudo")
+        .value.trim();
+
+    if (!/^[\p{L}\p{N}_-]{2,20}$/u.test(pseudo)) {
+        document.getElementById("loginError").textContent =
+            "Utilise 2 à 20 caractères : lettres, chiffres, _ ou -.";
+        return;
+    }
+
+    recordSiteEntry(pseudo);
+
+    sessionStorage.setItem("pc_pseudo", pseudo);
+
+    document.getElementById("profilePseudo").textContent = pseudo;
+    document.getElementById("loginOverlay").hidden = true;
+    document.getElementById("appShell").hidden = false;
+
+    render();
+};
+
+// Restaurer la session
+const savedPseudo = sessionStorage.getItem("pc_pseudo");
+
+if (savedPseudo) {
+    document.getElementById("profilePseudo").textContent = savedPseudo;
+    document.getElementById("loginOverlay").hidden = true;
+    document.getElementById("appShell").hidden = false;
+}
+
+// Espace administrateur
 const adminOverlay = document.getElementById("adminOverlay");
 const adminLogin = document.getElementById("adminLogin");
 const adminDashboard = document.getElementById("adminDashboard");
 const adminContent = document.getElementById("adminContent");
-function adminRead(key){try{return JSON.parse(localStorage.getItem(key)||"[]")}catch(e){return []}}
-function adminDate(v){const d=new Date(v);return isNaN(d)? "Date inconnue":d.toLocaleString("fr-FR")}
-function recordSiteEntry(pseudo){
- const now=new Date().toISOString();
- const rows=adminRead(ADMIN_LOG_KEY);rows.unshift({pseudo,timestamp:now});localStorage.setItem(ADMIN_LOG_KEY,JSON.stringify(rows.slice(0,1000)));
- const acts=adminRead(ADMIN_ACTIVITY_KEY);acts.unshift({type:"Connexion au site",pseudo,timestamp:now});localStorage.setItem(ADMIN_ACTIVITY_KEY,JSON.stringify(acts.slice(0,1500)));
-}
-function adminTab(tab){
- document.querySelectorAll(".admin-tab").forEach(b=>b.classList.toggle("active",b.dataset.adminTab===tab));
- const rows=adminRead(ADMIN_LOG_KEY),acts=adminRead(ADMIN_ACTIVITY_KEY),names=[...new Set(rows.map(x=>x.pseudo))];
- if(tab==="overview"){
-  adminContent.innerHTML=`<div class="admin-stats"><div class="admin-stat"><b>${rows.length}</b><span>Connexions enregistrées sur ce navigateur</span></div><div class="admin-stat"><b>${names.length}</b><span>Pseudos différents</span></div><div class="admin-stat"><b>${acts.length}</b><span>Événements locaux</span></div></div><div class="admin-card"><h3>Dernières connexions</h3>${rows.length?`<div class="admin-table-wrap"><table class="admin-table"><tr><th>Pseudo</th><th>Date et heure</th></tr>${rows.slice(0,8).map(x=>`<tr><td>${escapeHTML(x.pseudo)}</td><td>${escapeHTML(adminDate(x.timestamp))}</td></tr>`).join("")}</table></div>`:`<div class="admin-empty">Aucune connexion enregistrée.</div>`}</div>`;
- }else if(tab==="connections"){
-  adminContent.innerHTML=`<div class="admin-card"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><h3>Historique des connexions</h3><button class="small-btn" id="exportConnections">Exporter en CSV</button></div>${rows.length?`<div class="admin-table-wrap"><table class="admin-table"><tr><th>#</th><th>Pseudo saisi</th><th>Date</th><th>Heure</th></tr>${rows.map((x,i)=>{const d=new Date(x.timestamp);return `<tr><td>${i+1}</td><td>${escapeHTML(x.pseudo)}</td><td>${escapeHTML(d.toLocaleDateString("fr-FR"))}</td><td>${escapeHTML(d.toLocaleTimeString("fr-FR"))}</td></tr>`}).join("")}</table></div>`:`<div class="admin-empty">Aucune connexion enregistrée.</div>`}</div>`;
-  document.getElementById("exportConnections").onclick=()=>{
-   const csv=["Pseudo;Date;Heure",...rows.map(x=>{const d=new Date(x.timestamp);return `${x.pseudo};${d.toLocaleDateString("fr-FR")};${d.toLocaleTimeString("fr-FR")}`})].join("\n");
-   const url=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}));const a=document.createElement("a");a.href=url;a.download="historique-paris-connect.csv";a.click();URL.revokeObjectURL(url);
-  };
- }else if(tab==="members"){
-  adminContent.innerHTML=`<div class="admin-card"><h3>Pseudos enregistrés</h3>${names.length?`<div class="admin-table-wrap"><table class="admin-table"><tr><th>Pseudo</th><th>Nombre de connexions</th><th>Dernière connexion</th></tr>${names.map(n=>{const a=rows.filter(x=>x.pseudo===n);return `<tr><td>${escapeHTML(n)}</td><td>${a.length}</td><td>${escapeHTML(adminDate(a[0].timestamp))}</td></tr>`}).join("")}</table></div>`:`<div class="admin-empty">Aucun pseudo enregistré.</div>`}</div>`;
- }else{
-  adminContent.innerHTML=`<div class="admin-card"><h3>Journal d'activité</h3>${acts.length?`<div class="admin-table-wrap"><table class="admin-table"><tr><th>Événement</th><th>Pseudo</th><th>Date et heure</th></tr>${acts.map(x=>`<tr><td>${escapeHTML(x.type)}</td><td>${escapeHTML(x.pseudo)}</td><td>${escapeHTML(adminDate(x.timestamp))}</td></tr>`).join("")}</table></div>`:`<div class="admin-empty">Aucune activité enregistrée.</div>`}</div>`;
- }
-}
-document.getElementById("openAdmin").onclick=()=>{adminOverlay.style.display="block";adminLogin.style.display="block";adminDashboard.style.display="none";document.getElementById("adminPassword").value="";document.getElementById("adminError").style.display="none";};
-document.getElementById("cancelAdmin").onclick=()=>adminOverlay.style.display="none";
-document.getElementById("closeAdmin").onclick=()=>adminOverlay.style.display="none";
-document.getElementById("adminLogout").onclick=()=>{adminLogin.style.display="block";adminDashboard.style.display="none";document.getElementById("adminPassword").value="";};
-document.getElementById("adminLoginForm").onsubmit=e=>{e.preventDefault();if(document.getElementById("adminPassword").value!==ADMIN_DEMO_PASSWORD){const x=document.getElementById("adminError");x.textContent="Mot de passe incorrect.";x.style.display="block";return;}adminLogin.style.display="none";adminDashboard.style.display="block";adminTab("overview");};
-document.querySelectorAll(".admin-tab").forEach(b=>b.onclick=()=>adminTab(b.dataset.adminTab));
 
-// Connexion par pseudo (mode prototype local).
-const RESERVED_ADMIN_PSEUDO = "ADMIN_PSG";
-const loginOverlay = document.getElementById("loginOverlay");
-const appShell = document.getElementById("appShell");
-const loginForm = document.getElementById("loginForm");
-const loginPseudo = document.getElementById("loginPseudo");
-const loginError = document.getElementById("loginError");
-loginForm.addEventListener("submit", (event) => {
- event.preventDefault();
- const pseudo = loginPseudo.value.trim().replace(/\s+/g," ");
- if (!/^[\p{L}\p{N}_-]{2,20}$/u.test(pseudo)) {
-  loginError.textContent = "Utilise 2 à 20 caractères : lettres, chiffres, _ ou -.";
-  loginError.style.display = "block"; return;
- }
- recordSiteEntry(pseudo);
- sessionStorage.setItem("pc_pseudo", pseudo);
- document.getElementById("profilePseudo").textContent = pseudo;
- document.querySelector(".profile .avatar").textContent = pseudo.charAt(0).toUpperCase();
- loginError.style.display = "none";
- loginOverlay.style.display = "none";
- appShell.style.display = "block";
-});
-const savedPseudo = sessionStorage.getItem("pc_pseudo");
-if (savedPseudo) {
- document.getElementById("profilePseudo").textContent = savedPseudo;
- document.querySelector(".profile .avatar").textContent = savedPseudo.charAt(0).toUpperCase();
- loginOverlay.style.display = "none";
- appShell.style.display = "block";
+document.getElementById("openAdmin").onclick = () => {
+    adminOverlay.hidden = false;
+    adminLogin.hidden = false;
+    adminDashboard.hidden = true;
+    document.getElementById("adminPassword").value = "";
+};
+
+document.getElementById("cancelAdmin").onclick = () => {
+    adminOverlay.hidden = true;
+};
+
+document.getElementById("closeAdmin").onclick = () => {
+    adminOverlay.hidden = true;
+};
+
+document.getElementById("adminLogout").onclick = () => {
+    adminLogin.hidden = false;
+    adminDashboard.hidden = true;
+};
+
+document.getElementById("adminLoginForm").onsubmit = event => {
+    event.preventDefault();
+
+    const password = document.getElementById("adminPassword").value;
+
+    if (password !== ADMIN_DEMO_PASSWORD) {
+        document.getElementById("adminError").textContent =
+            "Mot de passe incorrect.";
+        return;
+    }
+
+    adminLogin.hidden = true;
+    adminDashboard.hidden = false;
+
+    adminTab("overview");
+};
+
+function adminTab(tab) {
+    const connections = readLog("pc_admin_connection_log");
+    const activity = readLog("pc_admin_activity_log");
+
+    const names = [...new Set(connections.map(item => item.pseudo))];
+
+    const dateFormat = value =>
+        new Date(value).toLocaleString("fr-FR");
+
+    if (tab === "overview") {
+        adminContent.innerHTML = `
+            <h2>Vue d'ensemble</h2>
+            <p>Connexions : ${connections.length}</p>
+            <p>Pseudos différents : ${names.length}</p>
+            <p>Événements : ${activity.length}</p>
+        `;
+    }
+
+    if (tab === "connections") {
+        adminContent.innerHTML = `
+            <h2>Historique des connexions</h2>
+            ${connections.map(item => `
+                <p>${escapeHTML(item.pseudo)}
+                — ${dateFormat(item.timestamp)}</p>
+            `).join("") || "<p>Aucune connexion.</p>"}
+            <button id="exportConnections">Exporter en CSV</button>
+        `;
+
+        document.getElementById("exportConnections").onclick = () => {
+            const csv = [
+                "Pseudo;Date",
+                ...connections.map(item =>
+                    `${item.pseudo};${dateFormat(item.timestamp)}`
+                )
+            ].join("\n");
+
+            const url = URL.createObjectURL(
+                new Blob(["\ufeff" + csv], {type: "text/csv"})
+            );
+
+            const link = document.createElement("a");
+            link.href = url;
+            link.download = "historique-paris-connect.csv";
+            link.click();
+
+            URL.revokeObjectURL(url);
+        };
+    }
+
+    if (tab === "members") {
+        adminContent.innerHTML = `
+            <h2>Pseudos enregistrés</h2>
+            ${names.map(name => `
+                <p>${escapeHTML(name)}</p>
+            `).join("") || "<p>Aucun pseudo enregistré.</p>"}
+        `;
+    }
+
+    if (tab === "activity") {
+        adminContent.innerHTML = `
+            <h2>Journal d'activité</h2>
+            ${activity.map(item => `
+                <p>${escapeHTML(item.type)}
+                — ${escapeHTML(item.pseudo)}
+                — ${dateFormat(item.timestamp)}</p>
+            `).join("") || "<p>Aucune activité.</p>"}
+        `;
+    }
 }
+
+document.querySelectorAll("[data-admin-tab]").forEach(button => {
+    button.onclick = () => adminTab(button.dataset.adminTab);
+});
 
 render();
 </script>
-</body></html>
+
+</body>
+</html>
