@@ -130,6 +130,11 @@ body[data-theme="ultra"] .channel.active{background:linear-gradient(90deg,#8e153
 @media(max-width:600px){.settings-grid{grid-template-columns:1fr}#settingsOverlay{padding:10px}}
 [data-delete-message]{margin-left:10px;padding:3px 7px;background:transparent;border:1px solid #553449;border-radius:6px;color:#ff9baa;font-size:11px;cursor:pointer}
 [data-delete-message]:hover{background:#3b1b2b;color:#fff}
+
+/* Visuel Paris intégré dans la bannière d’accueil ; le contenu et les boutons restent interactifs. */
+.welcome{background-image:linear-gradient(90deg,rgba(8,18,38,.96) 0%,rgba(8,18,38,.82) 48%,rgba(8,18,38,.18) 100%),url("paris-connect-hero.jpg");background-position:center;background-size:cover;background-repeat:no-repeat;min-height:300px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+.welcome h1,.welcome p,.welcome .eyebrow,.welcome button{position:relative;z-index:1}
+@media(max-width:680px){.welcome{background-position:center;min-height:280px}}
 </style>
 </head>
 <body>
@@ -142,8 +147,7 @@ body[data-theme="ultra"] .channel.active{background:linear-gradient(90deg,#8e153
   <div class="login-help" style="margin:8px 0 0!important">ADMIN_PSG est réservé aux admins.</div>
   <button class="primary" type="submit">Entrer sur PARIS CONNECT →</button>
   <div class="login-error" id="loginError"></div>
-  <p class="login-help">Pas besoin d'adresse e-mail. Les salons publics sont visibles après connexion.</p>
- </form>
+  <p class="login-help">Pas besoin d'adresse e-mail. Les salons publics sont visibles après connexion.</p> </form>
 </div>
 <div id="appShell">
 <div class="app">
@@ -164,73 +168,6 @@ body[data-theme="ultra"] .channel.active{background:linear-gradient(90deg,#8e153
     <button class="channel" data-room="sites"><span class="ico">🌐</span> nouveaux-sites <span class="count">NEW</span></button>
     <button class="channel" data-room="tech"><span class="ico">🧑‍💻</span> tech-et-gaming</button>
     <button class="channel" data-room="creations"><span class="ico">🎨</span> vos-creations</button>
-    <div class="group-title">SALONS VOCAUX</div>
-    <button class="channel" data-room="vocalgeneral"><span class="ico">🔊</span> Place de la République</button>
-    <button class="channel" data-room="vocalpsg"><span class="ico">🎙️</span> Le virage Auteuil</button>
-    <button class="channel" data-room="vocalchill"><span class="ico">☕</span> Café du coin</button>
-  </nav>
-  <div class="sidebar-bottom">
-    <div class="profile"><div class="avatar">P</div><div><strong id="profilePseudo">Parisien</strong><small><span class="online-dot"></span>En ligne</small></div></div>
-    <button class="admin-entry" id="openAdmin">🔐 Administration</button>
-  </div>
-</aside>
-<main>
- <header class="topbar">
-  <div class="channel-heading"><button class="icon-btn mobile-menu" id="menuBtn">☰</button><div id="heading">🏙️ Accueil <span>Bienvenue chez toi</span></div></div>
-  <div class="top-actions">
-   <button class="icon-btn hide-mobile" id="inviteBtn">＋ Inviter</button>
-   <button class="icon-btn hide-mobile" id="helpBtn">ⓘ Aide</button>
-   <button class="icon-btn" id="openSettings">⚙️</button>
-  </div>
- </header>
- <section class="content" id="content"></section>
-</main>
-<aside class="rightbar">
- <h3>📌 À LA UNE</h3>
- <div class="event"><strong>🔴🔵 Paris est magique</strong><p>Le rendez-vous des passionnés de la capitale et du PSG.</p></div>
- <div class="event"><strong>🗼 Le coin des Parisiens</strong><p>Présente ton quartier, partage tes adresses et tes découvertes.</p></div>
- <div class="event"><strong>⚽ PSG – Paris FC</strong><p>Le derby parisien approche : rendez-vous dans #actu-psg pour en parler !</p></div>
- <div class="event"><strong>🌐 Le site à découvrir</strong><p>FTLive : le lien mis en avant par la communauté.</p></div>
- <div class="site-card"><div class="site-logo">FT</div><div><strong>FTLive</strong><a href="https://ftsportlive.github.io/FTlive/" target="_blank" rel="noopener">ftsportlive.github.io/FTlive/ ↗</a></div></div>
- <h3 style="margin-top:24px">🟢 MEMBRES EN LIGNE</h3>
- <div class="member"><div class="avatar">M</div> Mathieu <span style="margin-left:auto;color:#32c48d">●</span></div>
- <div class="member"><div class="avatar" style="background:#a34e7d">S</div> Sarah <span style="margin-left:auto;color:#32c48d">●</span></div>
- <div class="member"><div class="avatar" style="background:#398b83">A</div> Amine <span style="margin-left:auto;color:#32c48d">●</span></div>
- <div class="member"><div class="avatar" style="background:#bd8745">L</div> Léa <span style="margin-left:auto;color:#32c48d">●</span></div>
- <p class="muted" style="margin-top:18px">Aperçu de démonstration · membres fictifs</p>
-</aside>
-</div>
-</div>
-<div class="modal-backdrop" id="modalBackdrop"><div class="modal"><button class="close" id="closeModal">×</button><div id="modalBody"></div></div></div>
-
-<div class="admin-overlay" id="adminOverlay"><div class="admin-wrap">
- <div class="admin-login" id="adminLogin"><h2>🔒 Espace privé</h2><p>Réservé aux administrateurs de PARIS CONNECT.</p>
-  <form id="adminLoginForm"><label for="adminPassword">Mot de passe administrateur</label><input id="adminPassword" type="password" autocomplete="current-password" placeholder="Mot de passe" required><button class="primary" type="submit">Déverrouiller</button><div class="login-error" id="adminError"></div></form>
-  <div class="admin-warning">Prototype local : le mot de passe présent dans un fichier HTML peut être retrouvé dans le code source. Une vraie protection doit être vérifiée côté serveur.</div>
-  <button class="small-btn" id="cancelAdmin" style="margin-top:14px">← Retour au site</button>
- </div>
- <div id="adminDashboard" style="display:none">
-  <div class="admin-head"><div><h1>🔐 Administration PARIS CONNECT</h1><p>Historique et activité</p></div><div style="display:flex;gap:8px">
-   <button class="small-btn" id="adminLogout">Déconnexion</button><button class="small-btn" id="closeAdmin">✕ Fermer</button>
-  </div></div>
-  <div class="admin-tabs"><button class="admin-tab active" data-admin-tab="overview">Vue d'ensemble</button><button class="admin-tab" data-admin-tab="connections">Connexions</button><button class="admin-tab" data-admin-tab="activity">Activité</button></div>
-  <div id="adminContent"></div>
- </div>
-</div></div>
-
-<div id="settingsOverlay"><div class="settings-panel">
- <div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><h2>⚙️ Paramètres</h2><button class="small-btn" id="closeSettings">✕ Fermer</button></div>
- <div class="settings-grid">
-  <div class="setting-card"><strong>🎨 Apparence</strong><label for="themeChoice">Thème</label><select id="themeChoice"><option value="classic">Paris Connect</option><option value="ultra">Ultra Parisien</option></select><div class="theme-preview"></div></div>
-  <div class="setting-card"><strong>🖼️ Fond d'écran</strong><label for="wallpaperChoice">Choisir un fond</label><select id="wallpaperChoice"><option value="default">Fond Paris Connect</option><option value="blue">Bleu nuit</option><option value="red">Rouge et bleu</option></select><label for="wallpaperFile">Importer une image</label><input id="wallpaperFile" type="file" accept="image/*"><p class="setting-note">L'image reste enregistrée dans ce navigateur.</p></div>
-  <div class="setting-card"><strong>🎵 Musique</strong><label for="trackChoice">Choisir une piste</label><select id="trackChoice"><option value="">Aucune piste</option></select><label for="musicFiles">Ajouter des fichiers audio</label><input id="musicFiles" type="file" accept="audio/*" multiple><label for="musicVolume">Volume <span id="volumeValue">35%</span></label><input id="musicVolume" type="range" min="0" max="100" value="35"><label><input id="musicAutoplay" type="checkbox"> Reprendre automatiquement la musique</label><div id="musicStatus">Aucune musique chargée.</div><div style="display:flex;gap:8px;margin-top:10px"><button class="secondary" id="playMusic">▶ Lire</button><button class="secondary" id="stopMusic">■ Arrêter</button></div></div>
-  <div class="setting-card"><strong>ℹ️ Informations</strong><p class="setting-note">Les préférences sont enregistrées localement sur cet appareil. Les fonctions de musique, de thème et de fond d'écran sont propres à ce navigateur.</p></div>
- </div>
- <div class="settings-actions"><button class="small-btn" id="resetSettings">Réinitialiser</button><button class="primary" id="saveSettings">Enregistrer</button></div>
-</div></div>
-<div class="toast" id="toast"></div>
-<audio id="parisAudio" preload="none"></audio>
-<script>ton>
     <div class="group-title">SALONS VOCAUX · EN DIRECT</div>
     <button class="channel" data-room="vocalgeneral"><span class="ico">🔊</span> Place de la République</button>
     <button class="channel" data-room="vocalpsg"><span class="ico">🎙️</span> Le virage Auteuil</button>
@@ -319,181 +256,7 @@ const CLEANUP_KEY="pc_demo_history_cleaned_v2";
 if(!localStorage.getItem(CLEANUP_KEY)){
  for(const key of Object.keys(messages)){if(key!=="sites")delete messages[key];}
  localStorage.setItem("pc_messages",JSON.stringify(messages));
- localStorage.setItem("pc_seed_messages",JSON.stringify(seed));
- localStorage.setItem(CLEANUP_KEY,"1");
-}
-let seedMessages=JSON.parse(localStorage.getItem("pc_seed_messages")||"null");
-if(!seedMessages){seedMessages=seed;localStorage.setItem("pc_seed_messages",JSON.stringify(seedMessages));}
-const vocalRules={
- vocalgeneral:"Respecte chaque membre, laisse chacun s'exprimer et évite les propos insultants.",
- vocalpsg:"Les débats sur le PSG sont les bienvenus : pas d'insultes, de provocations ciblées ni de spoilers imposés.",
- vocalchill:"Garde une ambiance détendue, respecte la tranquillité des autres et demande l'accord avant tout enregistrement."
-};
-function escapeHTML(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function toast(t){let x=document.getElementById("toast");x.textContent=t;x.style.display="block";setTimeout(()=>x.style.display="none",2600)}
-function render(){
- document.querySelectorAll(".channel").forEach(b=>b.classList.toggle("active",b.dataset.room===active));
- let info=roomInfo[active];document.getElementById("heading").innerHTML=info[0]+" <span>"+info[1]+"</span>";
- const c=document.getElementById("content");
- if(active==="accueil"){c.innerHTML=`
- <div class="welcome"><div class="eyebrow">🇫🇷 LE RENDEZ-VOUS DES GENS D'ICI</div><h1>Paris, c'est nous.<br>Et ça se passe ici.</h1><p>Un espace pour les Parisiens : discuter, suivre le PSG, partager ses bons plans, découvrir des sites et se retrouver en vocal.</p><button class="primary" onclick="switchRoom('general')">Rejoindre la discussion →</button> <button class="secondary" onclick="switchRoom('sites')">Découvrir les sites</button></div>
- <div class="paris-banner"><strong>🔴🔵 FIER D’ÊTRE PARISIEN · PARIS EST MAGIQUE</strong><div>Notre ville, nos couleurs, notre passion.</div></div>
- <div class="ticker"><span class="ticker-label">PARIS INFO</span><div class="ticker-track"><span class="ticker-text">🗼 Les Parisiens se retrouvent ici · 🔴🔵 Toute l'actu du PSG dans #actu-psg · 🌐 FTLive est le site à découvrir dans #nouveaux-sites · 🎙️ Rejoins les salons vocaux ·</span></div></div><div class="section-head"><h2>✨ Les espaces de la communauté</h2><span class="muted">Choisis ton salon</span></div>
- <div class="tiles">
- <div class="tile"><div class="big">💬</div><strong>Discussions générales</strong><p>Rencontre les autres membres et parle de tout.</p></div>
- <div class="tile"><div class="big">⚽</div><strong>Passion PSG</strong><p>News, matchs, transferts et supporters.</p></div>
- <div class="tile"><div class="big">🗼</div><strong>Vie parisienne</strong><p>Quartiers, sorties, événements et adresses.</p></div>
- <div class="tile"><div class="big">🌐</div><strong>Nouveaux sites</strong><p>Découvre FTLive et les projets du web.</p></div>
- <div class="tile"><div class="big">🎙️</div><strong>Salons vocaux</strong><p>Retrouve les membres pour discuter en direct.</p></div>
- <div class="tile"><div class="big">🖥️</div><strong>Partage d'écran</strong><p>Présente un site ou partage une fenêtre.</p></div></div>
- <div class="section-head"><h2>🌐 Site à la une</h2><span class="muted">Mis en avant par la communauté</span></div>
- <div class="site-card"><div class="site-logo">FT</div><div style="flex:1"><strong>FTLive</strong><a href="https://ftsportlive.github.io/FTlive/" target="_blank" rel="noopener">https://ftsportlive.github.io/FTlive/</a><p class="muted">Le site principal du salon #nouveaux-sites</p></div><a class="primary" style="text-decoration:none" href="https://ftsportlive.github.io/FTlive/" target="_blank" rel="noopener">Visiter ↗</a></div>
- <div class="section-head"><h2>🔊 Rejoindre un vocal</h2></div><div class="tiles"><div class="tile"><strong>🔊 Place de la République</strong><p>Discussions libres</p><button class="secondary" style="margin-top:12px" onclick="switchRoom('vocalgeneral')">Rejoindre</button></div><div class="tile"><strong>🎙️ Le virage Auteuil</strong><p>Entre supporters</p><button class="secondary" style="margin-top:12px" onclick="switchRoom('vocalpsg')">Rejoindre</button></div><div class="tile"><strong>☕ Café du coin</strong><p>Chill et rencontres</p><button class="secondary" style="margin-top:12px" onclick="switchRoom('vocalchill')">Rejoindre</button></div></div>`;return;}
- if(active.startsWith("vocal")){c.innerHTML=`<div class="chat-intro"><h2>${info[0]}</h2><div class="muted">${info[1]}</div></div><div class="voice-card"><div style="font-size:35px">🎙️</div><h2>Le salon vient d'ouvrir</h2><p class="muted">Aucun membre n'est présent pour le moment. Active ton micro pour tester ton matériel sur cet appareil.</p><div class="voice-users"><span class="muted">Personne dans ce vocal pour le moment.</span></div><div class="modal-actions"><button class="primary" id="micBtn">🎤 Activer mon micro</button><button class="secondary" id="screenBtn">🖥️ Partager mon écran</button></div><p id="voiceStatus" class="muted">Tu n'es pas connecté au vocal.</p><video id="screenPreview" autoplay muted playsinline style="display:none;width:100%;border-radius:10px;margin-top:12px"></video></div><div class="voice-card"><strong>📜 Règles de ce vocal</strong><p class="muted">${vocalRules[active]}</p></div><div class="voice-card"><strong>💬 Messages du vocal</strong><div class="messages" id="voiceMessages" style="max-height:260px;min-height:45px;margin:12px 0">${(messages[active]||[]).map((m,i)=>messageHTML(m,"user",i,active)).join("")||'<p class="muted">Aucun message pour le moment.</p>'}</div><form class="composer" id="voiceComposer"><input id="voiceMessageInput" maxlength="700" autocomplete="off" placeholder="Écrire dans ce vocal..." aria-label="Message dans le vocal"><button class="primary" type="submit">Envoyer</button></form></div>`;
- document.querySelectorAll("[data-delete-message]").forEach(btn=>btn.addEventListener("click",()=>{const room=btn.dataset.room,index=Number(btn.dataset.index),kind=btn.dataset.kind;if(kind==="seed"){(seedMessages[room]||[]).splice(index,1);localStorage.setItem("pc_seed_messages",JSON.stringify(seedMessages));}else{(messages[room]||[]).splice(index,1);localStorage.setItem("pc_messages",JSON.stringify(messages));}render();toast("Message supprimé.");}));
- document.getElementById("voiceComposer").onsubmit=e=>{e.preventDefault();let input=document.getElementById("voiceMessageInput"),value=input.value.trim();if(!value)return;let pseudo=sessionStorage.getItem("pc_pseudo")||"Membre";let now=new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});(messages[active]??=[]).push([pseudo,pseudo.charAt(0).toUpperCase(),value,now]);localStorage.setItem("pc_messages",JSON.stringify(messages));render();};
- document.getElementById("micBtn").onclick=async()=>{try{let stream=await navigator.mediaDevices.getUserMedia({audio:true});window.pcMic=stream;document.getElementById("voiceStatus").textContent="Micro local activé. La conversation avec les autres membres sera disponible après connexion du serveur vocal.";toast("Micro autorisé sur cet appareil.");}catch(e){toast("Accès au micro refusé ou indisponible.");}};
- document.getElementById("screenBtn").onclick=async()=>{try{let s=await navigator.mediaDevices.getDisplayMedia({video:true,audio:true});window.pcScreen=s;let v=document.getElementById("screenPreview");v.srcObject=s;v.style.display="block";document.getElementById("voiceStatus").textContent="Partage d'écran local actif (aperçu sur cet appareil).";s.getVideoTracks()[0].addEventListener("ended",()=>{v.style.display="none";document.getElementById("voiceStatus").textContent="Partage d'écran arrêté.";});}catch(e){toast("Partage d'écran annulé ou non disponible.");}};
- return;}
- let all=[...(seedMessages[active]||[]).map((m,i)=>({data:m,kind:"seed",index:i})),...(messages[active]||[]).map((m,i)=>({data:m,kind:"user",index:i}))];
- c.innerHTML=`<div class="chat-layout"><div class="chat-intro"><h2>${info[0]}</h2><div class="muted">${info[1]} · Sois sympa, respecte les autres et profite !</div></div><div class="messages" id="messages">${all.map(item=>messageHTML(item.data,item.kind,item.index,active)).join("")}</div><form class="composer" id="composer"><span style="font-size:21px;color:#8294b2">＋</span><input id="messageInput" maxlength="700" autocomplete="off" placeholder="Écrire dans #${active}..." aria-label="Ton message"><button class="primary" type="submit">Envoyer</button></form></div>`;
- document.getElementById("composer").onsubmit=e=>{e.preventDefault();let input=document.getElementById("messageInput"),value=input.value.trim();if(!value)return;let now=new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});let pseudo=sessionStorage.getItem("pc_pseudo")||"Membre";(messages[active]??=[]).push([pseudo,pseudo.charAt(0).toUpperCase(),value,now]);localStorage.setItem("pc_messages",JSON.stringify(messages));render();document.getElementById("messageInput").focus();};
- document.querySelectorAll("[data-delete-message]").forEach(btn=>btn.addEventListener("click",()=>{const room=btn.dataset.room,index=Number(btn.dataset.index),kind=btn.dataset.kind;if(kind==="seed"){(seedMessages[room]||[]).splice(index,1);localStorage.setItem("pc_seed_messages",JSON.stringify(seedMessages));}else{(messages[room]||[]).splice(index,1);localStorage.setItem("pc_messages",JSON.stringify(messages));}render();toast("Message supprimé.");}));
-}
-function messageHTML(m,kind="user",index=0,room=active){let colors={"M":"linear-gradient(135deg,#4b83ff,#9a5ce8)","S":"#a34e7d","A":"#398b83","L":"#bd8745","FT":"#ed334d","✦":"#ed334d","P":"#477cff"};let text=escapeHTML(m[2]).replace(/(https:\/\/ftsportlive\.github\.io\/FTlive\/)/g,'<a href="$1" target="_blank" rel="noopener" style="color:#9fc0ff">$1</a>');let deleteBtn=(sessionStorage.getItem("pc_pseudo")==="ADMIN_PSG")?`<button data-delete-message data-kind="${kind}" data-room="${room}" data-index="${index}" title="Supprimer ce message">Supprimer</button>`:"";return `<div class="message"><div class="avatar" style="background:${colors[m[1]]||"#536987"}">${escapeHTML(m[1])}</div><div><div class="msg-meta">${escapeHTML(m[0])}<time>${escapeHTML(m[3]||"")}</time>${deleteBtn}</div><div class="msg-text">${text}</div></div></div>`;}
-function switchRoom(r){active=r;render();document.getElementById("sidebar").classList.remove("open");}
-document.querySelectorAll(".channel").forEach(b=>b.addEventListener("click",()=>switchRoom(b.dataset.room)));
-document.getElementById("menuBtn").onclick=()=>document.getElementById("sidebar").classList.toggle("open");
-function openModal(title,body){document.getElementById("modalBody").innerHTML=`<h2>${title}</h2>${body}`;document.getElementById("modalBackdrop").style.display="grid";}
-document.getElementById("closeModal").onclick=()=>document.getElementById("modalBackdrop").style.display="none";
-document.getElementById("modalBackdrop").onclick=e=>{if(e.target.id==="modalBackdrop")e.currentTarget.style.display="none"};
-document.getElementById("inviteBtn").onclick=()=>openModal("＋ Inviter des Parisiens",`<p>Fais découvrir PARIS CONNECT à tes amis. Copie l'adresse de cette page et envoie-la leur.</p><div class="modal-actions"><button class="primary" onclick="navigator.clipboard?.writeText(location.href).then(()=>toast('Lien copié !')).catch(()=>toast('Copie non disponible'))">Copier le lien</button></div>`);
-document.getElementById("helpBtn").onclick=()=>openModal("À propos de PARIS CONNECT",`<p>Une maquette de communauté parisienne : salons de discussion, espace PSG, vie locale, découvertes web, vocaux et partage d'écran.</p><p><b>À savoir :</b> les messages de cette démo sont stockés uniquement dans le navigateur. Les comptes, la modération multi-utilisateur, les appels collectifs et le partage d'écran entre membres nécessitent un backend, une authentification et un serveur temps réel.</p>`);
-
-// ESPACE ADMINISTRATEUR — mode démonstration local.
-// Remplace le mot de passe ci-dessous. Ne pas considérer cela comme une sécurité serveur.
-const ADMIN_DEMO_PASSWORD = "PSG";
-const ADMIN_LOG_KEY = "pc_admin_connection_log";
-const ADMIN_ACTIVITY_KEY = "pc_admin_activity_log";
-const adminOverlay = document.getElementById("adminOverlay");
-const adminLogin = document.getElementById("adminLogin");
-const adminDashboard = document.getElementById("adminDashboard");
-const adminContent = document.getElementById("adminContent");
-function adminRead(key){try{return JSON.parse(localStorage.getItem(key)||"[]")}catch(e){return []}}
-function adminDate(v){const d=new Date(v);return isNaN(d)? "Date inconnue":d.toLocaleString("fr-FR")}
-function recordSiteEntry(pseudo){
- const now=new Date().toISOString();
- const rows=adminRead(ADMIN_LOG_KEY);rows.unshift({pseudo,timestamp:now});localStorage.setItem(ADMIN_LOG_KEY,JSON.stringify(rows.slice(0,1000)));
- const acts=adminRead(ADMIN_ACTIVITY_KEY);acts.unshift({type:"Connexion au site",pseudo,timestamp:now});localStorage.setItem(ADMIN_ACTIVITY_KEY,JSON.stringify(acts.slice(0,1000)));
-}
-function recordActivity(type,details=""){
- const rows=adminRead(ADMIN_ACTIVITY_KEY);rows.unshift({type,details,pseudo:sessionStorage.getItem("pc_pseudo")||"Visiteur",timestamp:new Date().toISOString()});localStorage.setItem(ADMIN_ACTIVITY_KEY,JSON.stringify(rows.slice(0,1000)));
-}
-function adminShow(tab="overview"){
- document.querySelectorAll(".admin-tab").forEach(b=>b.classList.toggle("active",b.dataset.adminTab===tab));
- const logs=adminRead(ADMIN_LOG_KEY),acts=adminRead(ADMIN_ACTIVITY_KEY);
- const members=[...new Set(logs.map(x=>x.pseudo).filter(Boolean))];
- if(tab==="overview"){
- adminContent.innerHTML=`<div class="admin-stats"><div class="admin-stat"><b>${members.length}</b><span>Pseudos différents</span></div><div class="admin-stat"><b>${logs.length}</b><span>Connexions enregistrées</span></div><div class="admin-stat"><b>${acts.length}</b><span>Actions journalisées</span></div></div><div class="admin-card"><h3>Dernières connexions</h3>${logs.slice(0,8).map(x=>`<p>${escapeHTML(x.pseudo)} <span class="muted">· ${adminDate(x.timestamp)}</span></p>`).join("")||'<p class="admin-empty">Aucune connexion enregistrée.</p>'}</div>`;
- }else if(tab==="connections"){
- adminContent.innerHTML=`<div class="admin-card"><h3>Historique des connexions</h3><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Pseudo</th><th>Date et heure</th></tr></thead><tbody>${logs.map(x=>`<tr><td>${escapeHTML(x.pseudo)}</td><td>${adminDate(x.timestamp)}</td></tr>`).join("")||'<tr><td colspan="2">Aucune donnée.</td></tr>'}</tbody></table></div></div>`;
- }else if(tab==="members"){
- adminContent.innerHTML=`<div class="admin-card"><h3>Pseudos enregistrés sur cet appareil</h3>${members.map(x=>`<p>👤 ${escapeHTML(x)}</p>`).join("")||'<p class="admin-empty">Aucun pseudo enregistré.</p>'}</div>`;
- }else{
- adminContent.innerHTML=`<div class="admin-card"><h3>Journal d'activité</h3><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Action</th><th>Pseudo</th><th>Détails</th><th>Date</th></tr></thead><tbody>${acts.map(x=>`<tr><td>${escapeHTML(x.type||"")}</td><td>${escapeHTML(x.pseudo||"")}</td><td>${escapeHTML(x.details||"")}</td><td>${adminDate(x.timestamp)}</td></tr>`).join("")||'<tr><td colspan="4">Aucune activité.</td></tr>'}</tbody></table></div></div>`;
- }
-}
-document.getElementById("openAdmin").onclick=()=>{adminOverlay.style.display="block";adminLogin.style.display="block";adminDashboard.style.display="none";document.getElementById("adminPassword").value="";document.getElementById("adminError").style.display="none";};
-document.getElementById("cancelAdmin").onclick=()=>adminOverlay.style.display="none";
-document.getElementById("closeAdmin").onclick=()=>adminOverlay.style.display="none";
-document.getElementById("adminLogout").onclick=()=>{adminLogin.style.display="block";adminDashboard.style.display="none";};
-document.getElementById("adminLoginForm").onsubmit=e=>{e.preventDefault();if(document.getElementById("adminPassword").value===ADMIN_DEMO_PASSWORD){adminLogin.style.display="none";adminDashboard.style.display="block";adminShow("overview");}else{let x=document.getElementById("adminError");x.textContent="Mot de passe incorrect.";x.style.display="block";}};
-document.querySelectorAll(".admin-tab").forEach(b=>b.addEventListener("click",()=>adminShow(b.dataset.adminTab)));ind=btn.dataset.kind;if(kind==="seed"){(seedMessages[room]||[]).splice(index,1);localStorage.setItem("pc_seed_messages",JSON.stringify(seedMessages));}else{(messages[room]||[]).splice(index,1);localStorage.setItem("pc_messages",JSON.stringify(messages));}render();toast("Message supprimé.");}));
-}
-function messageHTML(m,kind,index,room){let colors={"M":"linear-gradient(135deg,#4b83ff,#9a5ce8)","S":"#a34e7d","A":"#398b83","L":"#bd8745","FT":"#ed334d","✦":"#ed334d","P":"#477cff"};return `<div class="message"><div class="avatar" style="background:${colors[m[1]]||"#536987"}">${escapeHTML(m[1])}</div><div style="flex:1;min-width:0"><div class="msg-meta">${escapeHTML(m[0])}<time>${escapeHTML(m[3]||"")}</time><button type="button" data-delete-message data-room="${room}" data-kind="${kind}" data-index="${index}" style="margin-left:10px;background:transparent;border:0;color:#ff8793;font-size:11px;cursor:pointer">Supprimer</button></div><div class="msg-text">${escapeHTML(m[2]).replace(/(https:\/\/ftsportive\.github\.io\/FTlive\/)/g,'<a href="$1" target="_blank" rel="noopener" style="color:#9fc0ff">$1</a>').replace(/\n/g,"<br>")}</div></div></div>`;}
-function switchRoom(r){active=r;render();document.getElementById("sidebar").classList.remove("open");}
-document.querySelectorAll(".channel").forEach(b=>b.addEventListener("click",()=>switchRoom(b.dataset.room)));
-document.getElementById("menuBtn").onclick=()=>document.getElementById("sidebar").classList.toggle("open");
-function openModal(title,body){document.getElementById("modalBody").innerHTML=`<h2>${title}</h2>${body}`;document.getElementById("modalBackdrop").style.display="grid";}
-document.getElementById("closeModal").onclick=()=>document.getElementById("modalBackdrop").style.display="none";
-document.getElementById("modalBackdrop").onclick=e=>{if(e.target.id==="modalBackdrop")e.currentTarget.style.display="none"};
-document.getElementById("inviteBtn").onclick=()=>openModal("＋ Inviter des Parisiens",`<p>Fais découvrir PARIS CONNECT à tes amis. Copie l'adresse de cette page et envoie-la leur.</p><div class="modal-actions"><button class="primary" onclick="navigator.clipboard?.writeText(location.href).then(()=>toast('Lien copié !')).catch(()=>toast('Copie non disponible'))">Copier le lien</button></div>`);
-document.getElementById("helpBtn").onclick=()=>openModal("À propos de PARIS CONNECT",`<p>Une maquette de communauté parisienne : salons de discussion, espace PSG, vie locale, découvertes web, vocaux et partage d'écran.</p><p><b>À savoir :</b> les messages de cette démo sont stockés uniquement dans le navigateur. Les comptes, la modération multi-utilisateur, les appels collectifs et le partage d'écran entre membres nécessitent un backend, une authentification et un serveur temps réel.</p>`);
-
-
-// ESPACE ADMINISTRATEUR — mode démonstration local.
-// Remplace le mot de passe ci-dessous. Ne pas considérer cela comme une sécurité serveur.
-const ADMIN_DEMO_PASSWORD = "PSG";
-const ADMIN_LOG_KEY = "pc_admin_connection_log";
-const ADMIN_ACTIVITY_KEY = "pc_admin_activity_log";
-const adminOverlay = document.getElementById("adminOverlay");
-const adminLogin = document.getElementById("adminLogin");
-const adminDashboard = document.getElementById("adminDashboard");
-const adminContent = document.getElementById("adminContent");
-function adminRead(key){try{return JSON.parse(localStorage.getItem(key)||"[]")}catch(e){return []}}
-function adminDate(v){const d=new Date(v);return isNaN(d)? "Date inconnue":d.toLocaleString("fr-FR")}
-function recordSiteEntry(pseudo){
- const now=new Date().toISOString();
- const rows=adminRead(ADMIN_LOG_KEY);rows.unshift({pseudo,timestamp:now});localStorage.setItem(ADMIN_LOG_KEY,JSON.stringify(rows.slice(0,1000)));
- const acts=adminRead(ADMIN_ACTIVITY_KEY);acts.unshift({type:"Connexion au site",pseudo,timestamp:now});localStorage.setItem(ADMIN_ACTIVITY_KEY,JSON.stringify(acts.slice(0,1500)));
-}
-function adminTab(tab){
- document.querySelectorAll(".admin-tab").forEach(b=>b.classList.toggle("active",b.dataset.adminTab===tab));
- const rows=adminRead(ADMIN_LOG_KEY),acts=adminRead(ADMIN_ACTIVITY_KEY),names=[...new Set(rows.map(x=>x.pseudo))];
- if(tab==="overview"){
-  adminContent.innerHTML=`<div class="admin-stats"><div class="admin-stat"><b>${rows.length}</b><span>Connexions enregistrées sur ce navigateur</span></div><div class="admin-stat"><b>${names.length}</b><span>Pseudos différents</span></div><div class="admin-stat"><b>${acts.length}</b><span>Événements locaux</span></div></div><div class="admin-card"><h3>Dernières connexions</h3>${rows.length?`<div class="admin-table-wrap"><table class="admin-table"><tr><th>Pseudo</th><th>Date et heure</th></tr>${rows.slice(0,8).map(x=>`<tr><td>${escapeHTML(x.pseudo)}</td><td>${escapeHTML(adminDate(x.timestamp))}</td></tr>`).join("")}</table></div>`:`<div class="admin-empty">Aucune connexion enregistrée.</div>`}</div>`;
- }else if(tab==="connections"){
-  adminContent.innerHTML=`<div class="admin-card"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><h3>Historique des connexions</h3><button class="small-btn" id="exportConnections">Exporter en CSV</button></div>${rows.length?`<div class="admin-table-wrap"><table class="admin-table"><tr><th>#</th><th>Pseudo saisi</th><th>Date</th><th>Heure</th></tr>${rows.map((x,i)=>{const d=new Date(x.timestamp);return `<tr><td>${i+1}</td><td>${escapeHTML(x.pseudo)}</td><td>${escapeHTML(d.toLocaleDateString("fr-FR"))}</td><td>${escapeHTML(d.toLocaleTimeString("fr-FR"))}</td></tr>`}).join("")}</table></div>`:`<div class="admin-empty">Aucune connexion enregistrée.</div>`}</div>`;
-  document.getElementById("exportConnections").onclick=()=>{
-   const csv=["Pseudo;Date;Heure",...rows.map(x=>{const d=new Date(x.timestamp);return `${x.pseudo};${d.toLocaleDateString("fr-FR")};${d.toLocaleTimeString("fr-FR")}`})].join("\n");
-   const url=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}));const a=document.createElement("a");a.href=url;a.download="historique-paris-connect.csv";a.click();URL.revokeObjectURL(url);
-  };
- }else if(tab==="members"){
-  adminContent.innerHTML=`<div class="admin-card"><h3>Pseudos enregistrés</h3>${names.length?`<div class="admin-table-wrap"><table class="admin-table"><tr><th>Pseudo</th><th>Nombre de connexions</th><th>Dernière connexion</th></tr>${names.map(n=>{const a=rows.filter(x=>x.pseudo===n);return `<tr><td>${escapeHTML(n)}</td><td>${a.length}</td><td>${escapeHTML(adminDate(a[0].timestamp))}</td></tr>`}).join("")}</table></div>`:`<div class="admin-empty">Aucun pseudo enregistré.</div>`}</div>`;
- }else{
-  adminContent.innerHTML=`<div class="admin-card"><h3>Journal d'activité</h3>${acts.length?`<div class="admin-table-wrap"><table class="admin-table"><tr><th>Événement</th><th>Pseudo</th><th>Date et heure</th></tr>${acts.map(x=>`<tr><td>${escapeHTML(x.type)}</td><td>${escapeHTML(x.pseudo)}</td><td>${escapeHTML(adminDate(x.timestamp))}</td></tr>`).join("")}</table></div>`:`<div class="admin-empty">Aucune activité enregistrée.</div>`}</div>`;
- }
-}
-document.getElementById("openAdmin").onclick=()=>{adminOverlay.style.display="block";adminLogin.style.display="block";adminDashboard.style.display="none";document.getElementById("adminPassword").value="";document.getElementById("adminError").style.display="none";};
-document.getElementById("cancelAdmin").onclick=()=>adminOverlay.style.display="none";
-document.getElementById("closeAdmin").onclick=()=>adminOverlay.style.display="none";
-document.getElementById("adminLogout").onclick=()=>{adminLogin.style.display="block";adminDashboard.style.display="none";document.getElementById("adminPassword").value="";};
-document.getElementById("adminLoginForm").onsubmit=e=>{e.preventDefault();if(document.getElementById("adminPassword").value!==ADMIN_DEMO_PASSWORD){const x=document.getElementById("adminError");x.textContent="Mot de passe incorrect.";x.style.display="block";return;}adminLogin.style.display="none";adminDashboard.style.display="block";adminTab("overview");};
-document.querySelectorAll(".admin-tab").forEach(b=>b.onclick=()=>adminTab(b.dataset.adminTab));
-
-// Connexion par pseudo (mode prototype local).
-const RESERVED_ADMIN_PSEUDO = "ADMIN_PSG";
-const loginOverlay = document.getElementById("loginOverlay");
-const appShell = document.getElementById("appShell");
-const loginForm = document.getElementById("loginForm");
-const loginPseudo = document.getElementById("loginPseudo");
-const loginError = document.getElementById("loginError");
-loginForm.addEventListener("submit", (event) => {
- event.preventDefault();
- const pseudo = loginPseudo.value.trim().replace(/\s+/g," ");
- if (!/^[\p{L}\p{N}_-]{2,20}$/u.test(pseudo)) {
-  loginError.textContent = "Utilise 2 à 20 caractères : lettres, chiffres, _ ou -.";
-  loginError.style.display = "block"; return;
- }
- recordSiteEntry(pseudo);
- sessionStorage.setItem("pc_pseudo", pseudo);
- document.getElementById("profilePseudo").textContent = pseudo;
- document.querySelector(".profile .avatar").textContent = pseudo.charAt(0).toUpperCase();
- loginError.style.display = "none";
- loginOverlay.style.display = "none";
- appShell.style.display = "block";
- try{const p=JSON.parse(localStorage.getItem(prefKey)||"{}");if(p.autoplay&&audioPlayer.src)audioPlayer.play().catch(()=>updateMusicStatus("Clique sur Lancer ma musique pour reprendre la lecture."));}catch{}
-});
-const savedPseudo = sessionStorage.getItem("pc_pseudo");
-if (savedPseudo) {
- document.getElementById("profilePseudo").textContent = savedPseudo;
- document.querySelector(".profile .avatar").textContent = savedPseudo.charAt(0).toUpperCase();
- loginOverlay.style.display = "none";
- appShell.style.display = "block";
-}
-
-
-// Préférences personnelles : thèmes, fonds, playlist audio locale.
+ localStorage.setItem("pc_seed_messages",JSON.stringify(seed));// Préférences personnelles : thèmes, fonds, playlist audio locale.
 const prefKey="pc_visual_preferences_v1";
 const prefs=(()=>{try{return JSON.parse(localStorage.getItem(prefKey)||"{}")}catch{return {}}})();
 const settingsOverlay=document.getElementById("settingsOverlay");
