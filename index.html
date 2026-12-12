@@ -179,6 +179,7 @@ body[data-theme="ultra"] .channel.active{background:linear-gradient(90deg,#8e153
     <button class="channel" data-room="general"><span class="ico">💬</span> général <span class="count">12</span></button>
     <div class="group-title">COMMUNAUTÉ</div>
     <button class="channel" data-room="psg"><span class="ico">🔴</span> actu-psg</button>
+    <button class="channel" data-room="psgsocial"><span class="ico">📺</span> psg-sur-youtube-tiktok-twitch <span class="count">LIVE</span></button>
     <button class="channel" data-room="paris"><span class="ico">🗼</span> vie-parisienne</button>
     <button class="channel" data-room="sorties"><span class="ico">🍻</span> sorties-et-rencontres</button>
     <button class="channel" data-room="bonsplans"><span class="ico">💡</span> bons-plans</button>
@@ -261,7 +262,7 @@ body[data-theme="ultra"] .channel.active{background:linear-gradient(90deg,#8e153
 <div class="toast" id="toast"></div>
 <script>
 const roomInfo={
- accueil:["🏙️ Accueil","Bienvenue chez toi"],general:["💬 général","Le grand salon où tout le monde se retrouve"],psg:["🔴 actu-psg","Toute l'actualité du Paris Saint-Germain"],paris:["🗼 vie-parisienne","La vie dans nos quartiers"],sorties:["🍻 sorties-et-rencontres","On se retrouve dans Paris"],bonsplans:["💡 bons-plans","Les bonnes adresses et bons plans"],entraide:["🤝 entraide-paris","Un coup de main entre Parisiens"],sites:["🌐 nouveaux-sites","Les sites et projets web à découvrir"],tech:["🧑‍💻 tech-et-gaming","Tech, jeux vidéo et discussions numériques"],creations:["🎨 vos-creations","Montre ce que tu fabriques"],vocalgeneral:["🔊 Place de la République","Salon vocal · discussions libres"],vocalpsg:["🎙️ Le virage Auteuil","Salon vocal · supporters du PSG"],vocalchill:["☕ Café du coin","Salon vocal · détente et rencontres"]};
+ accueil:["🏙️ Accueil","Bienvenue chez toi"],general:["💬 général","Le grand salon où tout le monde se retrouve"],psg:["🔴 actu-psg","Toute l'actualité du Paris Saint-Germain"],psgsocial:["📺 PSG sur YouTube · TikTok · Twitch","Les vidéos, publications et directs des comptes officiels du PSG"],paris:["🗼 vie-parisienne","La vie dans nos quartiers"],sorties:["🍻 sorties-et-rencontres","On se retrouve dans Paris"],bonsplans:["💡 bons-plans","Les bonnes adresses et bons plans"],entraide:["🤝 entraide-paris","Un coup de main entre Parisiens"],sites:["🌐 nouveaux-sites","Les sites et projets web à découvrir"],tech:["🧑‍💻 tech-et-gaming","Tech, jeux vidéo et discussions numériques"],creations:["🎨 vos-creations","Montre ce que tu fabriques"],vocalgeneral:["🔊 Place de la République","Salon vocal · discussions libres"],vocalpsg:["🎙️ Le virage Auteuil","Salon vocal · supporters du PSG"],vocalchill:["☕ Café du coin","Salon vocal · détente et rencontres"]};
 const seed={
  sites:[
   ["Paris Connect","✦","Bienvenue dans le coin du web ! Découvrez les projets de la communauté.",""],
@@ -331,6 +332,23 @@ function render(){
  <article class="psg-news-card psg-news-wide"><div class="news-cat">Tous les flux · Sources à suivre</div><h3>Retrouve le maximum d'actualités PSG au même endroit</h3><p>Les pages ci-dessous regroupent les articles les plus récents. Elles s'ouvrent directement chez leurs éditeurs : tu peux ainsi consulter les mises à jour sans afficher de fausses informations ni recopier leurs articles.</p><div class="psg-sources"><a class="psg-source-link" href="https://www.psg.fr/actualite" target="_blank" rel="noopener">🔴 PSG officiel · Toutes les actus ↗</a><a class="psg-source-link" href="https://www.leparisien.fr/sports/football/psg/" target="_blank" rel="noopener">📰 Le Parisien · PSG ↗</a><a class="psg-source-link" href="https://www.lequipe.fr/Football/FootballFicheClub28.html" target="_blank" rel="noopener">⚽ L'Équipe · PSG ↗</a><a class="psg-source-link" href="https://www.uefa.com/uefachampionsleague/clubs/52747--paris/" target="_blank" rel="noopener">🏆 UEFA · PSG ↗</a><a class="psg-source-link" href="https://www.reuters.com/world/europe/" target="_blank" rel="noopener">🌍 Reuters · International ↗</a><a class="psg-source-link" href="https://www.psg.fr/football-masculin/calendrier/season/2026-2027" target="_blank" rel="noopener">📅 Calendrier & résultats ↗</a></div></article>
  </div>
  <p class="psg-news-updated" style="margin-top:14px">ℹ️ Les articles éditoriaux sont publiés par leurs médias respectifs. Cette page présente une sélection et des liens vers les sources ; les nouveaux articles apparaissent sur leurs fils officiels au fur et à mesure de leur publication.</p>`;return;}
+ if(active==="psgsocial"){c.innerHTML=`
+ <div class="chat-intro"><h2>📺 Le salon des réseaux officiels du PSG</h2><div class="muted">Retrouve les vidéos, shorts, TikToks, annonces et directs publiés par le Paris Saint-Germain.</div></div>
+ <div class="ticker"><span class="ticker-label">PSG SOCIAL</span><div class="ticker-track"><span class="ticker-text">🔔 Abonne-toi aux comptes officiels et active les notifications pour être averti dès qu'une nouvelle publication ou un direct est disponible · ICI C'EST PARIS ! 🔴🔵 ·</span></div></div>
+ <div class="section-head"><h2>🎥 Les chaînes officielles</h2><span class="psg-news-updated">Comptes du club</span></div>
+ <div class="psg-news-grid">
+  <article class="psg-news-card"><div class="news-cat">▶️ YouTube · Vidéos & directs</div><h3>PSG - Paris Saint-Germain</h3><p>Retrouve les résumés, interviews, Inside, conférences, Shorts et émissions du club. Active la cloche 🔔 sur YouTube pour recevoir les alertes de publication et de live.</p><a href="https://www.youtube.com/psg" target="_blank" rel="noopener">Ouvrir la chaîne officielle ↗</a></article>
+  <article class="psg-news-card"><div class="news-cat">🎵 TikTok · Clips & coulisses</div><h3>@psg</h3><p>Les vidéos courtes, tendances, moments joueurs et coulisses du Paris Saint-Germain. Abonne-toi et active les notifications dans TikTok.</p><a href="https://www.tiktok.com/@psg" target="_blank" rel="noopener">Ouvrir le TikTok officiel ↗</a></article>
+  <article class="psg-news-card"><div class="news-cat">🟣 Twitch · Lives</div><h3>PSG sur Twitch</h3><p>Retrouve les directs et émissions diffusés sur la chaîne officielle. Suis la chaîne et active les notifications pour être prévenu quand le PSG passe en live.</p><a href="https://www.twitch.tv/psg" target="_blank" rel="noopener">Ouvrir la chaîne Twitch ↗</a></article>
+  <article class="psg-news-card psg-news-wide"><div class="news-cat">🔗 Portail officiel</div><h3>Tous les réseaux du Paris Saint-Germain</h3><p>Le portail officiel regroupe les différents comptes sociaux du club. Utilise-le pour retrouver les bons comptes et éviter les faux profils.</p><a href="https://linktr.ee/psg" target="_blank" rel="noopener">Voir tous les réseaux officiels du PSG ↗</a></article>
+ </div>
+ <div class="section-head"><h2>🔔 Comment être averti dès qu'ils publient ?</h2></div>
+ <div class="psg-news-grid">
+  <article class="psg-news-card"><h3>1. YouTube</h3><p>Abonne-toi à la chaîne PSG, puis appuie sur la cloche et choisis « Toutes » les notifications.</p></article>
+  <article class="psg-news-card"><h3>2. TikTok</h3><p>Abonne-toi à @psg et active les notifications de publications et de LIVE dans les réglages de l'application.</p></article>
+  <article class="psg-news-card"><h3>3. Twitch</h3><p>Suis PSG et active les notifications de live pour recevoir une alerte lorsque la chaîne démarre une diffusion.</p></article>
+ </div>
+ <p class="setting-note">ℹ️ Ce salon rassemble les liens officiels. Les nouvelles publications et alertes sont gérées par YouTube, TikTok et Twitch : elles ne sont pas importées automatiquement dans PARIS CONNECT. Les notifications dépendent aussi des réglages de ton compte et de ton appareil.</p>`;return;}
  if(active==="sorties"){c.innerHTML=`
  <div class="chat-intro"><h2>🍻 Sorties et rencontres · Spécial PSG</h2><div class="muted">Retrouve le calendrier des prochaines rencontres et les joueurs partis du Paris Saint-Germain vers un autre club.</div></div>
  <div class="section-head"><h2>⚽ Toutes les prochaines rencontres</h2><span class="psg-news-updated">Calendrier officiel 2026-2027 · dates susceptibles de changer</span></div>
