@@ -276,6 +276,13 @@ body.pc-compact .setting-card,body.pc-compact .voice-card,body.pc-compact .tile{
   }
 }
 
+
+/* Accès direct aux paramètres du profil depuis le bas de la barre latérale */
+.profile-settings-gear{margin-left:auto;flex:0 0 36px;width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;background:#172945;color:#fff;font-size:18px;cursor:pointer;transition:background .18s,transform .18s}
+.profile-settings-gear:hover{background:#24436d;transform:rotate(25deg)}
+.profile-summary{min-width:0;display:flex;flex-direction:column;gap:3px}
+.profile-summary small{line-height:1.35}
+
 </style>
 </head>
 <body>
@@ -317,12 +324,12 @@ body.pc-compact .setting-card,body.pc-compact .voice-card,body.pc-compact .tile{
     <button class="channel" data-room="vocalpsg"><span class="ico">🎙️</span> Le virage Auteuil</button>
     <button class="channel" data-room="vocalchill"><span class="ico">☕</span> Café du coin</button>
   </nav>
-  <div class="sidebar-bottom"><div class="profile"><div class="avatar">P</div><div><b id="profilePseudo">Membre</b><small><span class="team-tag">🔴🔵 Team PSG</span> · <span class="online-dot"></span>En ligne · Démo locale</small></div><span style="margin-left:auto">⚙️</span></div><button class="admin-entry" id="openAdmin">🔒 Espace privé · Admin</button></div>
+  <div class="sidebar-bottom"><div class="profile"><div class="avatar">P</div><div class="profile-summary"><b id="profilePseudo">Membre</b><small><span class="team-tag">🔴🔵 Team PSG</span> · <span class="online-dot"></span>En ligne · Démo locale</small></div><button class="profile-settings-gear" id="openProfileSettings" type="button" aria-label="Paramètres du profil" title="Paramètres du profil">⚙️</button></div><button class="admin-entry" id="openAdmin">🔒 Espace privé · Admin</button></div>
 </aside>
 <main>
 <header class="topbar">
   <div style="display:flex;align-items:center;gap:12px"><button class="icon-btn mobile-menu" id="menuBtn">☰</button><div class="channel-heading" id="heading">🏙️ Accueil <span>Bienvenue chez toi</span></div></div>
-  <div class="top-actions"><button class="icon-btn" id="openUpdates" type="button">🔔 Nouveautés <span id="updatesDot" class="updates-dot" aria-label="Nouveautés non lues"></span></button><button class="icon-btn hide-mobile" id="inviteBtn">Inviter</button><button class="icon-btn" id="openSettings">🎨 Personnaliser</button><button class="icon-btn" id="helpBtn">ⓘ</button></div>
+  <div class="top-actions"><button class="icon-btn" id="openUpdates" type="button">🔔 Nouveautés <span id="updatesDot" class="updates-dot" aria-label="Nouveautés non lues"></span></button><button class="icon-btn hide-mobile" id="inviteBtn">Inviter</button><button class="icon-btn" id="openSettings">⚙️ Paramètres</button><button class="icon-btn" id="helpBtn">ⓘ</button></div>
 </header>
 <section class="content" id="content"></section>
 </main>
@@ -371,13 +378,13 @@ body.pc-compact .setting-card,body.pc-compact .voice-card,body.pc-compact .tile{
 
 <div id="settingsOverlay"><div class="settings-panel">
  <button class="close" id="closeSettings" aria-label="Fermer">×</button>
- <h2>🎨 Ambiance PARIS CONNECT</h2>
- <p class="muted">Choisis ton identité visuelle, ton fond et ta musique. Tes préférences sont conservées sur cet appareil.</p>
+ <h2>⚙️ Paramètres PARIS CONNECT</h2>
+ <p class="muted">Gère ton profil, ta confidentialité, les notifications et la personnalisation du site. Tes préférences sont conservées sur cet appareil.</p>
  <div class="settings-grid">
   <div class="setting-card"><label for="notificationMode">🔔 Notifications des salons</label><select id="notificationMode"><option value="all">Toutes les notifications</option><option value="mentions">Mentions uniquement</option><option value="off">Désactivées</option></select><p class="setting-note">Une pastille rouge apparaît uniquement lorsqu’un nouveau message non lu est détecté. Le choix est mémorisé sur cet appareil.</p></div>
 
 
-  <div class="setting-card"><strong>🪪 Identité visuelle du profil</strong>
+  <div class="setting-card"><strong>👤 Mon profil — identité</strong>
    <label for="profileAvatar">Avatar / emoji</label><select id="profileAvatar"><option>🔴</option><option>🔵</option><option>⭐</option><option>⚽</option><option>🎧</option><option>🎮</option><option>🗼</option><option>🔥</option><option>👑</option><option>🦁</option><option>🐼</option><option>🚀</option></select>
    <label for="profileColor">Couleur de profil</label><input id="profileColor" type="color" value="#477cff">
    <label for="profilePronouns">Pronoms (facultatif)</label><input id="profilePronouns" type="text" maxlength="24" placeholder="Ex. il/lui, elle/elle…">
@@ -390,7 +397,7 @@ body.pc-compact .setting-card,body.pc-compact .voice-card,body.pc-compact .tile{
    <p class="setting-note">Choisis un mode différent pour chaque salon.</p>
    <div id="roomNotificationSettings"></div>
   </div>
-  <div class="setting-card"><strong>👤 Mon profil</strong>
+  <div class="setting-card"><strong>👤 Mon profil — statut et présentation</strong>
    <label for="profileStatus">Mon statut</label><select id="profileStatus"><option value="online">🟢 En ligne</option><option value="busy">⛔ Occupé</option><option value="away">🌙 Absent</option><option value="invisible">⚫ Invisible</option></select>
    <label for="profileBio">Ma petite présentation</label><input id="profileBio" type="text" maxlength="100" placeholder="Quelques mots sur toi…">
    <label><input id="showTeamBadge" type="checkbox" checked> Afficher mon badge Team PSG</label>
@@ -402,7 +409,7 @@ body.pc-compact .setting-card,body.pc-compact .voice-card,body.pc-compact .tile{
    <label><input id="reduceMotion" type="checkbox"> Réduire les animations</label>
    <label><input id="highContrast" type="checkbox"> Contraste renforcé</label>
   </div>
-  <div class="setting-card"><strong>🔐 Confidentialité</strong>
+  <div class="setting-card"><strong>🔐 Mon profil — confidentialité</strong>
    <label><input id="showOnlineStatus" type="checkbox" checked> Afficher mon statut en ligne</label>
    <label><input id="allowDirectMessages" type="checkbox" checked> Autoriser les messages privés</label>
    <label><input id="profileDiscoverable" type="checkbox" checked> Autoriser les autres à trouver mon profil</label>
@@ -831,7 +838,7 @@ function applyWallpaper(name){
 function refreshTrackList(){const select=document.getElementById("trackChoice");select.innerHTML="";if(!audioFiles.length){select.add(new Option("Aucun fichier ajouté",""));return;}audioFiles.forEach((f,i)=>select.add(new Option(f.name,String(i))));}
 function updateMusicStatus(text){document.getElementById("musicStatus").textContent=text;}
 function loadTrack(index,autoPlay=false){if(!audioFiles[index])return; if(selectedAudioUrl)URL.revokeObjectURL(selectedAudioUrl);selectedAudioUrl=URL.createObjectURL(audioFiles[index]);audioPlayer.src=selectedAudioUrl;audioPlayer.volume=(Number(document.getElementById("musicVolume").value)||35)/100;document.getElementById("trackChoice").value=String(index);localStorage.setItem(prefKey,JSON.stringify({...prefs,trackName:audioFiles[index].name,volume:audioPlayer.volume,autoplay:document.getElementById("musicAutoplay").checked,notificationMode:document.getElementById("notificationMode").value}));updateMusicStatus("Sélection : "+audioFiles[index].name);if(autoPlay)audioPlayer.play().then(()=>updateMusicStatus("Lecture : "+audioFiles[index].name)).catch(()=>updateMusicStatus("Lecture bloquée par le navigateur : appuie sur Lancer ma musique."));}
-document.getElementById("openSettings").addEventListener("click",()=>{settingsOverlay.style.display="block";document.getElementById("themeChoice").value=document.body.dataset.theme||"ultra";document.getElementById("wallpaperChoice").value=prefs.wallpaper||"stadium";document.getElementById("musicVolume").value=prefs.volume!==undefined?Math.round(prefs.volume*100):35;document.getElementById("volumeValue").textContent=document.getElementById("musicVolume").value+"%";document.getElementById("musicAutoplay").checked=!!prefs.autoplay;document.getElementById("notificationMode").value=prefs.notificationMode||"all";
+const openProfileSettings=()=>{settingsOverlay.style.display="block";document.getElementById("themeChoice").value=document.body.dataset.theme||"ultra";document.getElementById("wallpaperChoice").value=prefs.wallpaper||"stadium";document.getElementById("musicVolume").value=prefs.volume!==undefined?Math.round(prefs.volume*100):35;document.getElementById("volumeValue").textContent=document.getElementById("musicVolume").value+"%";document.getElementById("musicAutoplay").checked=!!prefs.autoplay;document.getElementById("notificationMode").value=prefs.notificationMode||"all";
 document.getElementById("profileStatus").value=prefs.profileStatus||"online";
 document.getElementById("profileBio").value=prefs.profileBio||"";
 document.getElementById("showTeamBadge").checked=prefs.showTeamBadge!==false;
@@ -849,7 +856,9 @@ document.getElementById("profileLocation").value=prefs.profileLocation||"";
 document.getElementById("profileInterests").value=prefs.profileInterests||"";
 document.getElementById("profileCover").value=prefs.profileCover||"ultra";
 renderRoomNotificationSettings();
-});
+};
+document.getElementById("openSettings").addEventListener("click",openProfileSettings);
+document.getElementById("openProfileSettings")?.addEventListener("click",openProfileSettings);
 document.getElementById("closeSettings").onclick=()=>settingsOverlay.style.display="none";
 document.getElementById("themeChoice").onchange=e=>applyTheme(e.target.value);
 document.getElementById("wallpaperChoice").onchange=e=>{applyWallpaper(e.target.value);prefs.wallpaper=e.target.value;};
