@@ -1,0 +1,12 @@
+{
+  "name": "PARIS CONNECT — La communauté des Parisiens",
+  "short_name": "PARIS CONNECT",
+  "description": "La communauté des supporters et Parisiens.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#081326",
+  "theme_color": "#081326",
+  "prefer_related_applications": false
+}
