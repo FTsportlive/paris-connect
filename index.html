@@ -170,6 +170,55 @@ body[data-theme="stadium"] .welcome{background-blend-mode:screen}
 .psg-news-updated{font-size:11px;color:#91a4c0}
 @media(max-width:650px){.psg-news-grid{grid-template-columns:1fr}}
 
+
+/* === PARIS CONNECT : PACK EFFETS VISUELS MAXIMUM === */
+:root{--glow-red:rgba(255,35,78,.42);--glow-blue:rgba(35,119,255,.38);--shine:rgba(255,255,255,.14)}
+html{scroll-behavior:smooth}
+body{position:relative;isolation:isolate;background-attachment:fixed;overflow-x:hidden}
+body:before,body:after{content:"";position:fixed;inset:-25%;z-index:-1;pointer-events:none;opacity:.42}
+body:before{background:conic-gradient(from 0deg at 50% 50%,transparent 0 22%,var(--glow-blue),transparent 36% 58%,var(--glow-red),transparent 72%);filter:blur(85px);animation:parisAurora 24s linear infinite}
+body:after{inset:0;opacity:.14;background-image:radial-gradient(circle,#fff 0 1px,transparent 1.8px);background-size:54px 54px;mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent);animation:starDrift 32s linear infinite}
+.app{position:relative}
+.sidebar,.rightbar,.main,.topbar{backdrop-filter:blur(18px) saturate(1.35)}
+.sidebar{box-shadow:12px 0 45px #0005}
+.rightbar{box-shadow:-12px 0 45px #0005}
+.brand strong,.site-title,.welcome h1{ text-shadow:0 0 12px var(--glow-red),0 0 28px var(--glow-blue)}
+.logo,.site-logo{position:relative;isolation:isolate;animation:logoThrob 2.8s ease-in-out infinite}
+.logo:after,.site-logo:after{content:"";position:absolute;inset:-5px;border:1px solid #ffffff55;border-radius:inherit;animation:ringExpand 2.2s ease-out infinite;pointer-events:none}
+button,.channel,.tile,.event,.site-card,.setting-card,.psg-news-card,.voice-member,.welcome,.paris-banner,.panel,.card,.message,.room-card{transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .3s ease,border-color .3s ease,filter .3s ease}
+button:hover,.tile:hover,.event:hover,.site-card:hover,.psg-news-card:hover,.voice-member:hover,.setting-card:hover{transform:translateY(-3px);filter:brightness(1.12);box-shadow:0 12px 32px #0008,0 0 20px var(--glow-blue)}
+button:active{transform:translateY(1px) scale(.98)}
+.channel{position:relative;overflow:hidden}
+.channel:after{content:"";position:absolute;inset:0;transform:translateX(-130%);background:linear-gradient(105deg,transparent 25%,#ffffff20 50%,transparent 75%);transition:transform .65s ease;pointer-events:none}
+.channel:hover:after,.channel.active:after{transform:translateX(130%)}
+.channel.active{filter:brightness(1.18);text-shadow:0 0 10px #fff8}
+.welcome,.paris-banner{position:relative;isolation:isolate;overflow:hidden}
+.welcome:after,.paris-banner:before{content:"";position:absolute;inset:-60% -30%;z-index:0;pointer-events:none;background:linear-gradient(110deg,transparent 40%,#ffffff22 49%,#ffffff08 52%,transparent 60%);transform:translateX(-55%) rotate(8deg);animation:heroSweep 7s ease-in-out infinite}
+.welcome>* ,.paris-banner>*{position:relative;z-index:1}
+.tile,.event,.site-card,.psg-news-card,.voice-member,.setting-card{background-image:linear-gradient(145deg,#ffffff0b,transparent 58%)}
+input,textarea,select{transition:border-color .25s,box-shadow .25s,background .25s}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--blue)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 25%,transparent),0 0 22px var(--glow-blue)}
+a{transition:color .2s,text-shadow .2s}
+a:hover{ text-shadow:0 0 12px currentColor}
+.badge,.team-tag,.count,.screen-tag{box-shadow:0 0 12px var(--glow-red)}
+body[data-theme="ultra"]{--glow-red:rgba(255,10,65,.58);--glow-blue:rgba(0,103,255,.55)}
+body[data-theme="paris"]{--glow-red:rgba(240,35,75,.48);--glow-blue:rgba(25,112,235,.52)}
+body[data-theme="stadium"]{--glow-red:rgba(255,28,58,.48);--glow-blue:rgba(25,115,255,.48)}
+body[data-theme="night"]{--glow-red:rgba(255,65,155,.45);--glow-blue:rgba(100,105,255,.52)}
+body[data-theme="tricolore"]{--glow-red:rgba(235,35,55,.48);--glow-blue:rgba(20,75,180,.55)}
+body[data-theme="neon"]{--glow-red:rgba(255,20,125,.65);--glow-blue:rgba(0,190,255,.62)}
+body[data-theme="royal"]{--glow-red:rgba(220,170,70,.5);--glow-blue:rgba(55,105,210,.48)}
+body[data-theme="ultra"] .tile,body[data-theme="ultra"] .event,body[data-theme="ultra"] .site-card,body[data-theme="ultra"] .psg-news-card{box-shadow:0 8px 30px #0008,0 0 18px #ed174522,inset 0 1px #ffffff12}
+body[data-theme="neon"] .tile,body[data-theme="neon"] .event,body[data-theme="neon"] .site-card,body[data-theme="neon"] .psg-news-card{box-shadow:0 0 0 1px #00bfff44,0 0 24px #ff287733,0 12px 32px #0008}
+body[data-theme="royal"] .tile,body[data-theme="royal"] .event,body[data-theme="royal"] .site-card{box-shadow:0 8px 30px #0008,0 0 18px #c89b3c22,inset 0 1px #f4d28b22}
+@keyframes parisAurora{0%{transform:rotate(0deg) scale(1)}50%{transform:rotate(180deg) scale(1.12)}100%{transform:rotate(360deg) scale(1)}}
+@keyframes starDrift{from{background-position:0 0}to{background-position:108px 108px}}
+@keyframes logoThrob{0%,100%{filter:brightness(1);box-shadow:0 0 14px var(--glow-red),0 0 25px var(--glow-blue)}50%{filter:brightness(1.25);box-shadow:0 0 24px var(--glow-red),0 0 42px var(--glow-blue)}}
+@keyframes ringExpand{0%{transform:scale(.92);opacity:.7}100%{transform:scale(1.42);opacity:0}}
+@keyframes heroSweep{0%,30%{transform:translateX(-75%) rotate(8deg)}75%,100%{transform:translateX(75%) rotate(8deg)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+@media(max-width:700px){body:before{filter:blur(55px);opacity:.3}button:hover,.tile:hover,.event:hover,.site-card:hover,.psg-news-card:hover{transform:none}}
+
 </style>
 </head>
 <body>
@@ -346,7 +395,7 @@ function renderVoiceRoster(){
  const pseudo=escapeHTML(currentPseudo());
  const isIn=voiceState.mic||voiceState.screen;
  roster.innerHTML=isIn?`<div class="voice-member"><div class="avatar">${escapeHTML(currentPseudo().charAt(0).toUpperCase())}</div><div class="voice-member-name"><strong>${pseudo}</strong><span class="team-tag">🔴🔵 Team PSG</span>${voiceState.screen?'<span class="screen-tag">🖥️ La personne partage son écran</span>':''}</div><span class="voice-state">${voiceState.mic?'🎤 Micro activé':'🔇 Micro désactivé'}</span></div>`:'<p class="muted">Personne n’a encore activé son micro dans ce salon.</p>';
- const count=document.getElementById("voiceCount");if(count)count.textContent=isIn?'1 / 50 membres':'0 / 50 membres';
+ const count=document.getElementById("voiceCount");if(count)count.textContent=isIn?'1 / 4 000 membres':'0 / 4 000 membres';
 }
 function escapeHTML(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function toast(t){let x=document.getElementById("toast");x.textContent=t;x.style.display="block";setTimeout(()=>x.style.display="none",2600)}
@@ -440,7 +489,7 @@ function render(){
   document.getElementById("photoForm").onsubmit=async e=>{e.preventDefault();const input=document.getElementById("photoFile"),file=input.files&&input.files[0],caption=document.getElementById("photoCaption").value.trim();if(!file)return;if(!file.type.startsWith("image/")){toast("Choisis un fichier image.");return;}if(file.size>12*1024*1024){toast("Photo trop lourde : maximum 12 Mo.");return;}try{const blob=await optimizePhoto(file);const post={id:Date.now()+"-"+Math.random().toString(16).slice(2),pseudo:currentPseudo(),caption,createdAt:new Date().toISOString(),blob,type:blob.type};await savePhotoPost(post);input.value="";document.getElementById("photoCaption").value="";await loadPhotoGallery();toast("Ta photo est publiée sur cet appareil !");}catch(err){toast("Impossible d'enregistrer cette photo dans le navigateur.");}};
   return;
  }
- if(active.startsWith("vocal")){c.innerHTML=`<div class="chat-intro"><h2>${info[0]}</h2><div class="muted">${info[1]}</div></div><div class="voice-card"><div style="font-size:35px">🎙️</div><h2>Participants du vocal <span class="muted" id="voiceCount">0 / 50 membres</span></h2><p class="muted">Jusqu'à 50 participants affichés dans la liste. Ton pseudo est accompagné du badge Team PSG par défaut.</p><div class="voice-users" id="voiceRoster"><p class="muted">Personne n’a encore activé son micro dans ce salon.</p></div><div class="modal-actions"><button class="primary" id="micBtn">🎤 Activer mon micro</button><button class="secondary" id="screenBtn">🖥️ Partager mon écran</button></div><p id="voiceStatus" class="muted">Micro désactivé. Active-le pour rejoindre la liste.</p><video id="screenPreview" autoplay muted playsinline style="display:none;width:100%;border-radius:10px;margin-top:12px"></video><p class="setting-note">Aperçu local : les autres visiteurs ne verront pas encore ta présence ni ton écran. Cela nécessite un serveur vocal/WebRTC.</p></div><div class="voice-card"><strong>📜 Règles de ce vocal</strong><p class="muted" style="white-space:pre-line">${vocalRules[active]}</p></div><div class="voice-card"><strong>💬 Messages du vocal</strong><div class="messages" id="voiceMessages" style="max-height:260px;min-height:45px;margin:12px 0">${(messages[active]||[]).map((m,i)=>messageHTML(m,"user",i,active)).join("")||'<p class="muted">Aucun message pour le moment.</p>'}</div><form class="composer" id="voiceComposer"><input id="voiceMessageInput" maxlength="700" autocomplete="off" placeholder="Écrire dans ce vocal..." aria-label="Message dans le vocal"><button class="primary" type="submit">Envoyer</button></form></div>`;
+ if(active.startsWith("vocal")){c.innerHTML=`<div class="chat-intro"><h2>${info[0]}</h2><div class="muted">${info[1]}</div></div><div class="voice-card"><div style="font-size:35px">🎙️</div><h2>Participants du vocal <span class="muted" id="voiceCount">0 / 4 000 membres</span></h2><p class="muted">Capacité maximale affichée : jusqu'à 4 000 participants par salon. Ton pseudo est accompagné du badge Team PSG par défaut.</p><div class="voice-users" id="voiceRoster"><p class="muted">Personne n’a encore activé son micro dans ce salon.</p></div><div class="modal-actions"><button class="primary" id="micBtn">🎤 Activer mon micro</button><button class="secondary" id="screenBtn">🖥️ Partager mon écran</button></div><p id="voiceStatus" class="muted">Micro désactivé. Active-le pour rejoindre la liste.</p><video id="screenPreview" autoplay muted playsinline style="display:none;width:100%;border-radius:10px;margin-top:12px"></video><p class="setting-note">Aperçu local : les autres visiteurs ne verront pas encore ta présence ni ton écran. Cela nécessite un serveur vocal/WebRTC.</p></div><div class="voice-card"><strong>📜 Règles de ce vocal</strong><p class="muted" style="white-space:pre-line">${vocalRules[active]}</p></div><div class="voice-card"><strong>💬 Messages du vocal</strong><div class="messages" id="voiceMessages" style="max-height:260px;min-height:45px;margin:12px 0">${(messages[active]||[]).map((m,i)=>messageHTML(m,"user",i,active)).join("")||'<p class="muted">Aucun message pour le moment.</p>'}</div><form class="composer" id="voiceComposer"><input id="voiceMessageInput" maxlength="700" autocomplete="off" placeholder="Écrire dans ce vocal..." aria-label="Message dans le vocal"><button class="primary" type="submit">Envoyer</button></form></div>`;
  document.querySelectorAll("[data-delete-message]").forEach(btn=>btn.addEventListener("click",()=>{const room=btn.dataset.room,index=Number(btn.dataset.index),kind=btn.dataset.kind;if(kind==="seed"){(seedMessages[room]||[]).splice(index,1);localStorage.setItem("pc_seed_messages",JSON.stringify(seedMessages));}else{(messages[room]||[]).splice(index,1);localStorage.setItem("pc_messages",JSON.stringify(messages));}render();toast("Message supprimé.");}));
  document.getElementById("voiceComposer").onsubmit=e=>{e.preventDefault();let input=document.getElementById("voiceMessageInput"),value=input.value.trim();if(!value)return;let pseudo=sessionStorage.getItem("pc_pseudo")||"Membre";let now=new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});(messages[active]??=[]).push([pseudo,pseudo.charAt(0).toUpperCase(),value,now]);localStorage.setItem("pc_messages",JSON.stringify(messages));notifyRoomMessage(active,value,pseudo);render();};
  renderVoiceRoster();
