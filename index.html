@@ -757,10 +757,35 @@ function renderVoiceRoster(){
 }
 function escapeHTML(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function toast(t){let x=document.getElementById("toast");x.textContent=t;x.style.display="block";setTimeout(()=>x.style.display="none",2600)}
+function renderTeamPSGRoom(room,c){
+ const cfg={
+  equipecontact:["🛡️ Contact la modération","Besoin d'aide avec la modération ? Ouvre une demande ci-dessous. Tu peux en créer plusieurs et suivre chacune séparément.","👋 Bienvenue dans le salon Contact la modération ! Je suis TEAM PSG, le bot de PARIS CONNECT. Choisis le type de demande dans le menu en bas pour contacter l’équipe."],
+  equipeidees:["💡 Suggestions et idées","Une idée pour améliorer PARIS CONNECT ? Ouvre une ou plusieurs demandes ci-dessous.","💡 Salut la Team ! Je suis TEAM PSG. Partage tes idées et suggestions grâce au menu de demandes ci-dessous."],
+  equipeprobleme:["🚩 Signaler un problème","Un bug ou un souci ? Décris-le dans une demande. Tu peux en ouvrir plusieurs.","🚩 Bienvenue ! Je suis TEAM PSG. Décris le problème rencontré dans une demande ci-dessous pour que l’équipe puisse l’examiner."]
+ }[room];
+ if(!cfg)return false;
+ const bot='<div class="admin-card" style="border-left:4px solid #e30613;margin:12px 0 18px;padding:16px"><div style="display:flex;align-items:center;gap:10px"><span style="display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#e30613,#173b83);color:white;font-weight:900">T</span><div><strong>TEAM PSG</strong> <span class="team-tag">BOT · PARIS CONNECT</span><div class="muted" style="font-size:12px">Message automatique du bot</div></div></div><p style="margin:12px 0 0">'+escapeHTML(cfg[2])+'</p></div>';
+ c.innerHTML='<div class="chat-intro"><h2>'+cfg[0]+'</h2><div class="muted">'+cfg[1]+'</div></div>'+bot+'<div class="admin-card" style="margin-top:20px"><h3>📨 Ouvrir une demande avec TEAM PSG</h3><p class="muted">Choisis une catégorie. Chaque envoi crée une demande indépendante.</p><select id="pcTeamPSGType" style="width:100%;margin:8px 0 12px"><option value="">Choisis le type de ta demande...</option><option value="contact">🛡️ Contacter l’équipe</option><option value="suggestion">💡 Faire une suggestion</option><option value="report">🚩 Signaler un problème</option><option value="other">📩 Autre demande</option></select><div id="pcTeamPSGForm"></div></div><h3 style="margin-top:22px">🔒 Mes demandes</h3><div id="pcTeamPSGList"></div>';
+ const key="pc_support_items";
+ const read=()=>{try{return JSON.parse(localStorage.getItem(key)||"[]")}catch(e){return []}};
+ const safe=x=>escapeHTML(String(x||""));
+ const list=c.querySelector("#pcTeamPSGList");
+ const paint=()=>{const mine=read().filter(x=>x.pseudo===currentPseudo());list.innerHTML=mine.length?mine.map(x=>'<div class="admin-card"><strong>'+safe(x.subject)+'</strong><p class="muted">'+safe(x.timestamp)+' · '+safe(x.status)+'</p><p>'+safe(x.message)+'</p>'+(x.reply?'<div class="event"><b>'+safe(x.replyBy||"TEAM PSG")+'</b><p>'+safe(x.reply)+'</p></div>':'<p class="muted">En attente de réponse de l’équipe.</p>')+'</div>').join(""):'<p class="muted">Tu n’as pas encore ouvert de demande.</p>';};
+ paint();
+ c.querySelector("#pcTeamPSGType").onchange=e=>{
+  const kind=e.target.value,host=c.querySelector("#pcTeamPSGForm");
+  if(!kind){host.innerHTML="";return;}
+  const labels={contact:["Contacter l’équipe","Sujet de ta demande","Explique ce dont tu as besoin…"],suggestion:["Faire une suggestion","Titre de ton idée","Décris ton idée…"],report:["Signaler un problème","Résumé du problème","Explique ce qui s’est passé…"],other:["Autre demande","Sujet de ta demande","Explique ta demande…"]}[kind];
+  host.innerHTML='<form id="pcTeamPSGSubmit"><strong>🔒 Nouvelle demande · TEAM PSG</strong><label>'+labels[1]+'</label><input name="subject" required maxlength="100" placeholder="'+labels[1]+'"><label>Ton message</label><textarea name="message" required maxlength="2000" rows="4" placeholder="'+labels[2]+'"></textarea><button class="primary" type="submit">Envoyer à TEAM PSG</button></form>';
+  host.querySelector("form").onsubmit=e2=>{e2.preventDefault();const fd=new FormData(e2.currentTarget),all=read();all.unshift({id:"PC-"+Date.now(),kind,pseudo:currentPseudo(),subject:fd.get("subject"),message:fd.get("message"),timestamp:new Date().toLocaleString("fr-FR"),status:"En attente",reply:""});localStorage.setItem(key,JSON.stringify(all));host.innerHTML='<p class="muted">✅ TEAM PSG a bien reçu ta demande sur cet appareil.</p>';e.target.value="";paint();};
+ };
+ return true;
+}
 function render(){
  document.querySelectorAll(".channel").forEach(b=>b.classList.toggle("active",b.dataset.room===active));
  let info=roomInfo[active];document.getElementById("heading").innerHTML=info[0]+" <span>"+info[1]+"</span>";
  const c=document.getElementById("content");
+ if(renderTeamPSGRoom(active,c))return;
  if(active==="accueil"){c.innerHTML=`
  <div class="welcome"><div class="eyebrow">🇫🇷 LE RENDEZ-VOUS DES GENS D'ICI</div><h1>Paris, c'est nous.<br>Et ça se passe ici.</h1><p>Un espace pour les Parisiens : discuter, suivre le PSG, partager ses bons plans, découvrir des sites et se retrouver en vocal.</p><button class="primary" onclick="switchRoom('general')">Rejoindre la discussion →</button> <button class="secondary" onclick="switchRoom('sites')">Découvrir les sites</button></div>
  <div class="paris-banner"><strong>🔴🔵 FIER D’ÊTRE PARISIEN · PARIS EST MAGIQUE</strong><div>Notre ville, nos couleurs, notre passion.</div></div>
