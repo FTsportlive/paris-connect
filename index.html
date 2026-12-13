@@ -1121,7 +1121,7 @@ restoreTracks();
 
 render();
 
-/* Support local simplifié : données conservées dans le navigateur courant. */
+/* Support TEAM PSG : ouverture de demandes privées (stockage local de démonstration). */
 (()=>{
  const KEY="pc_support_items";
  const read=()=>{try{return JSON.parse(localStorage.getItem(KEY)||"[]")}catch{return []}};
@@ -1132,26 +1132,30 @@ render();
  render=function(){
   oldRender();
   const cfg={
-   equipecontact:["🛡️ Contacter ADMIN_PSG","Ouvre un ticket personnel pour échanger avec l’administrateur.","contact","Sujet du ticket","Ton message","Envoyer mon ticket"],
-   equipeidees:["💡 Suggestions et idées","Partage une proposition pour améliorer PARIS CONNECT.","suggestion","Titre de ta suggestion","Décris ton idée et son intérêt…","Envoyer ma suggestion"],
-   equipeprobleme:["🚩 Signaler un problème","Décris le souci rencontré. N’ajoute aucune information sensible.","report","Résumé du problème","Explique ce qui s’est passé…","Envoyer le signalement"]
+   equipecontact:["🛡️ Contact la modération","Bienvenue dans l’espace d’assistance. Choisis le type de ta demande dans le menu en bas du salon."],
+   equipeidees:["💡 Suggestions et idées","Une idée pour PARIS CONNECT ? Choisis le type de demande ci-dessous pour ouvrir ton espace privé."],
+   equipeprobleme:["🚩 Signaler un problème","Un souci à signaler ? Choisis le type de demande ci-dessous pour ouvrir ton espace privé."]
   }[active];
   if(!cfg)return;
-  const mine=read().filter(x=>x.pseudo===currentPseudo()&&x.kind==="contact");
-  const category=active==="equipecontact"?"":'<label>Catégorie</label><select name="category"><option>Bug technique</option><option>Amélioration</option><option>Design</option><option>Communauté</option><option>Autre</option></select>';
   const content=document.getElementById("content");
-  content.innerHTML='<div class="chat-intro"><h2>'+cfg[0]+'</h2><div class="muted">'+cfg[1]+'</div></div><form id="pcSupportForm" class="admin-card">'+category+'<label>'+cfg[3]+'</label><input name="subject" required maxlength="100" placeholder="'+cfg[3]+'"><label>'+cfg[4]+'</label><textarea name="message" required maxlength="2000" rows="6" placeholder="'+cfg[4]+'"></textarea><button class="primary" type="submit" style="margin-top:12px">'+cfg[5]+'</button></form>';
   const welcome={
-   equipecontact:"👋 Salut ! Bienvenue dans le salon Contact la modération. Je suis TEAM PSG, le bot de PARIS CONNECT. Tu peux déposer ici une question ou une demande pour l’équipe. Explique clairement ta situation et nous te répondrons dès que possible.",
-   equipeidees:"💡 Salut la Team ! Bienvenue dans le salon Suggestions et idées. Je suis TEAM PSG. Ici, toutes les idées sont les bienvenues : propose une nouveauté, une amélioration ou une fonctionnalité pour faire grandir PARIS CONNECT !",
-   equipeprobleme:"🚩 Salut ! Bienvenue dans le salon Signaler un problème. Je suis TEAM PSG. Décris le bug rencontré, ce que tu faisais et les étapes pour reproduire le souci. Merci de nous aider à améliorer PARIS CONNECT !"
+   equipecontact:"👋 Salut ! Je suis TEAM PSG, le bot de PARIS CONNECT. Choisis le type de demande en bas du salon : un espace privé sera ouvert pour poursuivre ton échange.",
+   equipeidees:"💡 Salut la Team ! Je suis TEAM PSG. Tu as une idée ou une amélioration à proposer ? Utilise le menu en bas pour ouvrir ton espace privé.",
+   equipeprobleme:"🚩 Salut ! Je suis TEAM PSG. Pour signaler un bug ou un problème, utilise le menu en bas du salon : ton espace de demande s’ouvrira juste après."
   }[active];
-  content.innerHTML='<div class="admin-card" style="border-left:4px solid var(--red);margin-bottom:14px"><div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><span style="display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#e30613,#173b83);font-weight:800;color:white">T</span><div><strong>'+BOT_NAME+'</strong> <span class="team-tag">BOT · PARIS CONNECT</span><div class="muted" style="font-size:12px">Message d’accueil du salon</div></div></div><p style="white-space:pre-line;margin:0">'+safe(welcome)+'</p></div>'+content.innerHTML;
-  if(active==="equipecontact")content.innerHTML+='<div class="section-head"><h2>🎫 Mes tickets</h2></div>'+(mine.length?mine.map(t=>'<div class="admin-card"><strong>'+safe(t.subject)+'</strong><p class="muted">'+safe(BOT_NAME)+' · '+safe(t.timestamp)+' · '+safe(t.status)+'</p><p>'+safe(t.message)+'</p>'+(t.reply?'<div class="event"><b>'+safe(BOT_NAME)+'</b><p>'+safe(t.reply)+'</p></div>':'<p class="muted">En attente de réponse.</p>')+'</div>').join(""):'<p class="muted">Aucun ticket pour le moment.</p>');
-  document.getElementById("pcSupportForm").onsubmit=e=>{
-   e.preventDefault();const d=new FormData(e.currentTarget),all=read();
-   all.unshift({id:"PC-"+Date.now(),kind:cfg[2],pseudo:currentPseudo(),subject:d.get("subject"),category:d.get("category")||"",message:d.get("message"),timestamp:new Date().toLocaleString("fr-FR"),status:"En attente",reply:""});
-   write(all);toast("Demande envoyée à TEAM PSG.");render();
+  const mine=read().filter(x=>x.pseudo===currentPseudo());
+  content.innerHTML='<div class="chat-intro"><h2>'+cfg[0]+'</h2><div class="muted">'+cfg[1]+'</div></div><div class="admin-card" style="border-left:4px solid var(--red);margin-bottom:18px"><div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><span style="display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#e30613,#173b83);font-weight:800;color:white">T</span><div><strong>'+BOT_NAME+'</strong> <span class="team-tag">BOT · PARIS CONNECT</span><div class="muted" style="font-size:12px">Message automatique</div></div></div><p style="margin:0">'+safe(welcome)+'</p></div><div id="pcPrivateRequest" class="admin-card" style="margin-top:22px"><label for="pcRequestType">📨 Choisis le type de ta demande...</label><select id="pcRequestType" style="width:100%;margin-top:8px"><option value="">Choisis le type de ta demande...</option><option value="contact">🛡️ Contacter l’équipe</option><option value="suggestion">💡 Faire une suggestion</option><option value="report">🚩 Signaler un problème</option></select><div id="pcRequestFormHost"></div></div><div class="section-head" style="margin-top:20px"><h2>🔒 Mes demandes privées</h2></div>'+(mine.length?mine.map(t=>'<div class="admin-card"><strong>'+safe(t.subject)+'</strong><p class="muted">'+safe(BOT_NAME)+' · '+safe(t.timestamp)+' · '+safe(t.status)+'</p><p>'+safe(t.message)+'</p>'+(t.reply?'<div class="event"><b>'+safe(t.replyBy||BOT_NAME)+'</b><p>'+safe(t.reply)+'</p></div>':'<p class="muted">En attente de réponse de l’équipe.</p>')+'</div>').join(""):'<p class="muted">Aucune demande ouverte pour le moment.</p>');
+  const picker=document.getElementById("pcRequestType");
+  picker.onchange=()=>{
+   const kind=picker.value,host=document.getElementById("pcRequestFormHost");
+   if(!kind){host.innerHTML="";return;}
+   const labels={contact:["Contacter l’équipe","Sujet de ta demande","Explique ce dont tu as besoin…","Envoyer à TEAM PSG"],suggestion:["Faire une suggestion","Titre de ton idée","Décris ton idée et son intérêt…","Envoyer ma suggestion"],report:["Signaler un problème","Résumé du problème","Explique ce qui s’est passé…","Envoyer le signalement"]}[kind];
+   host.innerHTML='<div style="margin-top:14px;padding:14px;border:1px solid var(--border);border-radius:12px"><div style="display:flex;align-items:center;gap:8px;margin-bottom:10px"><strong>🔒 Espace privé · '+BOT_NAME+'</strong><span class="team-tag">PRIVÉ</span></div><p class="muted">Cette demande est présentée comme un échange privé entre toi et l’équipe.</p><form id="pcPrivateForm"><label>'+labels[1]+'</label><input name="subject" required maxlength="100" placeholder="'+labels[1]+'"><label>Ton message</label><textarea name="message" required maxlength="2000" rows="5" placeholder="'+labels[2]+'"></textarea><button class="primary" type="submit" style="margin-top:12px">'+labels[3]+'</button></form></div>';
+   document.getElementById("pcPrivateForm").onsubmit=e=>{
+    e.preventDefault();const d=new FormData(e.currentTarget),all=read();
+    all.unshift({id:"PC-"+Date.now(),kind,pseudo:currentPseudo(),subject:d.get("subject"),category:"",message:d.get("message"),timestamp:new Date().toLocaleString("fr-FR"),status:"En attente",reply:""});
+    write(all);toast("TEAM PSG a ouvert ta demande privée.");render();
+   };
   };
  };
  const oldAdminTab=adminTab;
@@ -1159,13 +1163,13 @@ render();
   if(tab!=="support"){oldAdminTab(tab);return;}
   document.querySelectorAll(".admin-tab").forEach(b=>b.classList.toggle("active",b.dataset.adminTab==="support"));
   const items=read();
-  adminContent.innerHTML='<div class="admin-card"><h3>📨 Demandes des membres</h3><p class="muted">Signalements, suggestions et tickets conservés sur cet appareil.</p>'+(items.length?items.map(x=>'<article class="event"><strong>'+safe(x.kind==="contact"?"🎫 Ticket":x.kind==="suggestion"?"💡 Suggestion":"🚩 Signalement")+' · '+safe(x.subject)+'</strong><p>'+safe(x.pseudo)+' · '+safe(x.category)+' · '+safe(x.timestamp)+'</p><p>'+safe(x.message)+'</p><label>Réponse ADMIN_PSG</label><textarea rows="3" data-pc-reply="'+safe(x.id)+'">'+safe(x.reply)+'</textarea><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="small-btn" data-pc-save="'+safe(x.id)+'">Enregistrer la réponse</button><button class="small-btn" data-pc-done="'+safe(x.id)+'">Marquer traité</button></div><p class="muted">'+safe(x.status)+'</p></article>').join(""):'<p class="admin-empty">Aucune demande reçue.</p>')+'</div>';
+  adminContent.innerHTML='<div class="admin-card"><h3>📨 Demandes privées des membres</h3><p class="muted">Demandes enregistrées sur cet appareil dans cette version de démonstration.</p>'+(items.length?items.map(x=>'<article class="event"><strong>'+safe(x.kind==="contact"?"🛡️ Contact":x.kind==="suggestion"?"💡 Suggestion":"🚩 Signalement")+' · '+safe(x.subject)+'</strong><p>'+safe(x.pseudo)+' · '+safe(x.timestamp)+'</p><p>'+safe(x.message)+'</p><label>Réponse de TEAM PSG</label><textarea rows="3" data-pc-reply="'+safe(x.id)+'">'+safe(x.reply)+'</textarea><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="small-btn" data-pc-save="'+safe(x.id)+'">Envoyer la réponse</button><button class="small-btn" data-pc-done="'+safe(x.id)+'">Marquer traité</button></div><p class="muted">'+safe(x.status)+'</p></article>').join(""):'<p class="admin-empty">Aucune demande reçue.</p>')+'</div>';
   adminContent.querySelectorAll("[data-pc-save]").forEach(b=>b.onclick=()=>{const a=read(),x=a.find(v=>v.id===b.dataset.pcSave);if(x){x.replyBy=BOT_NAME;x.reply=adminContent.querySelector('[data-pc-reply="'+x.id+'"]').value;x.status="Répondu";write(a);adminTab("support");}});
   adminContent.querySelectorAll("[data-pc-done]").forEach(b=>b.onclick=()=>{const a=read(),x=a.find(v=>v.id===b.dataset.pcDone);if(x){x.status="Traité";write(a);adminTab("support");}});
  };
  const tabs=document.querySelector(".admin-tabs");
- if(tabs&&!tabs.querySelector('[data-admin-tab="support"]')){const b=document.createElement("button");b.className="admin-tab";b.dataset.adminTab="support";b.textContent="📨 Demandes membres";b.onclick=()=>adminTab("support");tabs.appendChild(b);}
-})();
+ if(tabs&&!tabs.querySelector('[data-admin-tab="support"]')){const b=document.createElement("button");b.className="admin-tab";b.dataset.adminTab="support";b.textContent="📨 Demandes privées";b.onclick=()=>adminTab("support");tabs.appendChild(b);}
+})(); 
 
 </script>
 </body></html>
