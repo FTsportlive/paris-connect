@@ -219,6 +219,15 @@ body[data-theme="royal"] .tile,body[data-theme="royal"] .event,body[data-theme="
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 @media(max-width:700px){body:before{filter:blur(55px);opacity:.3}button:hover,.tile:hover,.event:hover,.site-card:hover,.psg-news-card:hover{transform:none}}
 
+
+.settings-grid .setting-card input[type="text"],.settings-grid .setting-card select{width:100%;margin:6px 0 10px;padding:9px 10px;background:#0d192d;color:var(--text);border:1px solid var(--line);border-radius:9px}
+.settings-grid .setting-card label{display:block;margin:8px 0}
+.voice-audio-controls{margin-top:10px;flex-wrap:wrap}
+.voice-audio-controls button[aria-pressed="true"]{border-color:#32c48d;box-shadow:0 0 14px #32c48d33}
+body.pc-reduced-motion *,body.pc-reduced-motion *:before,body.pc-reduced-motion *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+body.pc-high-contrast{--line:#8295b5;--muted:#d5e0f2}
+body.pc-compact .setting-card,body.pc-compact .voice-card,body.pc-compact .tile{padding:10px}
+
 </style>
 </head>
 <body>
@@ -318,6 +327,25 @@ body[data-theme="royal"] .tile,body[data-theme="royal"] .event,body[data-theme="
  <p class="muted">Choisis ton identité visuelle, ton fond et ta musique. Tes préférences sont conservées sur cet appareil.</p>
  <div class="settings-grid">
   <div class="setting-card"><label for="notificationMode">🔔 Notifications des salons</label><select id="notificationMode"><option value="all">Toutes les notifications</option><option value="mentions">Mentions uniquement</option><option value="off">Désactivées</option></select><p class="setting-note">Une pastille rouge apparaît uniquement lorsqu’un nouveau message non lu est détecté. Le choix est mémorisé sur cet appareil.</p></div>
+
+  <div class="setting-card"><strong>👤 Mon profil</strong>
+   <label for="profileStatus">Mon statut</label><select id="profileStatus"><option value="online">🟢 En ligne</option><option value="busy">⛔ Occupé</option><option value="away">🌙 Absent</option><option value="invisible">⚫ Invisible</option></select>
+   <label for="profileBio">Ma petite présentation</label><input id="profileBio" type="text" maxlength="100" placeholder="Quelques mots sur toi…">
+   <label><input id="showTeamBadge" type="checkbox" checked> Afficher mon badge Team PSG</label>
+   <p class="setting-note">Ces choix personnalisent ton profil sur cet appareil.</p>
+  </div>
+  <div class="setting-card"><strong>🧭 Affichage et confort</strong>
+   <label for="fontScale">Taille du texte</label><select id="fontScale"><option value="1">Normale</option><option value="1.08">Grande</option><option value="1.16">Très grande</option></select>
+   <label for="densityChoice">Densité de l'interface</label><select id="densityChoice"><option value="comfortable">Confortable</option><option value="compact">Compacte</option></select>
+   <label><input id="reduceMotion" type="checkbox"> Réduire les animations</label>
+   <label><input id="highContrast" type="checkbox"> Contraste renforcé</label>
+  </div>
+  <div class="setting-card"><strong>🔐 Confidentialité</strong>
+   <label><input id="showOnlineStatus" type="checkbox" checked> Afficher mon statut en ligne</label>
+   <label><input id="allowDirectMessages" type="checkbox" checked> Autoriser les messages privés</label>
+   <label><input id="profileDiscoverable" type="checkbox" checked> Autoriser les autres à trouver mon profil</label>
+   <p class="setting-note">Préférences locales d'interface : elles ne remplacent pas des règles de confidentialité côté serveur.</p>
+  </div>
   <div class="setting-card"><label for="themeChoice">Thème du site</label><select id="themeChoice">
 <option value="ultra">🔥 Ultra PSG — puissance maximale (par défaut)</option>
 <option value="paris">🇫🇷 Parisien — identité officielle</option>
@@ -338,7 +366,7 @@ body[data-theme="royal"] .tile,body[data-theme="royal"] .event,body[data-theme="
 </select><label for="wallpaperFile">Ou ajouter ta propre photo de tifo</label><input id="wallpaperFile" type="file" accept="image/*"><p class="setting-note">Utilise une photo que tu as le droit de publier. Les tifos de clubs et photographes peuvent être protégés.</p></div>
   <div class="setting-card"><label for="musicFiles">🎵 Tes chants et musiques</label><input id="musicFiles" type="file" accept="audio/*" multiple><p class="setting-note">Ajoute les fichiers audio que tu possèdes ou que tu as le droit d'utiliser. Aucun enregistrement de chant protégé n'est fourni avec le site.</p><label for="trackChoice">Musique sélectionnée</label><select id="trackChoice"><option value="">Aucun fichier ajouté</option></select><div id="musicStatus">Aucune musique chargée.</div>
   <div class="setting-note"><strong>🔴🔵 Playlist PARIS CONNECT</strong><br>
-   <button type="button" class="secondary" id="loadPsgPlaylist">Charger les 4 chants PSG intégrés</button>
+   <button type="button" class="secondary" id="loadPsgPlaylist">Charger les 6 chants PSG intégrés</button>
    <p>Les morceaux sont inclus dans le dossier du site. Ils seront disponibles après publication des fichiers sur GitHub.</p>
   </div></div>
   <div class="setting-card"><label for="musicVolume">🔊 Volume</label><input id="musicVolume" type="range" min="0" max="100" value="35"><output id="volumeValue">35%</output><label><input id="musicAutoplay" type="checkbox"> Reprendre automatiquement ma dernière musique</label><p class="setting-note">Les navigateurs peuvent bloquer le démarrage automatique du son. Si cela arrive, appuie une fois sur « Lancer ma musique ».</p><button class="primary" id="playMusic" type="button">▶ Lancer ma musique</button><button class="secondary" id="stopMusic" type="button">■ Arrêter</button></div>
@@ -375,7 +403,7 @@ const vocalRules={
  vocalchill:"1. Garde une ambiance calme et bienveillante.\n2. Respecte les autres et ne monopolise pas la parole.\n3. Coupe ton micro quand tu ne parles pas si ton environnement est bruyant.\n4. Pas d'insultes, de harcèlement, de discrimination ou de spam.\n5. Demande l'accord avant tout enregistrement ou partage de contenu privé.\n6. Ne communique pas d'informations personnelles et respecte la vie privée de chacun."
 };
 // État vocal local de démonstration : une vraie liste multi-membres nécessite un serveur temps réel.
-const voiceState={mic:false,screen:false,stream:null,screenStream:null};
+const voiceState={mic:false,muted:false,screen:false,stream:null,screenStream:null,voiceIsolation:false,noiseSuppression:true};
 function currentPseudo(){return sessionStorage.getItem("pc_pseudo")||"Membre";}
 const unreadKey="pc_unread_rooms_v1";
 function getUnread(){try{return JSON.parse(localStorage.getItem(unreadKey)||"{}")}catch{return {}}}
@@ -394,7 +422,7 @@ function renderVoiceRoster(){
  const roster=document.getElementById("voiceRoster");if(!roster)return;
  const pseudo=escapeHTML(currentPseudo());
  const isIn=voiceState.mic||voiceState.screen;
- roster.innerHTML=isIn?`<div class="voice-member"><div class="avatar">${escapeHTML(currentPseudo().charAt(0).toUpperCase())}</div><div class="voice-member-name"><strong>${pseudo}</strong><span class="team-tag">🔴🔵 Team PSG</span>${voiceState.screen?'<span class="screen-tag">🖥️ La personne partage son écran</span>':''}</div><span class="voice-state">${voiceState.mic?'🎤 Micro activé':'🔇 Micro désactivé'}</span></div>`:'<p class="muted">Personne n’a encore activé son micro dans ce salon.</p>';
+ roster.innerHTML=isIn?`<div class="voice-member"><div class="avatar">${escapeHTML(currentPseudo().charAt(0).toUpperCase())}</div><div class="voice-member-name"><strong>${pseudo}</strong><span class="team-tag">🔴🔵 Team PSG</span>${voiceState.screen?'<span class="screen-tag">🖥️ La personne partage son écran</span>':''}</div><span class="voice-state">${voiceState.mic?(voiceState.muted?'🔇 Micro muet':'🎤 Micro activé'):'🔇 Micro désactivé'}</span></div>`:'<p class="muted">Personne n’a encore activé son micro dans ce salon.</p>';
  const count=document.getElementById("voiceCount");if(count)count.textContent=isIn?'1 / 4 000 membres':'0 / 4 000 membres';
 }
 function escapeHTML(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
@@ -489,12 +517,67 @@ function render(){
   document.getElementById("photoForm").onsubmit=async e=>{e.preventDefault();const input=document.getElementById("photoFile"),file=input.files&&input.files[0],caption=document.getElementById("photoCaption").value.trim();if(!file)return;if(!file.type.startsWith("image/")){toast("Choisis un fichier image.");return;}if(file.size>12*1024*1024){toast("Photo trop lourde : maximum 12 Mo.");return;}try{const blob=await optimizePhoto(file);const post={id:Date.now()+"-"+Math.random().toString(16).slice(2),pseudo:currentPseudo(),caption,createdAt:new Date().toISOString(),blob,type:blob.type};await savePhotoPost(post);input.value="";document.getElementById("photoCaption").value="";await loadPhotoGallery();toast("Ta photo est publiée sur cet appareil !");}catch(err){toast("Impossible d'enregistrer cette photo dans le navigateur.");}};
   return;
  }
- if(active.startsWith("vocal")){c.innerHTML=`<div class="chat-intro"><h2>${info[0]}</h2><div class="muted">${info[1]}</div></div><div class="voice-card"><div style="font-size:35px">🎙️</div><h2>Participants du vocal <span class="muted" id="voiceCount">0 / 4 000 membres</span></h2><p class="muted">Capacité maximale affichée : jusqu'à 4 000 participants par salon. Ton pseudo est accompagné du badge Team PSG par défaut.</p><div class="voice-users" id="voiceRoster"><p class="muted">Personne n’a encore activé son micro dans ce salon.</p></div><div class="modal-actions"><button class="primary" id="micBtn">🎤 Activer mon micro</button><button class="secondary" id="screenBtn">🖥️ Partager mon écran</button></div><p id="voiceStatus" class="muted">Micro désactivé. Active-le pour rejoindre la liste.</p><video id="screenPreview" autoplay muted playsinline style="display:none;width:100%;border-radius:10px;margin-top:12px"></video><p class="setting-note">Aperçu local : les autres visiteurs ne verront pas encore ta présence ni ton écran. Cela nécessite un serveur vocal/WebRTC.</p></div><div class="voice-card"><strong>📜 Règles de ce vocal</strong><p class="muted" style="white-space:pre-line">${vocalRules[active]}</p></div><div class="voice-card"><strong>💬 Messages du vocal</strong><div class="messages" id="voiceMessages" style="max-height:260px;min-height:45px;margin:12px 0">${(messages[active]||[]).map((m,i)=>messageHTML(m,"user",i,active)).join("")||'<p class="muted">Aucun message pour le moment.</p>'}</div><form class="composer" id="voiceComposer"><input id="voiceMessageInput" maxlength="700" autocomplete="off" placeholder="Écrire dans ce vocal..." aria-label="Message dans le vocal"><button class="primary" type="submit">Envoyer</button></form></div>`;
+ if(active.startsWith("vocal")){c.innerHTML=`<div class="chat-intro"><h2>${info[0]}</h2><div class="muted">${info[1]}</div></div><div class="voice-card"><div style="font-size:35px">🎙️</div><h2>Participants du vocal <span class="muted" id="voiceCount">0 / 4 000 membres</span></h2><p class="muted">Capacité maximale affichée : jusqu'à 4 000 participants par salon. Ton pseudo est accompagné du badge Team PSG par défaut.</p><div class="voice-users" id="voiceRoster"><p class="muted">Personne n’a encore activé son micro dans ce salon.</p></div><div class="modal-actions"><button class="primary" id="micBtn">🎤 Activer mon micro</button><button class="secondary" id="screenBtn">🖥️ Partager mon écran</button></div>
+<div class="modal-actions voice-audio-controls">
+ <button class="secondary" id="muteVoiceBtn" type="button" disabled>🔇 Mute</button>
+ <button class="secondary" id="voiceIsolationBtn" type="button" aria-pressed="false">🗣️ Isolation de la voix : OFF</button>
+ <button class="secondary" id="noiseSuppressionBtn" type="button" aria-pressed="true">🎧 Suppression du bruit MAX : ON</button>
+</div>
+<p class="setting-note" id="voiceAudioInfo">La suppression du bruit, l'écho et le gain automatique utilisent les traitements audio disponibles dans ton navigateur et ton appareil.</p><p id="voiceStatus" class="muted">Micro désactivé. Active-le pour rejoindre la liste.</p><video id="screenPreview" autoplay muted playsinline style="display:none;width:100%;border-radius:10px;margin-top:12px"></video><p class="setting-note">Aperçu local : les autres visiteurs ne verront pas encore ta présence ni ton écran. Cela nécessite un serveur vocal/WebRTC.</p></div><div class="voice-card"><strong>📜 Règles de ce vocal</strong><p class="muted" style="white-space:pre-line">${vocalRules[active]}</p></div><div class="voice-card"><strong>💬 Messages du vocal</strong><div class="messages" id="voiceMessages" style="max-height:260px;min-height:45px;margin:12px 0">${(messages[active]||[]).map((m,i)=>messageHTML(m,"user",i,active)).join("")||'<p class="muted">Aucun message pour le moment.</p>'}</div><form class="composer" id="voiceComposer"><input id="voiceMessageInput" maxlength="700" autocomplete="off" placeholder="Écrire dans ce vocal..." aria-label="Message dans le vocal"><button class="primary" type="submit">Envoyer</button></form></div>`;
  document.querySelectorAll("[data-delete-message]").forEach(btn=>btn.addEventListener("click",()=>{const room=btn.dataset.room,index=Number(btn.dataset.index),kind=btn.dataset.kind;if(kind==="seed"){(seedMessages[room]||[]).splice(index,1);localStorage.setItem("pc_seed_messages",JSON.stringify(seedMessages));}else{(messages[room]||[]).splice(index,1);localStorage.setItem("pc_messages",JSON.stringify(messages));}render();toast("Message supprimé.");}));
  document.getElementById("voiceComposer").onsubmit=e=>{e.preventDefault();let input=document.getElementById("voiceMessageInput"),value=input.value.trim();if(!value)return;let pseudo=sessionStorage.getItem("pc_pseudo")||"Membre";let now=new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});(messages[active]??=[]).push([pseudo,pseudo.charAt(0).toUpperCase(),value,now]);localStorage.setItem("pc_messages",JSON.stringify(messages));notifyRoomMessage(active,value,pseudo);render();};
  renderVoiceRoster();
- document.getElementById("micBtn").onclick=async()=>{try{if(voiceState.mic){voiceState.stream?.getTracks().forEach(t=>t.stop());voiceState.stream=null;voiceState.mic=false;document.getElementById("micBtn").textContent="🎤 Activer mon micro";document.getElementById("voiceStatus").textContent="Micro désactivé.";renderVoiceRoster();return;}voiceState.stream=await navigator.mediaDevices.getUserMedia({audio:true});window.pcMic=voiceState.stream;voiceState.mic=true;document.getElementById("micBtn").textContent="🔇 Désactiver mon micro";document.getElementById("voiceStatus").textContent="🎤 Micro activé — tu apparais dans la liste des participants.";renderVoiceRoster();toast("Micro activé !");}catch(e){document.getElementById("voiceStatus").textContent="Impossible d'activer le micro : autorise l'accès dans ton navigateur.";toast("Accès au micro refusé ou indisponible.");}};
- document.getElementById("screenBtn").onclick=async()=>{try{if(voiceState.screen){voiceState.screenStream?.getTracks().forEach(t=>t.stop());voiceState.screenStream=null;voiceState.screen=false;document.getElementById("screenPreview").style.display="none";document.getElementById("screenBtn").textContent="🖥️ Partager mon écran";document.getElementById("voiceStatus").textContent=voiceState.mic?"🎤 Micro activé.":"Micro désactivé.";renderVoiceRoster();return;}voiceState.screenStream=await navigator.mediaDevices.getDisplayMedia({video:true,audio:true});window.pcScreen=voiceState.screenStream;voiceState.screen=true;let v=document.getElementById("screenPreview");v.srcObject=voiceState.screenStream;v.style.display="block";document.getElementById("screenBtn").textContent="Arrêter le partage";document.getElementById("voiceStatus").textContent="🖥️ Tu partages ton écran (aperçu local).";renderVoiceRoster();voiceState.screenStream.getVideoTracks()[0].addEventListener("ended",()=>{voiceState.screen=false;v.style.display="none";document.getElementById("screenBtn").textContent="🖥️ Partager mon écran";document.getElementById("voiceStatus").textContent="Partage d'écran arrêté.";renderVoiceRoster();});}catch(e){toast("Partage d'écran annulé ou non disponible.");}};
+ document.getElementById("micBtn").onclick=async()=>{try{if(voiceState.mic){voiceState.stream?.getTracks().forEach(t=>t.stop());voiceState.stream=null;voiceState.mic=false;voiceState.muted=false;document.getElementById("micBtn").textContent="🎤 Activer mon micro";refreshVoiceAudioButtons();document.getElementById("voiceStatus").textContent="Micro désactivé.";renderVoiceRoster();return;}voiceState.stream=await navigator.mediaDevices.getUserMedia({audio:voiceAudioConstraints()});window.pcMic=voiceState.stream;voiceState.mic=true;voiceState.muted=false;await applyVoiceAudioProcessing();refreshVoiceAudioButtons();document.getElementById("micBtn").textContent="🔇 Désactiver mon micro";document.getElementById("voiceStatus").textContent="🎤 Micro activé — tu apparais dans la liste des participants.";renderVoiceRoster();toast("Micro activé !");}catch(e){document.getElementById("voiceStatus").textContent="Impossible d'activer le micro : autorise l'accès dans ton navigateur.";toast("Accès au micro refusé ou indisponible.");}};
+ 
+function voiceAudioConstraints(){
+ const strong=voiceState.noiseSuppression;
+ return {echoCancellation:true,noiseSuppression:strong,autoGainControl:strong,channelCount:1};
+}
+async function applyVoiceAudioProcessing(){
+ const track=voiceState.stream?.getAudioTracks?.()[0];
+ if(!track)return;
+ try{
+  await track.applyConstraints(voiceAudioConstraints());
+  const supported=navigator.mediaDevices?.getSupportedConstraints?.()||{};
+  const active=track.getSettings?.()||{};
+  const details=[];
+  if(supported.noiseSuppression)details.push("réduction du bruit "+(active.noiseSuppression?"activée":"demandée"));
+  if(supported.echoCancellation)details.push("anti-écho");
+  if(supported.autoGainControl)details.push("gain automatique");
+  const info=document.getElementById("voiceAudioInfo");
+  if(info)info.textContent="Traitements audio : "+(details.join(" · ")||"selon les capacités du navigateur")+".";
+ }catch(e){
+  const info=document.getElementById("voiceAudioInfo");
+  if(info)info.textContent="Ton navigateur ne permet pas d'appliquer tous les traitements audio demandés.";
+ }
+}
+function refreshVoiceAudioButtons(){
+ const mute=document.getElementById("muteVoiceBtn"),iso=document.getElementById("voiceIsolationBtn"),noise=document.getElementById("noiseSuppressionBtn");
+ if(mute){mute.disabled=!voiceState.mic;mute.textContent=voiceState.muted?"🎤 Réactiver le micro":"🔇 Mute";}
+ if(iso){iso.textContent="🗣️ Isolation de la voix : "+(voiceState.voiceIsolation?"ON":"OFF");iso.setAttribute("aria-pressed",String(voiceState.voiceIsolation));}
+ if(noise){noise.textContent="🎧 Suppression du bruit MAX : "+(voiceState.noiseSuppression?"ON":"OFF");noise.setAttribute("aria-pressed",String(voiceState.noiseSuppression));}
+}
+document.getElementById("muteVoiceBtn").onclick=()=>{
+ if(!voiceState.stream)return;
+ voiceState.muted=!voiceState.muted;
+ voiceState.stream.getAudioTracks().forEach(t=>t.enabled=!voiceState.muted);
+ refreshVoiceAudioButtons();renderVoiceRoster();
+ const status=document.getElementById("voiceStatus");
+ if(status)status.textContent=voiceState.muted?"🔇 Micro en mute. Les autres ne reçoivent plus ta voix.":"🎤 Micro réactivé.";
+};
+document.getElementById("voiceIsolationBtn").onclick=async()=>{
+ voiceState.voiceIsolation=!voiceState.voiceIsolation;
+ // Voice isolation requests the strongest broadly supported browser processing.
+ if(voiceState.voiceIsolation)voiceState.noiseSuppression=true;
+ refreshVoiceAudioButtons();await applyVoiceAudioProcessing();
+};
+document.getElementById("noiseSuppressionBtn").onclick=async()=>{
+ voiceState.noiseSuppression=!voiceState.noiseSuppression;
+ refreshVoiceAudioButtons();await applyVoiceAudioProcessing();
+};
+refreshVoiceAudioButtons();
+
+document.getElementById("screenBtn").onclick=async()=>{try{if(voiceState.screen){voiceState.screenStream?.getTracks().forEach(t=>t.stop());voiceState.screenStream=null;voiceState.screen=false;document.getElementById("screenPreview").style.display="none";document.getElementById("screenBtn").textContent="🖥️ Partager mon écran";document.getElementById("voiceStatus").textContent=voiceState.mic?"🎤 Micro activé.":"Micro désactivé.";renderVoiceRoster();return;}voiceState.screenStream=await navigator.mediaDevices.getDisplayMedia({video:true,audio:true});window.pcScreen=voiceState.screenStream;voiceState.screen=true;let v=document.getElementById("screenPreview");v.srcObject=voiceState.screenStream;v.style.display="block";document.getElementById("screenBtn").textContent="Arrêter le partage";document.getElementById("voiceStatus").textContent="🖥️ Tu partages ton écran (aperçu local).";renderVoiceRoster();voiceState.screenStream.getVideoTracks()[0].addEventListener("ended",()=>{voiceState.screen=false;v.style.display="none";document.getElementById("screenBtn").textContent="🖥️ Partager mon écran";document.getElementById("voiceStatus").textContent="Partage d'écran arrêté.";renderVoiceRoster();});}catch(e){toast("Partage d'écran annulé ou non disponible.");}};
  return;}
  let all=[...(seedMessages[active]||[]).map((m,i)=>({data:m,kind:"seed",index:i})),...(messages[active]||[]).map((m,i)=>({data:m,kind:"user",index:i}))];
  c.innerHTML=`<div class="chat-layout"><div class="chat-intro"><h2>${info[0]}</h2><div class="muted">${info[1]} · Sois sympa, respecte les autres et profite !</div>${active==="sites"?'<p class="setting-note">🔒 Publication réservée au pseudo ADMIN_PSG.</p>':""}</div><div class="messages" id="messages">${all.map(item=>messageHTML(item.data,item.kind,item.index,active)).join("")}</div>${active==="sites"&&currentPseudo().toUpperCase()!=="ADMIN_PSG"?'<p class="setting-note">Seul ADMIN_PSG peut publier des liens dans ce salon.</p>':'<form class="composer" id="composer"><input id="messageInput" maxlength="700" autocomplete="off" placeholder="Écrire dans #${active}..." aria-label="Ton message"><button class="primary" type="submit">Envoyer</button></form>'}</div>`;
@@ -586,13 +669,19 @@ if (savedPseudo) {
 
 
 // Préférences personnelles : thèmes, fonds, playlist audio locale.
-const prefKey="pc_visual_preferences_v1";
-const prefs=(()=>{try{return JSON.parse(localStorage.getItem(prefKey)||"{}")}catch{return {}}})();
+const prefKey="pc_user_preferences_"+(currentPseudo().toLowerCase().replace(/[^a-z0-9_-]/g,"_")||"membre");
+let prefs=(()=>{try{return JSON.parse(localStorage.getItem(prefKey)||localStorage.getItem("pc_visual_preferences_v1")||"{}")}catch{return {}}})();
 const settingsOverlay=document.getElementById("settingsOverlay");
 const audioPlayer=document.getElementById("parisAudio");
 let audioFiles=[];
 let selectedAudioUrl="";
 function applyTheme(theme){document.body.dataset.theme=theme||"paris";}
+function applyPersonalDisplay(p){
+ document.documentElement.style.fontSize=(Number(p.fontScale)||1)+"em";
+ document.body.classList.toggle("pc-reduced-motion",!!p.reduceMotion);
+ document.body.classList.toggle("pc-high-contrast",!!p.highContrast);
+ document.body.classList.toggle("pc-compact",p.densityChoice==="compact");
+}
 function applyWallpaper(name){
  const patterns={
   stadium:"radial-gradient(ellipse at 15% 15%,#17458a88,transparent 38%),radial-gradient(ellipse at 85% 85%,#d51e4380,transparent 38%),repeating-linear-gradient(45deg,#ffffff07 0 3px,transparent 3px 18px),linear-gradient(135deg,#071326,#111c36)",
@@ -609,7 +698,18 @@ function applyWallpaper(name){
 function refreshTrackList(){const select=document.getElementById("trackChoice");select.innerHTML="";if(!audioFiles.length){select.add(new Option("Aucun fichier ajouté",""));return;}audioFiles.forEach((f,i)=>select.add(new Option(f.name,String(i))));}
 function updateMusicStatus(text){document.getElementById("musicStatus").textContent=text;}
 function loadTrack(index,autoPlay=false){if(!audioFiles[index])return; if(selectedAudioUrl)URL.revokeObjectURL(selectedAudioUrl);selectedAudioUrl=URL.createObjectURL(audioFiles[index]);audioPlayer.src=selectedAudioUrl;audioPlayer.volume=(Number(document.getElementById("musicVolume").value)||35)/100;document.getElementById("trackChoice").value=String(index);localStorage.setItem(prefKey,JSON.stringify({...prefs,trackName:audioFiles[index].name,volume:audioPlayer.volume,autoplay:document.getElementById("musicAutoplay").checked,notificationMode:document.getElementById("notificationMode").value}));updateMusicStatus("Sélection : "+audioFiles[index].name);if(autoPlay)audioPlayer.play().then(()=>updateMusicStatus("Lecture : "+audioFiles[index].name)).catch(()=>updateMusicStatus("Lecture bloquée par le navigateur : appuie sur Lancer ma musique."));}
-document.getElementById("openSettings").addEventListener("click",()=>{settingsOverlay.style.display="block";document.getElementById("themeChoice").value=document.body.dataset.theme||"ultra";document.getElementById("wallpaperChoice").value=prefs.wallpaper||"stadium";document.getElementById("musicVolume").value=prefs.volume!==undefined?Math.round(prefs.volume*100):35;document.getElementById("volumeValue").textContent=document.getElementById("musicVolume").value+"%";document.getElementById("musicAutoplay").checked=!!prefs.autoplay;document.getElementById("notificationMode").value=prefs.notificationMode||"all";});
+document.getElementById("openSettings").addEventListener("click",()=>{settingsOverlay.style.display="block";document.getElementById("themeChoice").value=document.body.dataset.theme||"ultra";document.getElementById("wallpaperChoice").value=prefs.wallpaper||"stadium";document.getElementById("musicVolume").value=prefs.volume!==undefined?Math.round(prefs.volume*100):35;document.getElementById("volumeValue").textContent=document.getElementById("musicVolume").value+"%";document.getElementById("musicAutoplay").checked=!!prefs.autoplay;document.getElementById("notificationMode").value=prefs.notificationMode||"all";
+document.getElementById("profileStatus").value=prefs.profileStatus||"online";
+document.getElementById("profileBio").value=prefs.profileBio||"";
+document.getElementById("showTeamBadge").checked=prefs.showTeamBadge!==false;
+document.getElementById("fontScale").value=String(prefs.fontScale||1);
+document.getElementById("densityChoice").value=prefs.densityChoice||"comfortable";
+document.getElementById("reduceMotion").checked=!!prefs.reduceMotion;
+document.getElementById("highContrast").checked=!!prefs.highContrast;
+document.getElementById("showOnlineStatus").checked=prefs.showOnlineStatus!==false;
+document.getElementById("allowDirectMessages").checked=prefs.allowDirectMessages!==false;
+document.getElementById("profileDiscoverable").checked=prefs.profileDiscoverable!==false;
+});
 document.getElementById("closeSettings").onclick=()=>settingsOverlay.style.display="none";
 document.getElementById("themeChoice").onchange=e=>applyTheme(e.target.value);
 document.getElementById("wallpaperChoice").onchange=e=>{applyWallpaper(e.target.value);prefs.wallpaper=e.target.value;};
@@ -643,17 +743,18 @@ document.getElementById("loadPsgPlaylist").addEventListener("click", async () =>
  refreshTrackList();
  await saveTracks(audioFiles);
  loadTrack(0,false);
- updateMusicStatus("Playlist PSG chargée : 4 morceaux prêts à écouter.");
+ updateMusicStatus("Playlist PSG chargée : 6 chants prêts à écouter.");
 });
 
 document.getElementById("musicVolume").oninput=e=>{audioPlayer.volume=Number(e.target.value)/100;document.getElementById("volumeValue").textContent=e.target.value+"%";};
 document.getElementById("playMusic").onclick=()=>{if(!audioPlayer.src){updateMusicStatus("Ajoute d'abord un fichier audio personnel.");return;}audioPlayer.play().then(()=>updateMusicStatus("Lecture en cours.")).catch(()=>updateMusicStatus("Impossible de lancer ce fichier audio."));};
 document.getElementById("stopMusic").onclick=()=>{audioPlayer.pause();updateMusicStatus("Musique arrêtée.");};
 document.getElementById("wallpaperFile").addEventListener("change",e=>{const file=e.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{document.body.style.backgroundImage=`linear-gradient(#07132688,#07132699),url("${reader.result}")`;document.body.style.backgroundSize="cover";document.body.style.backgroundPosition="center";try{localStorage.setItem("pc_custom_wallpaper",reader.result);localStorage.setItem(prefKey,JSON.stringify({...prefs,wallpaper:"custom"}));}catch{toast("Image trop volumineuse pour être mémorisée. Elle reste visible jusqu'à fermeture.");}};reader.readAsDataURL(file);});
-document.getElementById("saveSettings").onclick=()=>{const p={theme:document.getElementById("themeChoice").value,wallpaper:document.getElementById("wallpaperChoice").value,volume:Number(document.getElementById("musicVolume").value)/100,autoplay:document.getElementById("musicAutoplay").checked,notificationMode:document.getElementById("notificationMode").value};localStorage.setItem(prefKey,JSON.stringify(p));applyTheme(p.theme);if(p.wallpaper!=="custom")applyWallpaper(p.wallpaper);audioPlayer.volume=p.volume;settingsOverlay.style.display="none";toast("Tes préférences parisiennes sont enregistrées !");};
-document.getElementById("resetSettings").onclick=()=>{localStorage.removeItem(prefKey);localStorage.removeItem("pc_custom_wallpaper");applyTheme("ultra");applyWallpaper("stadium");audioPlayer.pause();document.getElementById("themeChoice").value="ultra";document.getElementById("wallpaperChoice").value="stadium";document.getElementById("musicAutoplay").checked=false;document.getElementById("musicVolume").value=35;document.getElementById("volumeValue").textContent="35%";toast("Thème parisien par défaut restauré.");};
+document.getElementById("saveSettings").onclick=()=>{const p={...prefs,theme:document.getElementById("themeChoice").value,wallpaper:document.getElementById("wallpaperChoice").value,volume:Number(document.getElementById("musicVolume").value)/100,autoplay:document.getElementById("musicAutoplay").checked,notificationMode:document.getElementById("notificationMode").value,profileStatus:document.getElementById("profileStatus").value,profileBio:document.getElementById("profileBio").value.trim(),showTeamBadge:document.getElementById("showTeamBadge").checked,fontScale:Number(document.getElementById("fontScale").value),densityChoice:document.getElementById("densityChoice").value,reduceMotion:document.getElementById("reduceMotion").checked,highContrast:document.getElementById("highContrast").checked,showOnlineStatus:document.getElementById("showOnlineStatus").checked,allowDirectMessages:document.getElementById("allowDirectMessages").checked,profileDiscoverable:document.getElementById("profileDiscoverable").checked};localStorage.setItem(prefKey,JSON.stringify(p));prefs=p;applyTheme(p.theme);applyPersonalDisplay(p);if(p.wallpaper!=="custom")applyWallpaper(p.wallpaper);audioPlayer.volume=p.volume;settingsOverlay.style.display="none";toast("Tes préférences personnelles sont enregistrées !");};
+document.getElementById("resetSettings").onclick=()=>{localStorage.removeItem(prefKey);localStorage.removeItem("pc_custom_wallpaper");prefs={};applyTheme("ultra");applyWallpaper("stadium");applyPersonalDisplay({});audioPlayer.pause();document.getElementById("themeChoice").value="ultra";document.getElementById("wallpaperChoice").value="stadium";document.getElementById("musicAutoplay").checked=false;document.getElementById("musicVolume").value=35;document.getElementById("volumeValue").textContent="35%";document.getElementById("profileStatus").value="online";document.getElementById("profileBio").value="";document.getElementById("showTeamBadge").checked=true;document.getElementById("fontScale").value="1";document.getElementById("densityChoice").value="comfortable";document.getElementById("reduceMotion").checked=false;document.getElementById("highContrast").checked=false;document.getElementById("showOnlineStatus").checked=true;document.getElementById("allowDirectMessages").checked=true;document.getElementById("profileDiscoverable").checked=true;toast("Paramètres par défaut restaurés.");};
 // Appliquer les préférences conservées à la prochaine visite.
 applyTheme(prefs.theme||"ultra");
+applyPersonalDisplay(prefs);
 if(prefs.wallpaper==="custom"){const saved=localStorage.getItem("pc_custom_wallpaper");if(saved){document.body.style.backgroundImage=`linear-gradient(#07132666,#07132677),url("${saved}")`;document.body.style.backgroundSize="cover";document.body.style.backgroundPosition="center";}}else applyWallpaper(prefs.wallpaper||"stadium");
 audioPlayer.volume=prefs.volume!==undefined?prefs.volume:.35;
 // Les fichiers audio importés sont conservés dans IndexedDB sur cet appareil.
