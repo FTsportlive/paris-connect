@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#081326"><link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#10182b">
 <title>PARIS CONNECT — La communauté des Parisiens</title>
 <style>
@@ -227,6 +227,54 @@ body[data-theme="royal"] .tile,body[data-theme="royal"] .event,body[data-theme="
 body.pc-reduced-motion *,body.pc-reduced-motion *:before,body.pc-reduced-motion *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 body.pc-high-contrast{--line:#8295b5;--muted:#d5e0f2}
 body.pc-compact .setting-card,body.pc-compact .voice-card,body.pc-compact .tile{padding:10px}
+
+
+/* PARIS CONNECT — expérience mobile verticale */
+@media (max-width: 680px) {
+  html, body { width:100%; min-width:0; min-height:100%; overflow-x:hidden; }
+  body { min-height:100svh; min-height:100dvh; }
+  .app { display:block; width:100%; min-height:100svh; min-height:100dvh; }
+  main { width:100%; min-width:0; height:100svh; height:100dvh; height:100%; min-height:100svh; min-height:100dvh; }
+  .topbar { position:sticky; top:0; z-index:3; height:auto; min-height:58px; padding: max(9px, env(safe-area-inset-top)) 12px 9px; gap:8px; }
+  .channel-heading { min-width:0; font-size:15px; }
+  .top-actions { gap:5px; flex:0 0 auto; }
+  .content { width:100%; min-width:0; padding:14px 12px calc(22px + env(safe-area-inset-bottom)); overflow-x:hidden; }
+  .welcome { padding:17px 15px; margin-bottom:16px; }
+  .welcome h1 { font-size:clamp(23px,7vw,31px); overflow-wrap:anywhere; }
+  .welcome p { font-size:13px; }
+  .tiles { grid-template-columns:minmax(0,1fr); gap:10px; }
+  .tile { min-width:0; }
+  .section-head { align-items:flex-start; gap:8px; flex-wrap:wrap; }
+  .chat-layout { min-height:55svh; min-height:55dvh; }
+  .composer { position:sticky; bottom:0; flex-wrap:wrap; padding:8px; }
+  .composer input { flex:1 1 150px; }
+  .photo-grid { grid-template-columns:minmax(0,1fr); }
+  .photo-compose form { align-items:stretch; flex-direction:column; }
+  .photo-compose input[type=text], .photo-compose input[type=file] { width:100%; min-width:0; }
+  .settings-grid { grid-template-columns:minmax(0,1fr); }
+  #settingsOverlay, .admin-overlay { padding: max(12px, env(safe-area-inset-top)) 10px max(12px, env(safe-area-inset-bottom)); }
+  .settings-panel { margin:0 auto; padding:16px 13px; width:100%; }
+  .modal-backdrop { padding:10px; }
+  .modal { max-height:90svh; max-height:90dvh; overflow:auto; padding:17px; }
+  .admin-table { min-width:560px; }
+  .admin-table-wrap { max-width:100%; overflow-x:auto; }
+  img, video, iframe { max-width:100%; }
+}
+@media (max-width:390px) {
+  .content { padding-left:10px; padding-right:10px; }
+  .topbar { padding-left:9px; padding-right:9px; }
+  .icon-btn, .small-btn { padding:7px 9px; }
+  .welcome:after { font-size:48px; }
+}
+@media (max-width:900px) and (orientation:landscape) and (max-height:600px) {
+  body::after {
+    content:"📱 Pour profiter de PARIS CONNECT, tourne ton téléphone à la verticale.";
+    position:fixed; inset:0; z-index:2147483647;
+    display:flex; align-items:center; justify-content:center;
+    padding:28px; text-align:center; font-size:20px; font-weight:800; line-height:1.5;
+    color:#fff; background:radial-gradient(circle at 50% 0%,#173b70,#081326 70%);
+  }
+}
 
 </style>
 </head>
