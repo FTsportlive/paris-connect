@@ -293,6 +293,28 @@ body.pc-compact .setting-card,body.pc-compact .voice-card,body.pc-compact .tile{
 #updatesOverlay .updates-list li{margin:7px 0}
 @media(max-width:600px){#updatesOverlay{padding:10px}#updatesOverlay .updates-panel{padding:22px 16px;max-height:92dvh;border-radius:16px}}
 
+
+/* Format portrait 9:16 pour l'expérience téléphone */
+@media screen and (max-width:680px) and (orientation:portrait) {
+  html, body { width:100%; min-width:0; }
+  body { overflow-x:hidden; }
+  #appShell { width:100%; min-width:0; min-height:100dvh; }
+  #appShell .app, #appShell main, #appShell .content {
+    box-sizing:border-box;
+    width:100%;
+    max-width:100%;
+    min-width:0;
+  }
+  /* Base de mise en page mobile au ratio portrait 9:16, sans rogner le contenu */
+  #appShell main {
+    min-height:max(100dvh, calc(100vw * 16 / 9));
+    height:auto;
+  }
+  #appShell .content {
+    min-height:calc(100vw * 16 / 9 - 58px);
+    padding-bottom:max(24px, env(safe-area-inset-bottom));
+  }
+}
 </style>
 </head>
 <body>
