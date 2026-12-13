@@ -449,16 +449,15 @@ body.pc-compact .setting-card,body.pc-compact .voice-card,body.pc-compact .tile{
  <div class="updates-panel">
   <button type="button" class="close" id="closeUpdates" aria-label="Fermer">×</button>
   <div class="eyebrow">JOURNAL DES AMÉLIORATIONS</div>
-  <h2 id="updatesTitle">🔔 PARIS CONNECT — Version 1.5.0</h2>
-  <p class="muted">Les nouveautés importantes de la communauté.</p>
-  <div class="update-version"><strong>Version 1.5.0</strong><span>Personnalisation & notifications</span></div>
+  <h2 id="updatesTitle">🔔 PARIS CONNECT — Nouveautés</h2>
+  <p class="muted">Retrouve ici toutes les nouveautés du site. Ouvre ce journal depuis le bouton « Nouveautés ».</p>
+  <div class="update-version"><strong>Version 1.10.0</strong><span>Mobile & profil</span></div>
   <ul class="updates-list">
-   <li><strong>Profils personnalisables :</strong> avatar, couleur, présentation, quartier, centres d'intérêt, bannière et préférences d'affichage.</li>
-   <li><strong>Notifications par salon :</strong> toutes les notifications, mentions uniquement ou notifications désactivées.</li>
-   <li><strong>Mentions :</strong> mentionne un pseudo avec @pseudo ou toute la Team PSG avec @Team PSG.</li>
-   <li><strong>Salons communautaires :</strong> les messages dans actu-psg, PSG YouTube · TikTok · Twitch, sorties-et-rencontres et général peuvent notifier la Team PSG.</li>
-   <li><strong>Voyant de nouveautés :</strong> il s'éteint lorsque tu ouvres ce journal.</li>
-   <li><strong>Confort :</strong> choix de taille du texte, densité, contraste et animations.</li>
+   <li><strong>📱 Mode téléphone :</strong> interface optimisée pour les écrans mobiles et utilisation verticale privilégiée.</li>
+   <li><strong>⚙️ Paramètres du profil :</strong> accès direct depuis la roue située en bas à gauche, à côté du pseudo.</li>
+   <li><strong>👤 Profil centralisé :</strong> avatar, couleur, statut, présentation, informations personnelles et confidentialité regroupés dans les paramètres.</li>
+   <li><strong>🔧 Connexion :</strong> correction de l'initialisation du formulaire de connexion.</li>
+   <li><strong>🎨 Paramètres :</strong> un accès unique aux réglages du site depuis le bouton Paramètres.</li>
   </ul>
   <button type="button" class="primary" id="ackUpdates">J'ai lu les nouveautés</button>
  </div>
@@ -500,7 +499,7 @@ function setUnread(v){localStorage.setItem(unreadKey,JSON.stringify(v));updateUn
 function updateUnreadBadges(){const unread=getUnread();document.querySelectorAll(".channel").forEach(btn=>{const n=Number(unread[btn.dataset.room]||0);let badge=btn.querySelector(".count");if(n>0){if(!badge){badge=document.createElement("span");badge.className="count";btn.appendChild(badge)}badge.textContent=n>99?"99+":String(n)}else if(badge)badge.remove()})}
 function clearUnread(room){const u=getUnread();delete u[room];setUnread(u)}
 
-const APP_VERSION="1.5.0";
+const APP_VERSION="1.10.0";
 const ROOM_MENTION_ALL=["psg","psgsocial","sorties","general"];
 const ROOM_LABELS={accueil:"Accueil",general:"Général",psg:"Actu PSG",psgsocial:"PSG YouTube · TikTok · Twitch",paris:"Vie parisienne",sorties:"Sorties et rencontres",bonsplans:"Bons plans",entraide:"Entraide Paris",photos:"Salon photo",sites:"Nouveaux sites",tech:"Tech et gaming",creations:"Vos créations",vocalgeneral:"Place de la République",vocalpsg:"Le virage Auteuil",vocalchill:"Café du coin"};
 function getRoomModes(){return prefs.roomNotificationModes||{}}
