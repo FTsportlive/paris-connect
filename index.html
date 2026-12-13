@@ -114,12 +114,26 @@ body{background-color:var(--bg);background-image:radial-gradient(ellipse at 12% 
 .welcome{background:linear-gradient(115deg,#102e5aee,#19264bee 55%,#641d3eee),repeating-linear-gradient(45deg,#fff0 0 10px,#ffffff08 10px 12px);border-color:#d52c4e88;box-shadow:0 15px 50px #0005}
 .paris-banner{position:relative;overflow:hidden;border:1px solid #e33a5c88;border-radius:16px;padding:18px;margin:12px 0;background:linear-gradient(110deg,#0b2d62,#182a4b 48%,#8d1738);box-shadow:0 10px 35px #0005}
 .paris-banner:after{content:'ICI C’EST PARIS';display:block;font-weight:1000;font-size:clamp(25px,6vw,58px);letter-spacing:3px;color:#ffffff17;text-align:right;line-height:1}
-body[data-theme="ultra"]{--bg:#070b16;--panel:#101a31;--panel2:#172746;--line:#3a4f79;--red:#ff163e;--blue:#1260d6;background-image:radial-gradient(ellipse at 50% 0%,#b01237aa,transparent 40%),radial-gradient(ellipse at 5% 90%,#073d91aa,transparent 38%),repeating-linear-gradient(135deg,#ffffff06 0 2px,transparent 2px 12px),linear-gradient(130deg,#050914,#111b34 50%,#240d22)}
-body[data-theme="ultra"] .welcome,body[data-theme="ultra"] .paris-banner{border:1px solid #ff315e;box-shadow:0 0 0 1px #164eaa,0 0 35px #ed174b55,0 15px 50px #0009;animation:ultraGlow 4s ease-in-out infinite alternate}
-body[data-theme="ultra"] .brand .logo{animation:ultraPulse 2.8s ease-in-out infinite}
-body[data-theme="ultra"] .channel.active{background:linear-gradient(90deg,#8e1536,#173f83);box-shadow:inset 3px 0 #fff,0 0 20px #ed174b33}
-@keyframes ultraGlow{from{filter:saturate(1)}to{filter:saturate(1.35) brightness(1.12)}}
-@keyframes ultraPulse{50%{box-shadow:0 0 28px #ed174b,0 0 45px #164a9a}}
+
+body[data-theme="ultra"]{--bg:#050812;--panel:#0d1830;--panel2:#17294b;--line:#4c6594;--red:#ff1748;--blue:#0877ff;background-image:radial-gradient(ellipse at 50% 0%,#e40048bb,transparent 42%),radial-gradient(ellipse at 0% 90%,#075bdbbb,transparent 42%),repeating-linear-gradient(135deg,#ffffff0a 0 2px,transparent 2px 10px),linear-gradient(130deg,#030611,#101d3c 50%,#260b25)}
+body[data-theme="paris"]{--bg:#071326;--panel:#10284a;--panel2:#183861;--line:#315b91;--red:#f3264d;--blue:#1765c9;background-image:radial-gradient(ellipse at 10% 5%,#1d5dbb99,transparent 44%),radial-gradient(ellipse at 95% 95%,#a8173f88,transparent 42%),linear-gradient(135deg,#06142a,#132c50 55%,#351329)}
+body[data-theme="stadium"]{--bg:#050d1c;--panel:#101d35;--panel2:#1a3152;--line:#526b8e;--red:#ff2447;--blue:#1674ee;background-image:radial-gradient(ellipse at 50% -5%,#fff5b855,transparent 25%),radial-gradient(ellipse at 10% 50%,#064cbbaa,transparent 40%),radial-gradient(ellipse at 90% 50%,#b30d36bb,transparent 40%),linear-gradient(#050b17,#10213b)}
+body[data-theme="night"]{--bg:#080b20;--panel:#151633;--panel2:#20234b;--line:#57518b;--red:#ff3c78;--blue:#4b7dff;background-image:radial-gradient(circle at 15% 15%,#ffdc8a66 0 2px,transparent 4px),radial-gradient(circle at 75% 30%,#fff8 0 1px,transparent 3px),radial-gradient(ellipse at 50% 0%,#343e91aa,transparent 55%),linear-gradient(140deg,#080b20,#18143b 60%,#3b163b)}
+body[data-theme="tricolore"]{--bg:#09152c;--panel:#172641;--panel2:#243b5d;--line:#6a7894;--red:#ed2939;--blue:#164194;background-image:linear-gradient(110deg,#123d86aa 0 33%,#f7f7f0aa 33% 66%,#e32645aa 66%),linear-gradient(135deg,#071326,#101b34);background-blend-mode:soft-light}
+body[data-theme="neon"]{--bg:#070817;--panel:#11132d;--panel2:#1b2050;--line:#4548a1;--red:#ff286e;--blue:#00a8ff;background-image:radial-gradient(ellipse at 10% 10%,#ff176b88,transparent 38%),radial-gradient(ellipse at 90% 90%,#006effaa,transparent 40%),linear-gradient(135deg,#050615,#101332)}
+body[data-theme="royal"]{--bg:#090e22;--panel:#151e3b;--panel2:#202f55;--line:#79643c;--red:#d5a84b;--blue:#315da8;background-image:radial-gradient(ellipse at 15% 0%,#c89b3c55,transparent 40%),radial-gradient(ellipse at 90% 100%,#1a4c9b88,transparent 42%),linear-gradient(135deg,#080d20,#172849 65%,#302219)}
+body[data-theme] .welcome,body[data-theme] .paris-banner{box-shadow:0 0 0 1px color-mix(in srgb,var(--red) 55%,transparent),0 0 32px color-mix(in srgb,var(--red) 40%,transparent),0 0 48px color-mix(in srgb,var(--blue) 30%,transparent),0 18px 55px #000b}
+body[data-theme] .brand .logo{box-shadow:0 0 18px color-mix(in srgb,var(--red) 75%,transparent),0 0 32px color-mix(in srgb,var(--blue) 55%,transparent)}
+body[data-theme] .channel.active{background:linear-gradient(100deg,color-mix(in srgb,var(--red) 60%,#101a31),color-mix(in srgb,var(--blue) 55%,#101a31));box-shadow:inset 4px 0 #fff,0 0 22px color-mix(in srgb,var(--red) 35%,transparent)}
+body[data-theme] .tile,body[data-theme] .event,body[data-theme] .site-card{border-color:color-mix(in srgb,var(--blue) 55%,var(--line));box-shadow:0 8px 26px #0006}
+body[data-theme="ultra"] .welcome,body[data-theme="ultra"] .paris-banner{animation:ultraGlow 1.8s ease-in-out infinite alternate}
+body[data-theme="ultra"] .brand .logo{animation:ultraPulse 1.35s ease-in-out infinite}
+body[data-theme="neon"] .welcome,body[data-theme="neon"] .paris-banner{animation:neonPulse 1.5s ease-in-out infinite alternate}
+body[data-theme="stadium"] .welcome{background-blend-mode:screen}
+@keyframes ultraGlow{from{filter:saturate(1.35) brightness(1.02)}to{filter:saturate(1.9) brightness(1.2)}}
+@keyframes ultraPulse{50%{box-shadow:0 0 32px #ff1748,0 0 55px #0877ff}}
+@keyframes neonPulse{to{filter:saturate(1.8) brightness(1.18);box-shadow:0 0 34px #ff286e99,0 0 48px #00a8ff66}}
+
 #settingsOverlay{position:fixed;inset:0;z-index:40;background:#030814eF;display:none;overflow:auto;padding:20px}
 .settings-panel{max-width:760px;margin:3vh auto;background:#111f38;border:1px solid #45618c;border-radius:18px;padding:22px;box-shadow:0 20px 80px #000b}
 .settings-panel h2{margin-top:0}.settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -255,8 +269,24 @@ body[data-theme="ultra"] .channel.active{background:linear-gradient(90deg,#8e153
  <p class="muted">Choisis ton identité visuelle, ton fond et ta musique. Tes préférences sont conservées sur cet appareil.</p>
  <div class="settings-grid">
   <div class="setting-card"><label for="notificationMode">🔔 Notifications des salons</label><select id="notificationMode"><option value="all">Toutes les notifications</option><option value="mentions">Mentions uniquement</option><option value="off">Désactivées</option></select><p class="setting-note">Une pastille rouge apparaît uniquement lorsqu’un nouveau message non lu est détecté. Le choix est mémorisé sur cet appareil.</p></div>
-  <div class="setting-card"><label for="themeChoice">Thème du site</label><select id="themeChoice"><option value="paris">🇫🇷 Parisien — thème officiel (par défaut)</option><option value="ultra">🔥 Ultra Parisien — ambiance tribune</option></select><div class="theme-preview"></div><p class="setting-note">Le thème Ultra ajoute des contrastes, des lueurs rouge/bleu et des animations.</p></div>
-  <div class="setting-card"><label for="wallpaperChoice">Motif de fond</label><select id="wallpaperChoice"><option value="stadium">🏟️ Tribune rouge & bleu</option><option value="flag">🇫🇷 Bleu, blanc, rouge</option><option value="night">🌃 Paris de nuit</option><option value="smoke">💨 Fumée de tribune stylisée</option></select><label for="wallpaperFile">Ou ajouter ta propre photo de tifo</label><input id="wallpaperFile" type="file" accept="image/*"><p class="setting-note">Utilise une photo que tu as le droit de publier. Les tifos de clubs et photographes peuvent être protégés.</p></div>
+  <div class="setting-card"><label for="themeChoice">Thème du site</label><select id="themeChoice">
+<option value="ultra">🔥 Ultra PSG — puissance maximale (par défaut)</option>
+<option value="paris">🇫🇷 Parisien — identité officielle</option>
+<option value="stadium">🏟️ Stade — ambiance match</option>
+<option value="night">🌃 Paris by night — néons nocturnes</option>
+<option value="tricolore">🇫🇷 Tricolore — bleu, blanc, rouge</option>
+<option value="neon">💥 Néon — couleurs électriques</option>
+<option value="royal">👑 Royal — bleu profond et or</option>
+</select><div class="theme-preview"></div><p class="setting-note">Chaque thème active une identité complète : couleurs intenses, contrastes renforcés, halos lumineux, cartes mises en valeur et animations au maximum.</p></div>
+  <div class="setting-card"><label for="wallpaperChoice">Motif de fond</label><select id="wallpaperChoice">
+<option value="stadium">🏟️ Tribune rouge & bleu</option>
+<option value="flag">🇫🇷 Drapeau bleu, blanc, rouge</option>
+<option value="night">🌃 Paris illuminé la nuit</option>
+<option value="smoke">💨 Fumée de tribune</option>
+<option value="neon">💡 Néons rouge & bleu</option>
+<option value="gold">✨ Nuit parisienne et dorures</option>
+<option value="pitch">⚽ Pelouse et projecteurs</option>
+</select><label for="wallpaperFile">Ou ajouter ta propre photo de tifo</label><input id="wallpaperFile" type="file" accept="image/*"><p class="setting-note">Utilise une photo que tu as le droit de publier. Les tifos de clubs et photographes peuvent être protégés.</p></div>
   <div class="setting-card"><label for="musicFiles">🎵 Tes chants et musiques</label><input id="musicFiles" type="file" accept="audio/*" multiple><p class="setting-note">Ajoute les fichiers audio que tu possèdes ou que tu as le droit d'utiliser. Aucun enregistrement de chant protégé n'est fourni avec le site.</p><label for="trackChoice">Musique sélectionnée</label><select id="trackChoice"><option value="">Aucun fichier ajouté</option></select><div id="musicStatus">Aucune musique chargée.</div>
   <div class="setting-note"><strong>🔴🔵 Playlist PARIS CONNECT</strong><br>
    <button type="button" class="secondary" id="loadPsgPlaylist">Charger les 4 chants PSG intégrés</button>
@@ -519,7 +549,10 @@ function applyWallpaper(name){
   stadium:"radial-gradient(ellipse at 15% 15%,#17458a88,transparent 38%),radial-gradient(ellipse at 85% 85%,#d51e4380,transparent 38%),repeating-linear-gradient(45deg,#ffffff07 0 3px,transparent 3px 18px),linear-gradient(135deg,#071326,#111c36)",
   flag:"linear-gradient(90deg,#123d86 0 33%,#f2f4f8 33% 66%,#e32645 66%)",
   night:"radial-gradient(circle at 20% 20%,#f6c65b44 0 2px,transparent 3px),radial-gradient(circle at 70% 40%,#ffffff33 0 2px,transparent 3px),linear-gradient(145deg,#07142b,#172e55 55%,#4a1735)",
-  smoke:"radial-gradient(ellipse at 20% 70%,#1d5bc088,transparent 45%),radial-gradient(ellipse at 80% 30%,#e3264588,transparent 45%),linear-gradient(120deg,#081326,#1c2340)"
+  smoke:"radial-gradient(ellipse at 20% 70%,#1d5bc0cc,transparent 45%),radial-gradient(ellipse at 80% 30%,#e32645cc,transparent 45%),linear-gradient(120deg,#081326,#1c2340)",
+  neon:"radial-gradient(ellipse at 15% 20%,#ff176b99,transparent 42%),radial-gradient(ellipse at 85% 80%,#006effbb,transparent 42%),repeating-linear-gradient(135deg,#ffffff08 0 2px,transparent 2px 14px),linear-gradient(135deg,#050615,#101332)",
+  gold:"radial-gradient(ellipse at 20% 10%,#d7ad4c88,transparent 40%),radial-gradient(ellipse at 85% 90%,#1b4e9a99,transparent 45%),linear-gradient(135deg,#090e22,#242b47 60%,#33251b)",
+  pitch:"radial-gradient(ellipse at 50% 0%,#ffffff66,transparent 24%),repeating-linear-gradient(90deg,#ffffff09 0 1px,transparent 1px 55px),linear-gradient(135deg,#06351f,#0a572f 45%,#071326)"
  };
  document.body.style.backgroundImage=patterns[name]||patterns.stadium;
  document.body.style.backgroundAttachment="fixed";
@@ -527,7 +560,7 @@ function applyWallpaper(name){
 function refreshTrackList(){const select=document.getElementById("trackChoice");select.innerHTML="";if(!audioFiles.length){select.add(new Option("Aucun fichier ajouté",""));return;}audioFiles.forEach((f,i)=>select.add(new Option(f.name,String(i))));}
 function updateMusicStatus(text){document.getElementById("musicStatus").textContent=text;}
 function loadTrack(index,autoPlay=false){if(!audioFiles[index])return; if(selectedAudioUrl)URL.revokeObjectURL(selectedAudioUrl);selectedAudioUrl=URL.createObjectURL(audioFiles[index]);audioPlayer.src=selectedAudioUrl;audioPlayer.volume=(Number(document.getElementById("musicVolume").value)||35)/100;document.getElementById("trackChoice").value=String(index);localStorage.setItem(prefKey,JSON.stringify({...prefs,trackName:audioFiles[index].name,volume:audioPlayer.volume,autoplay:document.getElementById("musicAutoplay").checked,notificationMode:document.getElementById("notificationMode").value}));updateMusicStatus("Sélection : "+audioFiles[index].name);if(autoPlay)audioPlayer.play().then(()=>updateMusicStatus("Lecture : "+audioFiles[index].name)).catch(()=>updateMusicStatus("Lecture bloquée par le navigateur : appuie sur Lancer ma musique."));}
-document.getElementById("openSettings").addEventListener("click",()=>{settingsOverlay.style.display="block";document.getElementById("themeChoice").value=document.body.dataset.theme||"paris";document.getElementById("wallpaperChoice").value=prefs.wallpaper||"stadium";document.getElementById("musicVolume").value=prefs.volume!==undefined?Math.round(prefs.volume*100):35;document.getElementById("volumeValue").textContent=document.getElementById("musicVolume").value+"%";document.getElementById("musicAutoplay").checked=!!prefs.autoplay;document.getElementById("notificationMode").value=prefs.notificationMode||"all";});
+document.getElementById("openSettings").addEventListener("click",()=>{settingsOverlay.style.display="block";document.getElementById("themeChoice").value=document.body.dataset.theme||"ultra";document.getElementById("wallpaperChoice").value=prefs.wallpaper||"stadium";document.getElementById("musicVolume").value=prefs.volume!==undefined?Math.round(prefs.volume*100):35;document.getElementById("volumeValue").textContent=document.getElementById("musicVolume").value+"%";document.getElementById("musicAutoplay").checked=!!prefs.autoplay;document.getElementById("notificationMode").value=prefs.notificationMode||"all";});
 document.getElementById("closeSettings").onclick=()=>settingsOverlay.style.display="none";
 document.getElementById("themeChoice").onchange=e=>applyTheme(e.target.value);
 document.getElementById("wallpaperChoice").onchange=e=>{applyWallpaper(e.target.value);prefs.wallpaper=e.target.value;};
@@ -569,9 +602,9 @@ document.getElementById("playMusic").onclick=()=>{if(!audioPlayer.src){updateMus
 document.getElementById("stopMusic").onclick=()=>{audioPlayer.pause();updateMusicStatus("Musique arrêtée.");};
 document.getElementById("wallpaperFile").addEventListener("change",e=>{const file=e.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{document.body.style.backgroundImage=`linear-gradient(#07132688,#07132699),url("${reader.result}")`;document.body.style.backgroundSize="cover";document.body.style.backgroundPosition="center";try{localStorage.setItem("pc_custom_wallpaper",reader.result);localStorage.setItem(prefKey,JSON.stringify({...prefs,wallpaper:"custom"}));}catch{toast("Image trop volumineuse pour être mémorisée. Elle reste visible jusqu'à fermeture.");}};reader.readAsDataURL(file);});
 document.getElementById("saveSettings").onclick=()=>{const p={theme:document.getElementById("themeChoice").value,wallpaper:document.getElementById("wallpaperChoice").value,volume:Number(document.getElementById("musicVolume").value)/100,autoplay:document.getElementById("musicAutoplay").checked,notificationMode:document.getElementById("notificationMode").value};localStorage.setItem(prefKey,JSON.stringify(p));applyTheme(p.theme);if(p.wallpaper!=="custom")applyWallpaper(p.wallpaper);audioPlayer.volume=p.volume;settingsOverlay.style.display="none";toast("Tes préférences parisiennes sont enregistrées !");};
-document.getElementById("resetSettings").onclick=()=>{localStorage.removeItem(prefKey);localStorage.removeItem("pc_custom_wallpaper");applyTheme("paris");applyWallpaper("stadium");audioPlayer.pause();document.getElementById("themeChoice").value="paris";document.getElementById("wallpaperChoice").value="stadium";document.getElementById("musicAutoplay").checked=false;document.getElementById("musicVolume").value=35;document.getElementById("volumeValue").textContent="35%";toast("Thème parisien par défaut restauré.");};
+document.getElementById("resetSettings").onclick=()=>{localStorage.removeItem(prefKey);localStorage.removeItem("pc_custom_wallpaper");applyTheme("ultra");applyWallpaper("stadium");audioPlayer.pause();document.getElementById("themeChoice").value="ultra";document.getElementById("wallpaperChoice").value="stadium";document.getElementById("musicAutoplay").checked=false;document.getElementById("musicVolume").value=35;document.getElementById("volumeValue").textContent="35%";toast("Thème parisien par défaut restauré.");};
 // Appliquer les préférences conservées à la prochaine visite.
-applyTheme(prefs.theme||"paris");
+applyTheme(prefs.theme||"ultra");
 if(prefs.wallpaper==="custom"){const saved=localStorage.getItem("pc_custom_wallpaper");if(saved){document.body.style.backgroundImage=`linear-gradient(#07132666,#07132677),url("${saved}")`;document.body.style.backgroundSize="cover";document.body.style.backgroundPosition="center";}}else applyWallpaper(prefs.wallpaper||"stadium");
 audioPlayer.volume=prefs.volume!==undefined?prefs.volume:.35;
 // Les fichiers audio importés sont conservés dans IndexedDB sur cet appareil.
