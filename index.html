@@ -274,7 +274,7 @@ body.pc-compact .setting-card,body.pc-compact .voice-card,body.pc-compact .tile{
 <main>
 <header class="topbar">
   <div style="display:flex;align-items:center;gap:12px"><button class="icon-btn mobile-menu" id="menuBtn">☰</button><div class="channel-heading" id="heading">🏙️ Accueil <span>Bienvenue chez toi</span></div></div>
-  <div class="top-actions"><button class="icon-btn hide-mobile" id="inviteBtn">Inviter</button><button class="icon-btn" id="openSettings">🎨 Thèmes & musique</button><button class="icon-btn" id="helpBtn">ⓘ</button></div>
+  <div class="top-actions"><button class="icon-btn" id="openUpdates" type="button">🔔 Nouveautés <span id="updatesDot" class="updates-dot" aria-label="Nouveautés non lues"></span></button><button class="icon-btn hide-mobile" id="inviteBtn">Inviter</button><button class="icon-btn" id="openSettings">🎨 Personnaliser</button><button class="icon-btn" id="helpBtn">ⓘ</button></div>
 </header>
 <section class="content" id="content"></section>
 </main>
@@ -328,6 +328,20 @@ body.pc-compact .setting-card,body.pc-compact .voice-card,body.pc-compact .tile{
  <div class="settings-grid">
   <div class="setting-card"><label for="notificationMode">🔔 Notifications des salons</label><select id="notificationMode"><option value="all">Toutes les notifications</option><option value="mentions">Mentions uniquement</option><option value="off">Désactivées</option></select><p class="setting-note">Une pastille rouge apparaît uniquement lorsqu’un nouveau message non lu est détecté. Le choix est mémorisé sur cet appareil.</p></div>
 
+
+  <div class="setting-card"><strong>🪪 Identité visuelle du profil</strong>
+   <label for="profileAvatar">Avatar / emoji</label><select id="profileAvatar"><option>🔴</option><option>🔵</option><option>⭐</option><option>⚽</option><option>🎧</option><option>🎮</option><option>🗼</option><option>🔥</option><option>👑</option><option>🦁</option><option>🐼</option><option>🚀</option></select>
+   <label for="profileColor">Couleur de profil</label><input id="profileColor" type="color" value="#477cff">
+   <label for="profilePronouns">Pronoms (facultatif)</label><input id="profilePronouns" type="text" maxlength="24" placeholder="Ex. il/lui, elle/elle…">
+   <label for="profileLocation">Ville / quartier (facultatif)</label><input id="profileLocation" type="text" maxlength="40" placeholder="Ex. Paris 15e">
+   <label for="profileInterests">Mes centres d'intérêt</label><input id="profileInterests" type="text" maxlength="80" placeholder="PSG, musique, gaming…">
+   <label for="profileCover">Style de bannière</label><select id="profileCover"><option value="ultra">Ultra PSG</option><option value="night">Paris de nuit</option><option value="neon">Néon</option><option value="royal">Royal</option><option value="tricolore">Tricolore</option></select>
+  </div>
+
+  <div class="setting-card"><strong>🔔 Notifications salon par salon</strong>
+   <p class="setting-note">Choisis un mode différent pour chaque salon.</p>
+   <div id="roomNotificationSettings"></div>
+  </div>
   <div class="setting-card"><strong>👤 Mon profil</strong>
    <label for="profileStatus">Mon statut</label><select id="profileStatus"><option value="online">🟢 En ligne</option><option value="busy">⛔ Occupé</option><option value="away">🌙 Absent</option><option value="invisible">⚫ Invisible</option></select>
    <label for="profileBio">Ma petite présentation</label><input id="profileBio" type="text" maxlength="100" placeholder="Quelques mots sur toi…">
@@ -375,6 +389,26 @@ body.pc-compact .setting-card,body.pc-compact .voice-card,body.pc-compact .tile{
 </div></div>
 <audio id="parisAudio" loop preload="none"></audio>
 
+
+<div id="updatesOverlay" class="updates-overlay" role="dialog" aria-modal="true" aria-labelledby="updatesTitle">
+ <div class="updates-panel">
+  <button type="button" class="close" id="closeUpdates" aria-label="Fermer">×</button>
+  <div class="eyebrow">JOURNAL DES AMÉLIORATIONS</div>
+  <h2 id="updatesTitle">🔔 PARIS CONNECT — Version 1.5.0</h2>
+  <p class="muted">Les nouveautés importantes de la communauté.</p>
+  <div class="update-version"><strong>Version 1.5.0</strong><span>Personnalisation & notifications</span></div>
+  <ul class="updates-list">
+   <li><strong>Profils personnalisables :</strong> avatar, couleur, présentation, quartier, centres d'intérêt, bannière et préférences d'affichage.</li>
+   <li><strong>Notifications par salon :</strong> toutes les notifications, mentions uniquement ou notifications désactivées.</li>
+   <li><strong>Mentions :</strong> mentionne un pseudo avec @pseudo ou toute la Team PSG avec @Team PSG.</li>
+   <li><strong>Salons communautaires :</strong> les messages dans actu-psg, PSG YouTube · TikTok · Twitch, sorties-et-rencontres et général peuvent notifier la Team PSG.</li>
+   <li><strong>Voyant de nouveautés :</strong> il s'éteint lorsque tu ouvres ce journal.</li>
+   <li><strong>Confort :</strong> choix de taille du texte, densité, contraste et animations.</li>
+  </ul>
+  <button type="button" class="primary" id="ackUpdates">J'ai lu les nouveautés</button>
+ </div>
+</div>
+
 <div class="toast" id="toast"></div>
 <script>
 const roomInfo={
@@ -410,7 +444,55 @@ function getUnread(){try{return JSON.parse(localStorage.getItem(unreadKey)||"{}"
 function setUnread(v){localStorage.setItem(unreadKey,JSON.stringify(v));updateUnreadBadges()}
 function updateUnreadBadges(){const unread=getUnread();document.querySelectorAll(".channel").forEach(btn=>{const n=Number(unread[btn.dataset.room]||0);let badge=btn.querySelector(".count");if(n>0){if(!badge){badge=document.createElement("span");badge.className="count";btn.appendChild(badge)}badge.textContent=n>99?"99+":String(n)}else if(badge)badge.remove()})}
 function clearUnread(room){const u=getUnread();delete u[room];setUnread(u)}
-function notifyRoomMessage(room,text,pseudo){const mode=document.getElementById("notificationMode")?.value||prefs.notificationMode||"all";if(mode==="off")return;if(mode==="mentions"&&!text.toLowerCase().includes("@"+currentPseudo().toLowerCase()))return;if(room!==active){const u=getUnread();u[room]=(Number(u[room])||0)+1;setUnread(u)}if(mode==="all"&&"Notification" in window&&Notification.permission==="granted"&&document.hidden){try{new Notification("Nouveau message dans #"+room,{body:pseudo+": "+text.slice(0,120)})}catch{}}}
+
+const APP_VERSION="1.5.0";
+const ROOM_MENTION_ALL=["psg","psgsocial","sorties","general"];
+const ROOM_LABELS={accueil:"Accueil",general:"Général",psg:"Actu PSG",psgsocial:"PSG YouTube · TikTok · Twitch",paris:"Vie parisienne",sorties:"Sorties et rencontres",bonsplans:"Bons plans",entraide:"Entraide Paris",photos:"Salon photo",sites:"Nouveaux sites",tech:"Tech et gaming",creations:"Vos créations",vocalgeneral:"Place de la République",vocalpsg:"Le virage Auteuil",vocalchill:"Café du coin"};
+function getRoomModes(){return prefs.roomNotificationModes||{}}
+function roomMode(room){return getRoomModes()[room]||"all"}
+function renderRoomNotificationSettings(){
+ const host=document.getElementById("roomNotificationSettings");if(!host)return;
+ host.innerHTML=Object.keys(roomInfo).filter(r=>r!=="accueil").map(r=>`<label class="room-notif-row"><span>${escapeHTML(ROOM_LABELS[r]||r)}</span><select data-room-notification="${r}"><option value="all">🔔 Toutes</option><option value="mentions">🏷️ Mentions uniquement</option><option value="off">🔕 Désactivées</option></select></label>`).join("");
+ host.querySelectorAll("select").forEach(sel=>sel.value=roomMode(sel.dataset.roomNotification));
+}
+function isMentionForMe(text){
+ const t=String(text||"").toLocaleLowerCase();
+ const p=currentPseudo().toLocaleLowerCase().replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+ return t.includes("@team psg")||new RegExp("(^|\\s)@"+p+"(\\b|$)","i").test(t);
+}
+function notifyRoomMessage(room,text,pseudo){
+ const mode=roomMode(room);if(mode==="off")return;
+ const mentioned=isMentionForMe(text);if(mode==="mentions"&&!mentioned)return;
+ if(room!==active){const u=getUnread();u[room]=(Number(u[room])||0)+1;setUnread(u)}
+ if("Notification" in window&&Notification.permission==="granted"&&document.hidden){
+  try{new Notification(mentioned?"🏷️ Tu as été mentionné dans #"+room:"Nouveau message dans #"+room,{body:pseudo+": "+String(text).slice(0,120)})}catch{}
+ }
+}
+
+loginForm.addEventListener("submit",()=>{
+ setTimeout(()=>{
+  const userKey="pc_user_preferences_"+(currentPseudo().toLowerCase().replace(/[^a-z0-9_-]/g,"_")||"membre");
+  prefKey=userKey;
+  try{prefs=JSON.parse(localStorage.getItem(prefKey)||"{}");}catch{prefs={};}
+  applyTheme(prefs.theme||"ultra");applyPersonalDisplay(prefs);
+  if(prefs.wallpaper&&prefs.wallpaper!=="custom")applyWallpaper(prefs.wallpaper);
+  const av=document.querySelector(".profile .avatar");if(av){av.textContent=prefs.profileAvatar||currentPseudo().charAt(0).toUpperCase();av.style.background=prefs.profileColor||"";}
+  if(typeof renderRoomNotificationSettings==="function")renderRoomNotificationSettings();
+ },0);
+});
+
+function initUpdateNotifications(){
+ const key="pc_updates_seen_"+currentPseudo().toLowerCase();
+ const dot=document.getElementById("updatesDot"),overlay=document.getElementById("updatesOverlay");
+ const seen=localStorage.getItem(key)===APP_VERSION;
+ dot?.classList.toggle("is-read",seen);
+ function markRead(){localStorage.setItem(key,APP_VERSION);dot?.classList.add("is-read");overlay.style.display="none";}
+ document.getElementById("openUpdates")?.addEventListener("click",()=>{overlay.style.display="grid";markRead();});
+ document.getElementById("closeUpdates")?.addEventListener("click",()=>{overlay.style.display="none";});
+ document.getElementById("ackUpdates")?.addEventListener("click",markRead);
+ overlay?.addEventListener("click",e=>{if(e.target===overlay)overlay.style.display="none";});
+}
+
 
 const PHOTO_DB="parisConnectPhotoGallery",PHOTO_STORE="posts";
 function openPhotoDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(PHOTO_DB,1);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains(PHOTO_STORE))req.result.createObjectStore(PHOTO_STORE,{keyPath:"id"});};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}
@@ -580,8 +662,8 @@ refreshVoiceAudioButtons();
 document.getElementById("screenBtn").onclick=async()=>{try{if(voiceState.screen){voiceState.screenStream?.getTracks().forEach(t=>t.stop());voiceState.screenStream=null;voiceState.screen=false;document.getElementById("screenPreview").style.display="none";document.getElementById("screenBtn").textContent="🖥️ Partager mon écran";document.getElementById("voiceStatus").textContent=voiceState.mic?"🎤 Micro activé.":"Micro désactivé.";renderVoiceRoster();return;}voiceState.screenStream=await navigator.mediaDevices.getDisplayMedia({video:true,audio:true});window.pcScreen=voiceState.screenStream;voiceState.screen=true;let v=document.getElementById("screenPreview");v.srcObject=voiceState.screenStream;v.style.display="block";document.getElementById("screenBtn").textContent="Arrêter le partage";document.getElementById("voiceStatus").textContent="🖥️ Tu partages ton écran (aperçu local).";renderVoiceRoster();voiceState.screenStream.getVideoTracks()[0].addEventListener("ended",()=>{voiceState.screen=false;v.style.display="none";document.getElementById("screenBtn").textContent="🖥️ Partager mon écran";document.getElementById("voiceStatus").textContent="Partage d'écran arrêté.";renderVoiceRoster();});}catch(e){toast("Partage d'écran annulé ou non disponible.");}};
  return;}
  let all=[...(seedMessages[active]||[]).map((m,i)=>({data:m,kind:"seed",index:i})),...(messages[active]||[]).map((m,i)=>({data:m,kind:"user",index:i}))];
- c.innerHTML=`<div class="chat-layout"><div class="chat-intro"><h2>${info[0]}</h2><div class="muted">${info[1]} · Sois sympa, respecte les autres et profite !</div>${active==="sites"?'<p class="setting-note">🔒 Publication réservée au pseudo ADMIN_PSG.</p>':""}</div><div class="messages" id="messages">${all.map(item=>messageHTML(item.data,item.kind,item.index,active)).join("")}</div>${active==="sites"&&currentPseudo().toUpperCase()!=="ADMIN_PSG"?'<p class="setting-note">Seul ADMIN_PSG peut publier des liens dans ce salon.</p>':'<form class="composer" id="composer"><input id="messageInput" maxlength="700" autocomplete="off" placeholder="Écrire dans #${active}..." aria-label="Ton message"><button class="primary" type="submit">Envoyer</button></form>'}</div>`;
- document.getElementById("composer").onsubmit=e=>{e.preventDefault();let input=document.getElementById("messageInput"),value=input.value.trim();if(!value)return;let now=new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});let pseudo=sessionStorage.getItem("pc_pseudo")||"Membre";if(active==="sites"&&pseudo.toUpperCase()!=="ADMIN_PSG"){toast("Seul ADMIN_PSG peut publier un lien dans #nouveaux-sites.");return;}(messages[active]??=[]).push([pseudo,pseudo.charAt(0).toUpperCase(),value,now]);localStorage.setItem("pc_messages",JSON.stringify(messages));notifyRoomMessage(active,value,pseudo);render();document.getElementById("messageInput").focus();};
+ c.innerHTML=`<div class="chat-layout"><div class="chat-intro"><h2>${info[0]}</h2><div class="muted">${info[1]} · Sois sympa, respecte les autres et profite !</div>${active==="sites"?'<p class="setting-note">🔒 Publication réservée au pseudo ADMIN_PSG.</p>':""}</div><div class="messages" id="messages">${all.map(item=>messageHTML(item.data,item.kind,item.index,active)).join("")}</div>${active==="sites"&&currentPseudo().toUpperCase()!=="ADMIN_PSG"?'<p class="setting-note">Seul ADMIN_PSG peut publier des liens dans ce salon.</p>':'<form class="composer" id="composer"><input id="messageInput" maxlength="700" autocomplete="off" list="mentionSuggestions" placeholder="Écrire dans #${active}… utilise @pseudo ou @Team PSG" aria-label="Ton message"><datalist id="mentionSuggestions">${[...new Set([currentPseudo(),...Object.values(messages).flat().map(m=>m[0]),...Object.values(seedMessages).flat().map(m=>m[0])])].filter(Boolean).map(name=>`<option value="@${escapeHTML(name)} "></option>`).join("")}<option value="@Team PSG "></option></datalist><button type="button" class="secondary" id="mentionEveryoneBtn" title="Mentionner toute la Team PSG">@Team PSG</button><button class="primary" type="submit">Envoyer</button></form>'}</div>`;
+ document.getElementById("composer").onsubmit=e=>{e.preventDefault();let input=document.getElementById("messageInput"),value=input.value.trim();if(!value)return;let now=new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});let pseudo=sessionStorage.getItem("pc_pseudo")||"Membre";if(ROOM_MENTION_ALL.includes(active)&&!/@team\s+psg/i.test(value))value="@Team PSG "+value;if(active==="sites"&&pseudo.toUpperCase()!=="ADMIN_PSG"){toast("Seul ADMIN_PSG peut publier un lien dans #nouveaux-sites.");return;}(messages[active]??=[]).push([pseudo,pseudo.charAt(0).toUpperCase(),value,now]);localStorage.setItem("pc_messages",JSON.stringify(messages));notifyRoomMessage(active,value,pseudo);render();document.getElementById("messageInput").focus();};
  document.querySelectorAll("[data-delete-message]").forEach(btn=>btn.addEventListener("click",()=>{const room=btn.dataset.room,index=Number(btn.dataset.index),kind=btn.dataset.kind;if(kind==="seed"){(seedMessages[room]||[]).splice(index,1);localStorage.setItem("pc_seed_messages",JSON.stringify(seedMessages));}else{(messages[room]||[]).splice(index,1);localStorage.setItem("pc_messages",JSON.stringify(messages));}render();toast("Message supprimé.");}));
 }
 function messageHTML(m,kind,index,room){let colors={"M":"linear-gradient(135deg,#4b83ff,#9a5ce8)","S":"#a34e7d","A":"#398b83","L":"#bd8745","FT":"#ed334d","✦":"#ed334d","P":"#477cff"};return `<div class="message"><div class="avatar" style="background:${colors[m[1]]||"#536987"}">${escapeHTML(m[1])}</div><div style="flex:1;min-width:0"><div class="msg-meta">${escapeHTML(m[0])} <span class="team-tag">🔴🔵 Team PSG</span><time>${escapeHTML(m[3]||"")}</time><button type="button" data-delete-message data-room="${room}" data-kind="${kind}" data-index="${index}" style="margin-left:10px;background:transparent;border:0;color:#ff8793;font-size:11px;cursor:pointer">Supprimer</button></div><div class="msg-text">${escapeHTML(m[2]).replace(/(https:\/\/ftsportive\.github\.io\/FTlive\/)/g,'<a href="$1" target="_blank" rel="noopener" style="color:#9fc0ff">$1</a>').replace(/\n/g,"<br>")}</div></div></div>`;}
@@ -659,17 +741,18 @@ loginForm.addEventListener("submit", (event) => {
  try{const p=JSON.parse(localStorage.getItem(prefKey)||"{}");if(p.autoplay&&audioPlayer.src)audioPlayer.play().catch(()=>updateMusicStatus("Clique sur Lancer ma musique pour reprendre la lecture."));}catch{}
 });
 updateUnreadBadges();
+initUpdateNotifications();
 const savedPseudo = sessionStorage.getItem("pc_pseudo");
 if (savedPseudo) {
  document.getElementById("profilePseudo").textContent = savedPseudo;
- document.querySelector(".profile .avatar").textContent = savedPseudo.charAt(0).toUpperCase();
+ document.querySelector(".profile .avatar").textContent = prefs.profileAvatar||savedPseudo.charAt(0).toUpperCase();document.querySelector(".profile .avatar").style.background=prefs.profileColor||"";
  loginOverlay.style.display = "none";
  appShell.style.display = "block";
 }
 
 
 // Préférences personnelles : thèmes, fonds, playlist audio locale.
-const prefKey="pc_user_preferences_"+(currentPseudo().toLowerCase().replace(/[^a-z0-9_-]/g,"_")||"membre");
+let prefKey="pc_user_preferences_"+(currentPseudo().toLowerCase().replace(/[^a-z0-9_-]/g,"_")||"membre");
 let prefs=(()=>{try{return JSON.parse(localStorage.getItem(prefKey)||localStorage.getItem("pc_visual_preferences_v1")||"{}")}catch{return {}}})();
 const settingsOverlay=document.getElementById("settingsOverlay");
 const audioPlayer=document.getElementById("parisAudio");
@@ -709,6 +792,13 @@ document.getElementById("highContrast").checked=!!prefs.highContrast;
 document.getElementById("showOnlineStatus").checked=prefs.showOnlineStatus!==false;
 document.getElementById("allowDirectMessages").checked=prefs.allowDirectMessages!==false;
 document.getElementById("profileDiscoverable").checked=prefs.profileDiscoverable!==false;
+document.getElementById("profileAvatar").value=prefs.profileAvatar||"🔴";
+document.getElementById("profileColor").value=prefs.profileColor||"#477cff";
+document.getElementById("profilePronouns").value=prefs.profilePronouns||"";
+document.getElementById("profileLocation").value=prefs.profileLocation||"";
+document.getElementById("profileInterests").value=prefs.profileInterests||"";
+document.getElementById("profileCover").value=prefs.profileCover||"ultra";
+renderRoomNotificationSettings();
 });
 document.getElementById("closeSettings").onclick=()=>settingsOverlay.style.display="none";
 document.getElementById("themeChoice").onchange=e=>applyTheme(e.target.value);
@@ -750,7 +840,7 @@ document.getElementById("musicVolume").oninput=e=>{audioPlayer.volume=Number(e.t
 document.getElementById("playMusic").onclick=()=>{if(!audioPlayer.src){updateMusicStatus("Ajoute d'abord un fichier audio personnel.");return;}audioPlayer.play().then(()=>updateMusicStatus("Lecture en cours.")).catch(()=>updateMusicStatus("Impossible de lancer ce fichier audio."));};
 document.getElementById("stopMusic").onclick=()=>{audioPlayer.pause();updateMusicStatus("Musique arrêtée.");};
 document.getElementById("wallpaperFile").addEventListener("change",e=>{const file=e.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{document.body.style.backgroundImage=`linear-gradient(#07132688,#07132699),url("${reader.result}")`;document.body.style.backgroundSize="cover";document.body.style.backgroundPosition="center";try{localStorage.setItem("pc_custom_wallpaper",reader.result);localStorage.setItem(prefKey,JSON.stringify({...prefs,wallpaper:"custom"}));}catch{toast("Image trop volumineuse pour être mémorisée. Elle reste visible jusqu'à fermeture.");}};reader.readAsDataURL(file);});
-document.getElementById("saveSettings").onclick=()=>{const p={...prefs,theme:document.getElementById("themeChoice").value,wallpaper:document.getElementById("wallpaperChoice").value,volume:Number(document.getElementById("musicVolume").value)/100,autoplay:document.getElementById("musicAutoplay").checked,notificationMode:document.getElementById("notificationMode").value,profileStatus:document.getElementById("profileStatus").value,profileBio:document.getElementById("profileBio").value.trim(),showTeamBadge:document.getElementById("showTeamBadge").checked,fontScale:Number(document.getElementById("fontScale").value),densityChoice:document.getElementById("densityChoice").value,reduceMotion:document.getElementById("reduceMotion").checked,highContrast:document.getElementById("highContrast").checked,showOnlineStatus:document.getElementById("showOnlineStatus").checked,allowDirectMessages:document.getElementById("allowDirectMessages").checked,profileDiscoverable:document.getElementById("profileDiscoverable").checked};localStorage.setItem(prefKey,JSON.stringify(p));prefs=p;applyTheme(p.theme);applyPersonalDisplay(p);if(p.wallpaper!=="custom")applyWallpaper(p.wallpaper);audioPlayer.volume=p.volume;settingsOverlay.style.display="none";toast("Tes préférences personnelles sont enregistrées !");};
+document.getElementById("saveSettings").onclick=()=>{const p={...prefs,theme:document.getElementById("themeChoice").value,wallpaper:document.getElementById("wallpaperChoice").value,volume:Number(document.getElementById("musicVolume").value)/100,autoplay:document.getElementById("musicAutoplay").checked,notificationMode:document.getElementById("notificationMode").value,profileStatus:document.getElementById("profileStatus").value,profileBio:document.getElementById("profileBio").value.trim(),showTeamBadge:document.getElementById("showTeamBadge").checked,fontScale:Number(document.getElementById("fontScale").value),densityChoice:document.getElementById("densityChoice").value,reduceMotion:document.getElementById("reduceMotion").checked,highContrast:document.getElementById("highContrast").checked,showOnlineStatus:document.getElementById("showOnlineStatus").checked,allowDirectMessages:document.getElementById("allowDirectMessages").checked,profileDiscoverable:document.getElementById("profileDiscoverable").checked,profileAvatar:document.getElementById("profileAvatar").value,profileColor:document.getElementById("profileColor").value,profilePronouns:document.getElementById("profilePronouns").value.trim(),profileLocation:document.getElementById("profileLocation").value.trim(),profileInterests:document.getElementById("profileInterests").value.trim(),profileCover:document.getElementById("profileCover").value,roomNotificationModes:Object.fromEntries([...document.querySelectorAll("[data-room-notification]")].map(x=>[x.dataset.roomNotification,x.value]))};localStorage.setItem(prefKey,JSON.stringify(p));prefs=p;const avatarNode=document.querySelector(".profile .avatar");if(avatarNode){avatarNode.textContent=p.profileAvatar||"🔴";avatarNode.style.background=p.profileColor||"";}applyTheme(p.theme);applyPersonalDisplay(p);if(p.wallpaper!=="custom")applyWallpaper(p.wallpaper);audioPlayer.volume=p.volume;settingsOverlay.style.display="none";toast("Tes préférences personnelles sont enregistrées !");};
 document.getElementById("resetSettings").onclick=()=>{localStorage.removeItem(prefKey);localStorage.removeItem("pc_custom_wallpaper");prefs={};applyTheme("ultra");applyWallpaper("stadium");applyPersonalDisplay({});audioPlayer.pause();document.getElementById("themeChoice").value="ultra";document.getElementById("wallpaperChoice").value="stadium";document.getElementById("musicAutoplay").checked=false;document.getElementById("musicVolume").value=35;document.getElementById("volumeValue").textContent="35%";document.getElementById("profileStatus").value="online";document.getElementById("profileBio").value="";document.getElementById("showTeamBadge").checked=true;document.getElementById("fontScale").value="1";document.getElementById("densityChoice").value="comfortable";document.getElementById("reduceMotion").checked=false;document.getElementById("highContrast").checked=false;document.getElementById("showOnlineStatus").checked=true;document.getElementById("allowDirectMessages").checked=true;document.getElementById("profileDiscoverable").checked=true;toast("Paramètres par défaut restaurés.");};
 // Appliquer les préférences conservées à la prochaine visite.
 applyTheme(prefs.theme||"ultra");
