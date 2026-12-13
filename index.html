@@ -150,7 +150,7 @@ body[data-theme="stadium"] .welcome{background-blend-mode:screen}
 [data-delete-message]:hover{background:#3b1b2b;color:#fff}
 
 /* Visuel Paris intégré dans la bannière d’accueil ; le contenu et les boutons restent interactifs. */
-.welcome{background-image:linear-gradient(90deg,rgba(8,18,38,.96) 0%,rgba(8,18,38,.82) 48%,rgba(8,18,38,.18) 100%),url("paris-connect-hero.jpg");background-position:center;background-size:cover;background-repeat:no-repeat;min-height:300px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+.welcome{background-image:radial-gradient(ellipse at 82% 18%,rgba(237,51,77,.34),transparent 42%),radial-gradient(ellipse at 90% 92%,rgba(71,124,255,.32),transparent 45%),linear-gradient(118deg,#071326 0%,#102b50 52%,#32162f 100%);background-position:center;background-size:cover;background-repeat:no-repeat;min-height:300px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;isolation:isolate;overflow:hidden}
 .welcome h1,.welcome p,.welcome .eyebrow,.welcome button{position:relative;z-index:1}
 @media(max-width:680px){.welcome{background-position:center;min-height:280px}}
 
@@ -354,6 +354,113 @@ button, a, .tile, .card, .icon-btn, .small-btn { -webkit-tap-highlight-color:tra
     animation-iteration-count:1!important;
     transition-duration:.01ms!important;
   }
+}
+
+/* Finition visuelle premium — contraste, profondeur et fluidité */
+:root {
+  color-scheme:dark;
+  --bg:#080f1d;
+  --panel:#101d32;
+  --panel2:#172844;
+  --line:rgba(155,184,225,.19);
+  --text:#f7f9ff;
+  --muted:#a9b8cf;
+  --red:#ff3658;
+  --blue:#4b8cff;
+  --green:#42d6a0;
+}
+body {
+  background:
+    radial-gradient(ellipse at 12% -10%,rgba(44,91,163,.22),transparent 42%),
+    radial-gradient(ellipse at 100% 35%,rgba(150,25,66,.12),transparent 36%),
+    var(--bg);
+  color:var(--text);
+}
+.sidebar,.topbar {
+  background:rgba(10,20,37,.94);
+  -webkit-backdrop-filter:blur(16px) saturate(135%);
+  backdrop-filter:blur(16px) saturate(135%);
+}
+.sidebar { border-color:var(--line); }
+.topbar { border-color:var(--line); }
+.brand .logo {
+  background:linear-gradient(145deg,#ff526b 0%,#c71949 48%,#315fce 100%);
+  box-shadow:0 5px 18px rgba(237,51,77,.26),inset 0 1px 0 rgba(255,255,255,.35);
+}
+.channel { transition:background-color .18s ease,color .18s ease; }
+.channel:hover { background:rgba(90,130,190,.14); }
+.channel.active {
+  background:linear-gradient(100deg,rgba(237,51,77,.2),rgba(71,124,255,.17));
+  box-shadow:inset 3px 0 var(--red);
+}
+.welcome {
+  position:relative;
+  border:1px solid rgba(151,187,255,.25);
+  border-radius:20px;
+  box-shadow:0 18px 48px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.10);
+}
+.welcome::before {
+  content:"";
+  position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:linear-gradient(115deg,rgba(255,255,255,.07),transparent 34%,rgba(255,255,255,.025) 72%,transparent);
+}
+.welcome::after {
+  text-shadow:0 8px 35px rgba(255,255,255,.14);
+}
+.tile,.event,.site-card,.voice-card,.psg-news-card,.photo-card,.setting-card {
+  border-color:var(--line);
+  box-shadow:0 8px 24px rgba(0,0,0,.20),inset 0 1px 0 rgba(255,255,255,.035);
+}
+.tile,.event,.site-card,.psg-news-card {
+  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+@media (hover:hover) and (pointer:fine) {
+  .tile:hover,.event:hover,.site-card:hover,.psg-news-card:hover {
+    transform:translateY(-3px);
+    border-color:rgba(95,151,255,.48);
+    box-shadow:0 14px 34px rgba(0,0,0,.28),0 0 22px rgba(59,115,221,.10);
+  }
+}
+.primary {
+  background:linear-gradient(110deg,#f13a58,#c51e4a 52%,#315fc7);
+  box-shadow:0 7px 20px rgba(216,39,79,.24),inset 0 1px 0 rgba(255,255,255,.22);
+}
+.primary:hover { filter:brightness(1.08); }
+.modal,.settings-panel,#updatesOverlay .updates-panel {
+  background:linear-gradient(145deg,rgba(17,34,59,.98),rgba(13,23,42,.98) 60%,rgba(47,20,43,.98));
+  border-color:rgba(153,187,239,.28);
+  box-shadow:0 24px 80px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.06);
+}
+/* Bannière sans dépendance à une image externe absente du dépôt */
+.welcome {background-image:radial-gradient(ellipse at 78% 12%,rgba(239,47,83,.36),transparent 42%),radial-gradient(ellipse at 92% 90%,rgba(63,123,255,.34),transparent 46%),linear-gradient(118deg,#071326 0%,#102b50 52%,#32162f 100%)!important;}
+/* Les pulsations basées sur filter sont coûteuses : on garde l'éclat sans recalcul permanent */
+body[data-theme="ultra"] .welcome,body[data-theme="ultra"] .paris-banner,
+body[data-theme="neon"] .welcome,body[data-theme="neon"] .paris-banner,
+body[data-theme="ultra"] .brand .logo { animation:none!important; }
+@media (max-width:680px) {
+  html,body {width:100%;min-width:0;overflow-x:hidden;}
+  .app {display:block;width:100%;min-height:100svh;min-height:100dvh;}
+  main {width:100%;height:auto;min-height:100svh;min-height:100dvh;overflow:visible;}
+  .content {width:100%;min-width:0;padding:14px 12px calc(24px + env(safe-area-inset-bottom));}
+  .topbar {position:sticky;top:0;z-index:5;min-height:58px;height:auto;padding:8px 12px;}
+  .welcome {min-height:250px;padding:20px 16px;border-radius:16px;background-position:center;}
+  .welcome h1 {font-size:clamp(24px,7vw,34px);line-height:1.12;}
+  .tiles {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+  .tile {min-width:0;padding:13px;}
+  .chat-layout {min-height:55svh;min-height:55dvh;}
+  .messages {overscroll-behavior:contain;}
+  .composer {padding-bottom:max(9px,env(safe-area-inset-bottom));}
+  .psg-news-grid {grid-template-columns:1fr;}
+  .photo-grid {grid-template-columns:repeat(2,minmax(0,1fr));}
+  .settings-grid {grid-template-columns:1fr;}
+}
+@media (max-width:390px) {
+  .content {padding-left:10px;padding-right:10px;}
+  .tiles,.photo-grid {grid-template-columns:1fr;}
+  .welcome {min-height:225px;padding:17px 14px;}
+}
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after {scroll-behavior:auto!important;animation:none!important;transition:none!important;}
 }
 </style>
 </head>
