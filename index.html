@@ -462,6 +462,20 @@ body[data-theme="ultra"] .brand .logo { animation:none!important; }
 @media (prefers-reduced-motion:reduce) {
   *,*::before,*::after {scroll-behavior:auto!important;animation:none!important;transition:none!important;}
 }
+
+/* Correctif mobile : paramètres au premier plan, panneau utilisable au toucher */
+#settingsOverlay{z-index:2147483000;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+#settingsOverlay .settings-panel{position:relative;z-index:1;box-sizing:border-box}
+#settingsOverlay button,#settingsOverlay select,#settingsOverlay input,#settingsOverlay textarea{touch-action:manipulation}
+@media(max-width:680px){
+ #settingsOverlay{position:fixed;inset:0;width:100%;height:100%;height:100dvh;box-sizing:border-box;padding: max(10px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom));overflow-y:auto;display:none}
+ #settingsOverlay .settings-panel{width:100%;max-width:none;min-height:calc(100% - 4px);margin:0 auto;padding:20px 14px 28px;border-radius:16px;overflow:visible}
+ #settingsOverlay .settings-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+ #settingsOverlay .setting-card{min-width:0;width:100%;box-sizing:border-box}
+ #settingsOverlay .setting-card input,#settingsOverlay .setting-card select,#settingsOverlay .setting-card textarea{font-size:16px;min-height:42px}
+ #settingsOverlay .close{position:sticky;top:0;float:right;z-index:3;min-width:42px;min-height:42px}
+ #openSettings{display:inline-flex!important;align-items:center;justify-content:center;min-height:40px;padding:8px 10px}
+}
 </style>
 </head>
 <body>
@@ -1016,7 +1030,7 @@ function applyWallpaper(name){
 function refreshTrackList(){const select=document.getElementById("trackChoice");select.innerHTML="";if(!audioFiles.length){select.add(new Option("Aucun fichier ajouté",""));return;}audioFiles.forEach((f,i)=>select.add(new Option(f.name,String(i))));}
 function updateMusicStatus(text){document.getElementById("musicStatus").textContent=text;}
 function loadTrack(index,autoPlay=false){if(!audioFiles[index])return; if(selectedAudioUrl)URL.revokeObjectURL(selectedAudioUrl);selectedAudioUrl=URL.createObjectURL(audioFiles[index]);audioPlayer.src=selectedAudioUrl;audioPlayer.volume=(Number(document.getElementById("musicVolume").value)||35)/100;document.getElementById("trackChoice").value=String(index);localStorage.setItem(prefKey,JSON.stringify({...prefs,trackName:audioFiles[index].name,volume:audioPlayer.volume,autoplay:document.getElementById("musicAutoplay").checked,notificationMode:document.getElementById("notificationMode").value}));updateMusicStatus("Sélection : "+audioFiles[index].name);if(autoPlay)audioPlayer.play().then(()=>updateMusicStatus("Lecture : "+audioFiles[index].name)).catch(()=>updateMusicStatus("Lecture bloquée par le navigateur : appuie sur Lancer ma musique."));}
-const openProfileSettings=()=>{settingsOverlay.style.display="block";document.getElementById("themeChoice").value=document.body.dataset.theme||"ultra";document.getElementById("wallpaperChoice").value=prefs.wallpaper||"stadium";document.getElementById("musicVolume").value=prefs.volume!==undefined?Math.round(prefs.volume*100):35;document.getElementById("volumeValue").textContent=document.getElementById("musicVolume").value+"%";document.getElementById("musicAutoplay").checked=!!prefs.autoplay;document.getElementById("notificationMode").value=prefs.notificationMode||"all";
+const openProfileSettings=()=>{const overlay=document.getElementById("settingsOverlay");if(!overlay)return;overlay.style.display="block";overlay.setAttribute("aria-hidden","false");document.body.classList.add("settings-open");document.getElementById("themeChoice").value=document.body.dataset.theme||"ultra";document.getElementById("wallpaperChoice").value=prefs.wallpaper||"stadium";document.getElementById("musicVolume").value=prefs.volume!==undefined?Math.round(prefs.volume*100):35;document.getElementById("volumeValue").textContent=document.getElementById("musicVolume").value+"%";document.getElementById("musicAutoplay").checked=!!prefs.autoplay;document.getElementById("notificationMode").value=prefs.notificationMode||"all";
 document.getElementById("profileStatus").value=prefs.profileStatus||"online";
 document.getElementById("profileBio").value=prefs.profileBio||"";
 document.getElementById("showTeamBadge").checked=prefs.showTeamBadge!==false;
@@ -1037,7 +1051,9 @@ renderRoomNotificationSettings();
 };
 document.getElementById("openSettings").addEventListener("click",openProfileSettings);
 document.getElementById("openProfileSettings")?.addEventListener("click",openProfileSettings);
-document.getElementById("closeSettings").onclick=()=>settingsOverlay.style.display="none";
+const closeProfileSettings=()=>{const overlay=document.getElementById("settingsOverlay");if(overlay){overlay.style.display="none";overlay.setAttribute("aria-hidden","true");}document.body.classList.remove("settings-open");};
+document.getElementById("closeSettings").addEventListener("click",closeProfileSettings);
+document.getElementById("settingsOverlay").addEventListener("click",e=>{if(e.target.id==="settingsOverlay")closeProfileSettings();});
 document.getElementById("themeChoice").onchange=e=>applyTheme(e.target.value);
 document.getElementById("wallpaperChoice").onchange=e=>{applyWallpaper(e.target.value);prefs.wallpaper=e.target.value;};
 const MEDIA_DB="parisConnectMedia", MEDIA_STORE="tracks";
