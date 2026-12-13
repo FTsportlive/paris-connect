@@ -1120,5 +1120,45 @@ audioPlayer.volume=prefs.volume!==undefined?prefs.volume:.35;
 restoreTracks();
 
 render();
+
+/* Support local simplifié : données conservées dans le navigateur courant. */
+(()=>{
+ const KEY="pc_support_items";
+ const read=()=>{try{return JSON.parse(localStorage.getItem(KEY)||"[]")}catch{return []}};
+ const write=x=>localStorage.setItem(KEY,JSON.stringify(x));
+ const safe=x=>escapeHTML(String(x||""));
+ const oldRender=render;
+ render=function(){
+  oldRender();
+  const cfg={
+   equipecontact:["🛡️ Contacter ADMIN_PSG","Ouvre un ticket personnel pour échanger avec l’administrateur.","contact","Sujet du ticket","Ton message","Envoyer mon ticket"],
+   equipeidees:["💡 Suggestions et idées","Partage une proposition pour améliorer PARIS CONNECT.","suggestion","Titre de ta suggestion","Décris ton idée et son intérêt…","Envoyer ma suggestion"],
+   equipeprobleme:["🚩 Signaler un problème","Décris le souci rencontré. N’ajoute aucune information sensible.","report","Résumé du problème","Explique ce qui s’est passé…","Envoyer le signalement"]
+  }[active];
+  if(!cfg)return;
+  const mine=read().filter(x=>x.pseudo===currentPseudo()&&x.kind==="contact");
+  const category=active==="equipecontact"?"":'<label>Catégorie</label><select name="category"><option>Bug technique</option><option>Amélioration</option><option>Design</option><option>Communauté</option><option>Autre</option></select>';
+  const content=document.getElementById("content");
+  content.innerHTML='<div class="chat-intro"><h2>'+cfg[0]+'</h2><div class="muted">'+cfg[1]+'</div></div><form id="pcSupportForm" class="admin-card">'+category+'<label>'+cfg[3]+'</label><input name="subject" required maxlength="100" placeholder="'+cfg[3]+'"><label>'+cfg[4]+'</label><textarea name="message" required maxlength="2000" rows="6" placeholder="'+cfg[4]+'"></textarea><button class="primary" type="submit" style="margin-top:12px">'+cfg[5]+'</button></form>';
+  if(active==="equipecontact")content.innerHTML+='<div class="section-head"><h2>🎫 Mes tickets</h2></div>'+(mine.length?mine.map(t=>'<div class="admin-card"><strong>'+safe(t.subject)+'</strong><p class="muted">'+safe(t.timestamp)+' · '+safe(t.status)+'</p><p>'+safe(t.message)+'</p>'+(t.reply?'<div class="event"><b>Réponse ADMIN_PSG</b><p>'+safe(t.reply)+'</p></div>':'<p class="muted">En attente de réponse.</p>')+'</div>').join(""):'<p class="muted">Aucun ticket pour le moment.</p>');
+  document.getElementById("pcSupportForm").onsubmit=e=>{
+   e.preventDefault();const d=new FormData(e.currentTarget),all=read();
+   all.unshift({id:"PC-"+Date.now(),kind:cfg[2],pseudo:currentPseudo(),subject:d.get("subject"),category:d.get("category")||"",message:d.get("message"),timestamp:new Date().toLocaleString("fr-FR"),status:"En attente",reply:""});
+   write(all);toast("Demande enregistrée sur cet appareil.");render();
+  };
+ };
+ const oldAdminTab=adminTab;
+ adminTab=function(tab){
+  if(tab!=="support"){oldAdminTab(tab);return;}
+  document.querySelectorAll(".admin-tab").forEach(b=>b.classList.toggle("active",b.dataset.adminTab==="support"));
+  const items=read();
+  adminContent.innerHTML='<div class="admin-card"><h3>📨 Demandes des membres</h3><p class="muted">Signalements, suggestions et tickets conservés sur cet appareil.</p>'+(items.length?items.map(x=>'<article class="event"><strong>'+safe(x.kind==="contact"?"🎫 Ticket":x.kind==="suggestion"?"💡 Suggestion":"🚩 Signalement")+' · '+safe(x.subject)+'</strong><p>'+safe(x.pseudo)+' · '+safe(x.category)+' · '+safe(x.timestamp)+'</p><p>'+safe(x.message)+'</p><label>Réponse ADMIN_PSG</label><textarea rows="3" data-pc-reply="'+safe(x.id)+'">'+safe(x.reply)+'</textarea><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="small-btn" data-pc-save="'+safe(x.id)+'">Enregistrer la réponse</button><button class="small-btn" data-pc-done="'+safe(x.id)+'">Marquer traité</button></div><p class="muted">'+safe(x.status)+'</p></article>').join(""):'<p class="admin-empty">Aucune demande reçue.</p>')+'</div>';
+  adminContent.querySelectorAll("[data-pc-save]").forEach(b=>b.onclick=()=>{const a=read(),x=a.find(v=>v.id===b.dataset.pcSave);if(x){x.reply=adminContent.querySelector('[data-pc-reply="'+x.id+'"]').value;x.status="Répondu";write(a);adminTab("support");}});
+  adminContent.querySelectorAll("[data-pc-done]").forEach(b=>b.onclick=()=>{const a=read(),x=a.find(v=>v.id===b.dataset.pcDone);if(x){x.status="Traité";write(a);adminTab("support");}});
+ };
+ const tabs=document.querySelector(".admin-tabs");
+ if(tabs&&!tabs.querySelector('[data-admin-tab="support"]')){const b=document.createElement("button");b.className="admin-tab";b.dataset.adminTab="support";b.textContent="📨 Demandes membres";b.onclick=()=>adminTab("support");tabs.appendChild(b);}
+})();
+
 </script>
 </body></html>
