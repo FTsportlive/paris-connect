@@ -257,7 +257,11 @@ body[data-theme="ultra"] .channel.active{background:linear-gradient(90deg,#8e153
   <div class="setting-card"><label for="notificationMode">🔔 Notifications des salons</label><select id="notificationMode"><option value="all">Toutes les notifications</option><option value="mentions">Mentions uniquement</option><option value="off">Désactivées</option></select><p class="setting-note">Une pastille rouge apparaît uniquement lorsqu’un nouveau message non lu est détecté. Le choix est mémorisé sur cet appareil.</p></div>
   <div class="setting-card"><label for="themeChoice">Thème du site</label><select id="themeChoice"><option value="paris">🇫🇷 Parisien — thème officiel (par défaut)</option><option value="ultra">🔥 Ultra Parisien — ambiance tribune</option></select><div class="theme-preview"></div><p class="setting-note">Le thème Ultra ajoute des contrastes, des lueurs rouge/bleu et des animations.</p></div>
   <div class="setting-card"><label for="wallpaperChoice">Motif de fond</label><select id="wallpaperChoice"><option value="stadium">🏟️ Tribune rouge & bleu</option><option value="flag">🇫🇷 Bleu, blanc, rouge</option><option value="night">🌃 Paris de nuit</option><option value="smoke">💨 Fumée de tribune stylisée</option></select><label for="wallpaperFile">Ou ajouter ta propre photo de tifo</label><input id="wallpaperFile" type="file" accept="image/*"><p class="setting-note">Utilise une photo que tu as le droit de publier. Les tifos de clubs et photographes peuvent être protégés.</p></div>
-  <div class="setting-card"><label for="musicFiles">🎵 Tes chants et musiques</label><input id="musicFiles" type="file" accept="audio/*" multiple><p class="setting-note">Ajoute les fichiers audio que tu possèdes ou que tu as le droit d'utiliser. Aucun enregistrement de chant protégé n'est fourni avec le site.</p><label for="trackChoice">Musique sélectionnée</label><select id="trackChoice"><option value="">Aucun fichier ajouté</option></select><div id="musicStatus">Aucune musique chargée.</div></div>
+  <div class="setting-card"><label for="musicFiles">🎵 Tes chants et musiques</label><input id="musicFiles" type="file" accept="audio/*" multiple><p class="setting-note">Ajoute les fichiers audio que tu possèdes ou que tu as le droit d'utiliser. Aucun enregistrement de chant protégé n'est fourni avec le site.</p><label for="trackChoice">Musique sélectionnée</label><select id="trackChoice"><option value="">Aucun fichier ajouté</option></select><div id="musicStatus">Aucune musique chargée.</div>
+  <div class="setting-note"><strong>🔴🔵 Playlist PARIS CONNECT</strong><br>
+   <button type="button" class="secondary" id="loadPsgPlaylist">Charger les 4 chants PSG intégrés</button>
+   <p>Les morceaux sont inclus dans le dossier du site. Ils seront disponibles après publication des fichiers sur GitHub.</p>
+  </div></div>
   <div class="setting-card"><label for="musicVolume">🔊 Volume</label><input id="musicVolume" type="range" min="0" max="100" value="35"><output id="volumeValue">35%</output><label><input id="musicAutoplay" type="checkbox"> Reprendre automatiquement ma dernière musique</label><p class="setting-note">Les navigateurs peuvent bloquer le démarrage automatique du son. Si cela arrive, appuie une fois sur « Lancer ma musique ».</p><button class="primary" id="playMusic" type="button">▶ Lancer ma musique</button><button class="secondary" id="stopMusic" type="button">■ Arrêter</button></div>
  </div>
  <div class="settings-actions"><button class="secondary" id="resetSettings">Réinitialiser</button><button class="primary" id="saveSettings">Enregistrer mes choix</button></div>
@@ -533,6 +537,31 @@ async function saveTracks(files){const db=await openMediaDB();await new Promise(
 async function restoreTracks(){try{const db=await openMediaDB();const rows=await new Promise((resolve,reject)=>{const req=db.transaction(MEDIA_STORE).objectStore(MEDIA_STORE).getAll();req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});db.close();audioFiles=rows.sort((a,b)=>Number(a.id)-Number(b.id)).map(x=>new File([x.blob],x.name,{type:x.type}));refreshTrackList();const saved=JSON.parse(localStorage.getItem(prefKey)||"{}");if(audioFiles.length){const index=Math.max(0,audioFiles.findIndex(f=>f.name===saved.trackName));loadTrack(index,false);if(saved.autoplay){audioPlayer.play().then(()=>updateMusicStatus("Reprise de ta musique : "+audioFiles[index].name)).catch(()=>updateMusicStatus("Ta musique est prête. Appuie sur Lancer ma musique si le navigateur bloque la reprise automatique."));}}}catch(err){updateMusicStatus("Le stockage audio persistant n'est pas disponible dans ce navigateur.");}}
 document.getElementById("musicFiles").addEventListener("change",async e=>{audioFiles=Array.from(e.target.files||[]);refreshTrackList();if(audioFiles.length){try{await saveTracks(audioFiles);document.getElementById("trackChoice").value="0";loadTrack(0,false);updateMusicStatus(audioFiles.length+" fichier(s) audio enregistré(s) sur cet appareil.");}catch(err){updateMusicStatus("Impossible de mémoriser les fichiers audio sur cet appareil.");}}});
 document.getElementById("trackChoice").onchange=e=>{if(e.target.value!=="")loadTrack(Number(e.target.value),false);};
+const bundledPsgTracks = [
+ ["PSG en finale – Ligue des Champions","music/psg-en-finale.mp3"],
+ ["Tous ensemble on chantera","music/tous-ensemble-on-chantera.mp3"],
+ ["Freestyle PSG – Niska et invités","music/freestyle-psg.mp3"],
+ ["Tous ensemble on chantera – Cérémonie 2024","music/chants-psg-ceremonie-2024.mp3"]
+];
+document.getElementById("loadPsgPlaylist").addEventListener("click", async () => {
+ audioFiles = [];
+ for (const [name,url] of bundledPsgTracks) {
+  try {
+   const response = await fetch(url);
+   if (!response.ok) throw new Error("Fichier indisponible");
+   const blob = await response.blob();
+   audioFiles.push(new File([blob], name + ".mp3", {type:"audio/mpeg"}));
+  } catch (e) {
+   updateMusicStatus("Impossible de charger "+name+". Vérifie que le dossier music est bien publié sur GitHub.");
+   return;
+  }
+ }
+ refreshTrackList();
+ await saveTracks(audioFiles);
+ loadTrack(0,false);
+ updateMusicStatus("Playlist PSG chargée : 4 morceaux prêts à écouter.");
+});
+
 document.getElementById("musicVolume").oninput=e=>{audioPlayer.volume=Number(e.target.value)/100;document.getElementById("volumeValue").textContent=e.target.value+"%";};
 document.getElementById("playMusic").onclick=()=>{if(!audioPlayer.src){updateMusicStatus("Ajoute d'abord un fichier audio personnel.");return;}audioPlayer.play().then(()=>updateMusicStatus("Lecture en cours.")).catch(()=>updateMusicStatus("Impossible de lancer ce fichier audio."));};
 document.getElementById("stopMusic").onclick=()=>{audioPlayer.pause();updateMusicStatus("Musique arrêtée.");};
