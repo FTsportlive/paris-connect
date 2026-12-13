@@ -500,22 +500,32 @@ body[data-theme="ultra"] .brand .logo { animation:none!important; }
     <div class="group-title">ACCUEIL</div>
     <button class="channel active" data-room="accueil"><span class="ico">🏙️</span> Accueil</button>
     <button class="channel" data-room="general"><span class="ico">💬</span> général</button>
-    <div class="group-title">COMMUNAUTÉ</div>
+    <button class="channel" data-room="annonces"><span class="ico">📢</span> salon-annonces</button>
+    <div class="group-title">LA VIE PARISIENNE</div>
     <button class="channel" data-room="psg"><span class="ico">🔴</span> actu-psg</button>
-    <button class="channel" data-room="psgsocial"><span class="ico">📺</span> psg-sur-youtube-tiktok-twitch</button>
     <button class="channel" data-room="paris"><span class="ico">🗼</span> vie-parisienne</button>
     <button class="channel" data-room="sorties"><span class="ico">🍻</span> sorties-et-rencontres</button>
     <button class="channel" data-room="bonsplans"><span class="ico">💡</span> bons-plans</button>
     <button class="channel" data-room="entraide"><span class="ico">🤝</span> entraide-paris</button>
-    <button class="channel" data-room="photos"><span class="ico">📸</span> salon-photo</button>
+    <button class="channel" data-room="commerce"><span class="ico">🛍️</span> commerce-et-cultures</button>
+    <button class="channel" data-room="culture"><span class="ico">🎭</span> culture-et-événements</button>
+    <button class="channel" data-room="meteo"><span class="ico">🌦️</span> météo-et-vie-quotidienne</button>
+    <button class="channel" data-room="transports"><span class="ico">🚆</span> transports-et-déplacements</button>
     <div class="group-title">LE COIN DU WEB</div>
     <button class="channel" data-room="sites"><span class="ico">🌐</span> nouveaux-sites</button>
     <button class="channel" data-room="tech"><span class="ico">🧑‍💻</span> tech-et-gaming</button>
+    <button class="channel" data-room="photos"><span class="ico">📸</span> salon-photo</button>
+    <button class="channel" data-room="psgsocial"><span class="ico">📺</span> Réseaux</button>
+    <button class="channel" data-room="medias"><span class="ico">🎬</span> médias-et-vidéos</button>
     <button class="channel" data-room="creations"><span class="ico">🎨</span> vos-creations</button>
     <div class="group-title">SALONS VOCAUX · EN DIRECT</div>
-    <button class="channel" data-room="vocalgeneral"><span class="ico">🔊</span> Place de la République</button>
-    <button class="channel" data-room="vocalpsg"><span class="ico">🎙️</span> Le virage Auteuil</button>
-    <button class="channel" data-room="vocalchill"><span class="ico">☕</span> Café du coin</button>
+    <button class="channel" data-room="vocalgeneral"><span class="ico">🍻</span> L'apéro parisien</button>
+    <button class="channel" data-room="vocalpsg"><span class="ico">🌙</span> Discussions nocturnes</button>
+    <button class="channel" data-room="vocalchill"><span class="ico">🎵</span> Musique entre Parisiens</button>
+    <div class="group-title">ESPACE ÉQUIPE</div>
+    <button class="channel" data-room="equipecontact"><span class="ico">🛡️</span> Contact la modération</button>
+    <button class="channel" data-room="equipeidees"><span class="ico">💡</span> Suggestions et idées</button>
+    <button class="channel" data-room="equipeprobleme"><span class="ico">🚩</span> Signaler un problème</button>
   </nav>
   <div class="sidebar-bottom"><div class="profile"><div class="avatar">P</div><div class="profile-summary"><b id="profilePseudo">Membre</b><small><span class="team-tag">🔴🔵 Team PSG</span> · <span class="online-dot"></span>En ligne · Démo locale</small></div><button class="profile-settings-gear" id="openProfileSettings" type="button" aria-label="Paramètres du profil" title="Paramètres du profil">⚙️</button></div><button class="admin-entry" id="openAdmin">🔒 Espace privé · Admin</button></div>
 </aside>
@@ -659,7 +669,7 @@ body[data-theme="ultra"] .brand .logo { animation:none!important; }
 <div class="toast" id="toast"></div>
 <script>
 const roomInfo={
- accueil:["🏙️ Accueil","Bienvenue chez toi"],general:["💬 général","Le grand salon où tout le monde se retrouve"],psg:["🔴 actu-psg","Toute l'actualité du Paris Saint-Germain"],psgsocial:["📺 PSG sur YouTube · TikTok · Twitch","Les vidéos, publications et directs des comptes officiels du PSG"],paris:["🗼 vie-parisienne","La vie dans nos quartiers"],sorties:["🍻 sorties-et-rencontres","On se retrouve dans Paris"],bonsplans:["💡 bons-plans","Les bonnes adresses et bons plans"],entraide:["🤝 entraide-paris","Un coup de main entre Parisiens"],photos:["📸 salon-photo","Partage tes photos avec la communauté"],sites:["🌐 nouveaux-sites","Les sites et projets web à découvrir"],tech:["🧑‍💻 tech-et-gaming","Tech, jeux vidéo et discussions numériques"],creations:["🎨 vos-creations","Montre ce que tu fabriques"],vocalgeneral:["🔊 Place de la République","Salon vocal · discussions libres"],vocalpsg:["🎙️ Le virage Auteuil","Salon vocal · supporters du PSG"],vocalchill:["☕ Café du coin","Salon vocal · détente et rencontres"]};
+ accueil:["🏙️ Accueil","Bienvenue chez toi"],general:["💬 général","Le grand salon où tout le monde se retrouve"],annonces:["📢 Salon annonces","Les informations et annonces importantes de PARIS CONNECT"],psg:["🔴 actu-psg","Toute l'actualité du Paris Saint-Germain"],psgsocial:["📺 Réseaux","Les réseaux sociaux, chaînes et contenus à partager"],paris:["🗼 vie-parisienne","La vie dans nos quartiers"],sorties:["🍻 sorties-et-rencontres","On se retrouve dans Paris"],bonsplans:["💡 bons-plans","Les bonnes adresses et bons plans"],entraide:["🤝 entraide-paris","Un coup de main entre Parisiens"],commerce:["🛍️ Commerce et cultures","Commerces, artisans, marchés, savoir-faire et cultures de Paris"],culture:["🎭 Culture et événements","Concerts, expositions, spectacles, festivals et événements parisiens"],meteo:["🌦️ Météo et vie quotidienne","Ce salon est pour vous montrer la météo sur paris"],transports:["🚆 Transports et déplacements","Les déplacements du Paris Saint-Germain pour ses rencontres : destination, trajet et moyen de transport pour rejoindre le stade où le club joue."],photos:["📸 Salon photo","Partage tes photos avec la communauté"],sites:["🌐 Nouveaux sites","Les sites et projets web à découvrir"],tech:["🧑‍💻 Tech et gaming","Tech, jeux vidéo et discussions numériques"],medias:["🎬 Médias et vidéos","Partage des vidéos, reportages, médias et contenus à regarder"],creations:["🎨 Vos créations","Montre ce que tu fabriques"],vocalgeneral:["🍻 L'apéro parisien","Salon vocal · discussions conviviales entre Parisiens"],vocalpsg:["🌙 Discussions nocturnes","Salon vocal · discussions en soirée et tard dans la nuit"],vocalchill:["🎵 Musique entre Parisiens","Salon vocal · musique et découvertes musicales"],equipecontact:["🛡️ Contact la modération","Échange avec l'équipe de modération. Pour un signalement urgent, utilise le salon dédié."],equipeidees:["💡 Suggestions et idées","Propose tes idées pour améliorer PARIS CONNECT."],equipeprobleme:["🚩 Signaler un problème","Décris le problème rencontré et les étapes pour le reproduire. Évite de publier des informations personnelles."]};
 const seed={
  sites:[
   ["ADMIN_PSG","✦","Bienvenue dans le coin du web ! Les liens de sites sont publiés uniquement par ADMIN_PSG.",""],
@@ -693,8 +703,8 @@ function updateUnreadBadges(){const unread=getUnread();document.querySelectorAll
 function clearUnread(room){const u=getUnread();delete u[room];setUnread(u)}
 
 const APP_VERSION="1.10.0";
-const ROOM_MENTION_ALL=["psg","psgsocial","sorties","general"];
-const ROOM_LABELS={accueil:"Accueil",general:"Général",psg:"Actu PSG",psgsocial:"PSG YouTube · TikTok · Twitch",paris:"Vie parisienne",sorties:"Sorties et rencontres",bonsplans:"Bons plans",entraide:"Entraide Paris",photos:"Salon photo",sites:"Nouveaux sites",tech:"Tech et gaming",creations:"Vos créations",vocalgeneral:"Place de la République",vocalpsg:"Le virage Auteuil",vocalchill:"Café du coin"};
+const ROOM_MENTION_ALL=["psg","psgsocial","sorties","general","annonces"];
+const ROOM_LABELS={accueil:"Accueil",general:"Général",annonces:"Salon annonces",psg:"Actu PSG",psgsocial:"Réseaux",paris:"Vie parisienne",sorties:"Sorties et rencontres",bonsplans:"Bons plans",entraide:"Entraide Paris",commerce:"Commerce et cultures",culture:"Culture et événements",meteo:"Météo et vie quotidienne",transports:"Transports et déplacements",photos:"Salon photo",sites:"Nouveaux sites",tech:"Tech et gaming",medias:"Médias et vidéos",creations:"Vos créations",vocalgeneral:"L'apéro parisien",vocalpsg:"Discussions nocturnes",vocalchill:"Musique entre Parisiens",equipecontact:"Contact la modération",equipeidees:"Suggestions et idées",equipeprobleme:"Signaler un problème"};
 function getRoomModes(){return prefs.roomNotificationModes||{}}
 function roomMode(room){return getRoomModes()[room]||"all"}
 function renderRoomNotificationSettings(){
@@ -830,6 +840,11 @@ function render(){
  </div>
  <article class="psg-news-card psg-news-wide"><div class="news-cat">Sources et vérification</div><h3>Consulter les informations à jour</h3><p>Cette liste rassemble les départs recensés pour la saison 2026-2027 ; les prêts, transferts définitifs et fins de contrat sont différenciés. Pour les annonces officielles, vérifie toujours les communiqués du club. Les calendriers peuvent être modifiés.</p><div class="psg-sources"><a class="psg-source-link" href="https://www.psg.fr/football-masculin/calendrier/season/2026-2027" target="_blank" rel="noopener">📅 Calendrier officiel du PSG ↗</a><a class="psg-source-link" href="https://www.psg.fr/communiques" target="_blank" rel="noopener">🔴 Communiqués officiels du PSG ↗</a><a class="psg-source-link" href="https://www.foot-direct.com/equipe/psg" target="_blank" rel="noopener">📊 Bilan des transferts · Foot Direct ↗</a></div></article>
  <p class="psg-news-updated" style="margin-top:14px">ℹ️ Les transferts listés sont un récapitulatif du mercato 2026, pas un flux automatique. Les rumeurs ne sont pas incluses parmi les départs confirmés.</p>`;return;}
+ if(active==="transports"){
+  c.innerHTML=`<div class="chat-layout"><div class="chat-intro"><h2>🚆 Les déplacements du Paris Saint-Germain</h2><div class="muted">À chaque rencontre disputée à l'extérieur, retrouve ici la ville et le stade, les informations de trajet et le moyen de transport conseillé pour rejoindre le lieu du match.</div></div><div class="voice-card"><div class="eyebrow">PROCHAIN DÉPLACEMENT · FICHE À ACTUALISER</div><h2>📍 Destination du prochain match à l'extérieur</h2><p class="muted">Les informations du prochain déplacement seront publiées ici après confirmation du calendrier et du lieu du match.</p><div class="tile"><strong>🏟️ Rencontre et stade</strong><p>Adversaire, date, heure et adresse du stade à compléter à chaque déplacement.</p></div><div class="tile" style="margin-top:10px"><strong>🗺️ Itinéraire depuis Paris</strong><p>Gare ou point de départ, trajet conseillé, correspondances et durée estimée à compléter selon la destination.</p></div><div class="tile" style="margin-top:10px"><strong>🚄 Moyen de transport</strong><p>Train, métro, bus, voiture ou autre solution adaptée au lieu de la rencontre.</p></div><p class="setting-note">Consulte le <a href="https://www.psg.fr/football-masculin/calendrier/season/2026-2027" target="_blank" rel="noopener">calendrier officiel du PSG ↗</a> pour vérifier les dates et lieux. Les trajets seront indiqués une fois la destination confirmée.</p></div><div class="messages" id="messages">${[...(seedMessages[active]||[]),...(messages[active]||[])].map((m,i)=>messageHTML(m,"user",i,active)).join("")}</div><form class="composer" id="composer"><input id="messageInput" maxlength="700" autocomplete="off" placeholder="Partager une info sur un déplacement…" aria-label="Ton message"><button class="primary" type="submit">Envoyer</button></form></div>`;
+  document.getElementById("composer").onsubmit=e=>{e.preventDefault();const input=document.getElementById("messageInput"),value=input.value.trim();if(!value)return;const pseudo=currentPseudo(),now=new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});(messages[active]??=[]).push([pseudo,pseudo.charAt(0).toUpperCase(),value,now]);localStorage.setItem("pc_messages",JSON.stringify(messages));notifyRoomMessage(active,value,pseudo);render();};
+  return;
+ }
  if(active==="photos"){
   c.innerHTML=`<div class="chat-layout"><div class="chat-intro"><h2>📸 Le salon photo de la communauté</h2><div class="muted">Partage tes photos de Paris, de sorties, de supporters et de beaux moments. Publie uniquement des images que tu as le droit de partager et respecte la vie privée des personnes photographiées.</div></div><div class="photo-compose"><form id="photoForm"><label for="photoFile"><b>Choisir une photo</b></label><input id="photoFile" type="file" accept="image/*" required><input id="photoCaption" type="text" maxlength="180" placeholder="Ajoute une légende (facultatif)…" aria-label="Légende de la photo"><button class="primary" type="submit">＋ 📤 Publier la photo</button></form><p class="setting-note">Les photos sont conservées dans le navigateur, sur cet appareil. Pour les partager entre tous les membres, il faudra connecter PARIS CONNECT à un serveur et à un espace de stockage commun.</p></div><div class="section-head"><h2>🖼️ Galerie des membres</h2><span class="muted" id="photoCount">Chargement…</span></div><div class="photo-grid" id="photoGallery"><p class="muted">Chargement des photos…</p></div></div>`;
   loadPhotoGallery();
