@@ -315,6 +315,46 @@ body.pc-compact .setting-card,body.pc-compact .voice-card,body.pc-compact .tile{
     padding-bottom:max(24px, env(safe-area-inset-bottom));
   }
 }
+
+/* Qualité visuelle haute définition et animations fluides */
+html {
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  text-rendering:optimizeLegibility;
+  scroll-behavior:smooth;
+}
+body {
+  -webkit-tap-highlight-color:transparent;
+  text-size-adjust:100%;
+  -webkit-text-size-adjust:100%;
+}
+img, video, canvas { image-rendering:auto; backface-visibility:hidden; }
+button, a, .tile, .card, .icon-btn, .small-btn { -webkit-tap-highlight-color:transparent; }
+@media (max-width:680px) {
+  .aurora, .aurora-glow, .glow-orb { filter:blur(34px); }
+  .glass, .modal, .settings-panel, .updates-panel {
+    -webkit-backdrop-filter:blur(7px) saturate(1.25);
+    backdrop-filter:blur(7px) saturate(1.25);
+  }
+  .tile, .card, .welcome, .sidebar, .topbar {
+    transform:translateZ(0);
+    backface-visibility:hidden;
+  }
+  .content { overscroll-behavior-y:contain; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .tile, .card, button, .icon-btn, .small-btn {
+    transition:transform .18s ease, box-shadow .22s ease, border-color .22s ease, background-color .22s ease;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto; }
+  *, *::before, *::after {
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+  }
+}
 </style>
 </head>
 <body>
