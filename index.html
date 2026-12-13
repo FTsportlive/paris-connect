@@ -283,6 +283,16 @@ body.pc-compact .setting-card,body.pc-compact .voice-card,body.pc-compact .tile{
 .profile-summary{min-width:0;display:flex;flex-direction:column;gap:3px}
 .profile-summary small{line-height:1.35}
 
+
+/* Le journal est fermé au chargement et ne s'ouvre que depuis le bouton Nouveautés */
+#updatesOverlay{display:none;position:fixed;inset:0;z-index:10000;align-items:center;justify-content:center;padding:18px;background:rgba(3,8,20,.82);backdrop-filter:blur(8px);overflow-y:auto}
+#updatesOverlay[style*="display: grid"]{display:grid!important}
+#updatesOverlay .updates-panel{position:relative;width:min(760px,100%);max-height:min(88vh,850px);overflow-y:auto;margin:auto;padding:28px;border:1px solid rgba(255,255,255,.16);border-radius:20px;background:linear-gradient(135deg,#081a35 0%,#101b36 52%,#45132f 100%);color:#fff;box-shadow:0 24px 80px rgba(0,0,0,.5)}
+#updatesOverlay .updates-panel h2{margin:12px 0;font-size:clamp(22px,4vw,32px)}
+#updatesOverlay .updates-list{padding-left:22px;line-height:1.75}
+#updatesOverlay .updates-list li{margin:7px 0}
+@media(max-width:600px){#updatesOverlay{padding:10px}#updatesOverlay .updates-panel{padding:22px 16px;max-height:92dvh;border-radius:16px}}
+
 </style>
 </head>
 <body>
@@ -445,7 +455,7 @@ body.pc-compact .setting-card,body.pc-compact .voice-card,body.pc-compact .tile{
 <audio id="parisAudio" loop preload="none"></audio>
 
 
-<div id="updatesOverlay" class="updates-overlay" role="dialog" aria-modal="true" aria-labelledby="updatesTitle">
+<div id="updatesOverlay" class="updates-overlay" style="display:none" role="dialog" aria-modal="true" aria-labelledby="updatesTitle">
  <div class="updates-panel">
   <button type="button" class="close" id="closeUpdates" aria-label="Fermer">×</button>
   <div class="eyebrow">JOURNAL DES AMÉLIORATIONS</div>
