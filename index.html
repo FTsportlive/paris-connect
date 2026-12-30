@@ -527,12 +527,12 @@ body[data-theme="ultra"] .brand .logo { animation:none!important; }
     <button class="channel" data-room="equipeidees"><span class="ico">💡</span> Suggestions et idées</button>
     <button class="channel" data-room="equipeprobleme"><span class="ico">🚩</span> Signaler un problème</button>
   </nav>
-  <div class="sidebar-bottom"><div class="profile"><div class="avatar">P</div><div class="profile-summary"><b id="profilePseudo">Membre</b><small><span class="team-tag">🔴🔵 Team PSG</span> · <span class="online-dot"></span>En ligne · Démo locale</small></div><button class="profile-settings-gear" id="openProfileSettings" type="button" aria-label="Paramètres du profil" title="Paramètres du profil">⚙️</button></div><button class="admin-entry" id="openAdmin">🔒 Espace privé · Admin</button></div>
+  <div class="sidebar-bottom"><div class="profile"><div class="avatar">P</div><div class="profile-summary"><b id="profilePseudo">Membre</b><small><span class="team-tag">🔴🔵 Team PSG</span> · <span class="online-dot"></span>En ligne · Démo locale</small></div><button class="profile-settings-gear" id="openProfileSettings" type="button" onclick="document.getElementById('settingsOverlay').style.display='block';document.body.classList.add('settings-open')" aria-label="Paramètres du profil" title="Paramètres du profil">⚙️</button></div><button class="admin-entry" id="openAdmin">🔒 Espace privé · Admin</button></div>
 </aside>
 <main>
 <header class="topbar">
   <div style="display:flex;align-items:center;gap:12px"><button class="icon-btn mobile-menu" id="menuBtn">☰</button><div class="channel-heading" id="heading">🏙️ Accueil <span>Bienvenue chez toi</span></div></div>
-  <div class="top-actions"><button class="icon-btn" id="openUpdates" type="button">🔔 Nouveautés <span id="updatesDot" class="updates-dot" aria-label="Nouveautés non lues"></span></button><button class="icon-btn hide-mobile" id="inviteBtn">Inviter</button><button class="icon-btn" id="openSettings">⚙️ Paramètres</button><button class="icon-btn" id="helpBtn">ⓘ</button></div>
+  <div class="top-actions"><button class="icon-btn" id="openUpdates" type="button">🔔 Nouveautés <span id="updatesDot" class="updates-dot" aria-label="Nouveautés non lues"></span></button><button class="icon-btn hide-mobile" id="inviteBtn">Inviter</button><button class="icon-btn" id="openSettings" onclick="document.getElementById('settingsOverlay').style.display='block';document.body.classList.add('settings-open')">⚙️ Paramètres</button><button class="icon-btn" id="helpBtn">ⓘ</button></div>
 </header>
 <section class="content" id="content"></section>
 </main>
