@@ -675,7 +675,7 @@ const seed={
  sites:[
   ["ADMIN_PSG","✦","Bienvenue dans le coin du web ! Les liens de sites sont publiés uniquement par ADMIN_PSG.",""],
   ["ADMIN_PSG","FT","⭐ SITE MIS EN AVANT — FTLive\nhttps://ftsportlive.github.io/FTlive/\nLe lien principal à découvrir et à partager avec la communauté.",""],
-  ["ADMIN_PSG","FTV","🌐 NOUVEAU SITE À DÉCOUVRIR — FCTV33GO\nhttps://www.fctv33go.study/fr?_simv=1\nUn nouveau lien partagé avec la communauté dans #nouveaux-sites.",""]
+  ["Paris Connect","PC","🌐 NOUVEAU SITE À DÉCOUVRIR — FCTV33GO\nhttps://www.fctv33go.study/fr?_simv=1\nUn nouveau lien partagé avec la communauté dans #nouveaux-sites.",""]
  ]
 };
 let active="accueil";
@@ -690,6 +690,10 @@ if(!localStorage.getItem(CLEANUP_KEY)){
 }
 let seedMessages=JSON.parse(localStorage.getItem("pc_seed_messages")||"null");
 if(!seedMessages){seedMessages=seed;localStorage.setItem("pc_seed_messages",JSON.stringify(seedMessages));}
+// Met à jour le message FCTV33GO déjà enregistré sur les appareils des membres.
+seedMessages.sites=(seedMessages.sites||[]).map(m=>String(m[2]||"").includes("FCTV33GO")?["Paris Connect","PC",m[2],m[3]||""]:m);
+if(!(seedMessages.sites||[]).some(m=>String(m[2]||"").includes("FCTV33GO"))){seedMessages.sites.push(seed.sites[2]);}
+localStorage.setItem("pc_seed_messages",JSON.stringify(seedMessages));
 const vocalRules={
  vocalgeneral:"1. Respecte tous les participants : aucune insulte, menace, discrimination ou harcèlement.\n2. Laisse chacun parler et évite de couper la parole.\n3. Garde un volume raisonnable et utilise le bouton muet si tu as du bruit autour de toi.\n4. Pas de spam, de publicité répétée ni de propos illégaux.\n5. Demande l'accord des personnes avant tout enregistrement ou toute diffusion de leur voix.\n6. Respecte les consignes des modérateurs ; en cas de problème, signale-le calmement.\n7. Ne partage pas d'informations personnelles sur toi ou sur quelqu'un d'autre.",
  vocalpsg:"1. Les débats et avis sur le PSG sont les bienvenus, même en cas de désaccord.\n2. Pas d'insultes, de menaces, de discrimination ou de provocations ciblées.\n3. Laisse les autres supporters s'exprimer et évite de crier dans le micro.\n4. Pas de spam, de publicité répétée ni de divulgation d'informations personnelles.\n5. Demande l'accord avant d'enregistrer ou de diffuser la voix ou l'écran d'un membre.\n6. Respecte les modérateurs et leurs décisions.",
