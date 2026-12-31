@@ -1539,17 +1539,11 @@ window.showPSGEntranceScene();
 <script>
 window.showParisWelcomeScene=(pseudo)=>{
  const old=document.getElementById("parisWelcomeScene");if(old)old.remove();
- const el=document.createElement("div");el.id="parisWelcomeScene";el.setAttribute("role","button");el.setAttribute("tabindex","0");el.setAttribute("aria-label","Continuer vers Paris Connect");
+ const el=document.createElement("div");el.id="parisWelcomeScene";el.setAttribute("aria-live","polite");
  const card=document.createElement("div");card.className="pc-welcome-card";
- const icon=document.createElement("div");icon.className="pc-welcome-icon";icon.textContent="🔴🔵";
- const kicker=document.createElement("div");kicker.className="pc-welcome-kicker";kicker.textContent="PARIS CONNECT · ACCÈS CONFIRMÉ";
- const title=document.createElement("h2");title.textContent="TU ES CONNECTÉ EN TANT QUE";
- const name=document.createElement("div");name.className="pc-welcome-pseudo";name.textContent="@"+String(pseudo||"Parisien");
- const hint=document.createElement("p");hint.textContent="CLIQUE N’IMPORTE OÙ POUR ENTRER · OU ATTENDS 30 SECONDES";
- const stripe=document.createElement("div");stripe.className="pc-welcome-stripe";
- card.append(icon,kicker,title,name,hint,stripe);el.append(card);document.body.append(el);
- let closed=false;const close=()=>{if(closed)return;closed=true;el.classList.add("out");setTimeout(()=>el.remove(),900);};
- el.addEventListener("click",close,{once:true});el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();close();}});setTimeout(close,30000);
-};
+ const title=document.createElement("h2");title.textContent="TU ES CONNECTÉ EN TANT QUE @"+String(pseudo||"Parisien");
+ card.append(title);el.append(card);document.body.append(el);
+ setTimeout(()=>{el.classList.add("out");setTimeout(()=>el.remove(),900);},10000);
+}
 </script>
 </body></html>
