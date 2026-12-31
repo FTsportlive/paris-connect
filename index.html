@@ -944,7 +944,7 @@ html body .login-paris-bottom{right:clamp(28px,6vw,96px)!important;bottom:clamp(
 <main>
 <header class="topbar">
   <div style="display:flex;align-items:center;gap:12px"><button class="icon-btn mobile-menu" id="menuBtn">☰</button><div class="channel-heading" id="heading">🏙️ Accueil <span>Bienvenue chez toi</span></div></div>
-  <div class="top-actions"><button class="icon-btn" id="openUpdates" type="button">🔔 Nouveautés <span id="updatesDot" class="updates-dot" aria-label="Nouveautés non lues"></span></button><button class="icon-btn hide-mobile" id="inviteBtn">Inviter</button><button class="icon-btn" id="openSettings" type="button">⚙️ Paramètres</button><button class="icon-btn" id="helpBtn">ⓘ</button></div>
+  <div class="top-actions"><button class="icon-btn" id="openUpdates" type="button">🔔 Nouveautés <span id="updatesDot" class="updates-dot" aria-label="Nouveautés non lues"></span></button><button class="icon-btn hide-mobile" id="inviteBtn">Inviter</button><button class="icon-btn" id="openSettings" type="button" onclick="document.getElementById('settingsOverlay').style.display='block';document.getElementById('settingsOverlay').setAttribute('aria-hidden','false');document.body.classList.add('settings-open');">⚙️ Paramètres</button><button class="icon-btn" id="helpBtn">ⓘ</button></div>
 </header>
 <section class="content" id="content"></section>
 </main>
