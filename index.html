@@ -574,6 +574,10 @@ button:focus-visible,a:focus-visible,[role="button"]:focus-visible,.channel:focu
 @media(hover:none){button:hover,.tile:hover,.event:hover,.site-card:hover,.psg-news-card:hover,.voice-member:hover,.setting-card:hover{transform:none;filter:none;box-shadow:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 
+/* Verrouillage total pour les visiteurs en maintenance */
+#pcUpdateGate{display:none;align-items:center;justify-content:center}
+body.pc-update-locked #pcUpdateGate{display:flex!important;position:fixed!important;inset:0!important;z-index:2147483647!important;pointer-events:auto!important}
+body.pc-update-locked #pcUpdateGate .pc-update-card{pointer-events:auto!important}
 /* Avis de mise à jour Paris Connect — affiché avant l'écran de connexion */
 #pcUpdateGate{position:fixed;inset:0;z-index:2147483647;display:none;align-items:center;justify-content:center;padding:20px;overflow-y:auto;background:radial-gradient(ellipse at 12% 10%,#2457a8 0,transparent 38%),radial-gradient(ellipse at 88% 90%,#c51e3a 0,transparent 38%),linear-gradient(145deg,#07152d 0%,#101b35 52%,#260f20 100%);}
 #pcUpdateGate:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.16;background-image:linear-gradient(120deg,transparent 48%,#fff 49%,transparent 50%);background-size:34px 34px}
@@ -890,6 +894,7 @@ html body .login-paris-bottom{right:clamp(28px,6vw,96px)!important;bottom:clamp(
 </style>
 </head>
 <body>
+<div id="pcUpdateGate" role="status" aria-live="polite"><div class="pc-update-card"><div class="pc-update-brand">🗼 PARIS CONNECT · 75</div><div class="pc-update-icon" aria-hidden="true">🛠️</div><div class="pc-update-paris">LA COMMUNAUTÉ PARISIENNE</div><h2>Paris Connect est en mise à jour</h2><p>Veuillez patienter.<br/>Nous préparons une meilleure expérience parisienne et revenons très vite.</p><div class="pc-update-paris">MERCI POUR VOTRE PATIENCE</div></div></div>
 <div class="login-overlay" id="loginOverlay">
  <div class="login-paris-scene" aria-hidden="true"><div class="login-paris-wordmark">PARIS <span>75</span></div><div class="login-paris-caption">VILLE LUMIÈRE · ÎLE-DE-FRANCE</div><div class="login-paris-intro"><div class="login-paris-kicker">LE RENDEZ-VOUS DES PASSIONNÉS</div><div class="login-paris-headline">La capitale.<br/><em>Notre communauté.</em></div><div class="login-paris-subline">Les bons plans, les rencontres et la passion de Paris réunis au même endroit.</div><div class="login-paris-stamp"><span>75</span><small>DE PARIS<br/>JUSQU’AU BOUT</small></div></div><div class="login-paris-bottom">LIBERTÉ · PASSION · PARTAGE</div></div>
  <form class="login-box" id="loginForm">
@@ -1543,6 +1548,17 @@ document.getElementById("adminLogout").onclick=()=>{adminLogin.style.display="bl
 document.getElementById("adminLoginForm").onsubmit=e=>{e.preventDefault();if(document.getElementById("adminPassword").value!==ADMIN_DEMO_PASSWORD){const x=document.getElementById("adminError");x.textContent="Mot de passe incorrect.";x.style.display="block";return;}adminLogin.style.display="none";adminDashboard.style.display="block";adminTab("overview");};
 document.querySelectorAll(".admin-tab").forEach(b=>b.onclick=()=>adminTab(b.dataset.adminTab));
 
+// Maintenance publique persistante ; seule la session propriétaire ADMIN_PSG déjà ouverte garde l'accès.
+const pcOwnerSession = (sessionStorage.getItem("pc_pseudo") || "").toUpperCase() === "ADMIN_PSG";
+const pcMaintenanceGate = document.getElementById("pcUpdateGate");
+if (!pcOwnerSession) {
+ document.body.classList.add("pc-update-locked");
+ pcMaintenanceGate.style.display = "flex";
+ pcMaintenanceGate.setAttribute("aria-hidden","false");
+} else {
+ pcMaintenanceGate.style.display = "none";
+ pcMaintenanceGate.setAttribute("aria-hidden","true");
+}
 // Connexion par pseudo (mode prototype local).
 const RESERVED_ADMIN_PSEUDO = "ADMIN_PSG";
 const loginOverlay = document.getElementById("loginOverlay");
