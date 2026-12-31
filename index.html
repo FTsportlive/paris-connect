@@ -553,7 +553,6 @@ body.pc-high-contrast .muted,body.pc-high-contrast .setting-note,body.pc-high-co
 
 
 /* Séparation des préférences du site et du compte */
-#settingsOverlay .settings-grid>.setting-card:nth-child(-n+5){display:none!important}
 #accountSettingsOverlay .setting-card{min-width:0}
 #accountSettingsOverlay input,#accountSettingsOverlay select,#accountSettingsOverlay textarea{width:100%;box-sizing:border-box;margin:7px 0 12px}
 #accountSettingsOverlay label{display:block;margin-top:8px}
@@ -945,7 +944,7 @@ html body .login-paris-bottom{right:clamp(28px,6vw,96px)!important;bottom:clamp(
 <main>
 <header class="topbar">
   <div style="display:flex;align-items:center;gap:12px"><button class="icon-btn mobile-menu" id="menuBtn">☰</button><div class="channel-heading" id="heading">🏙️ Accueil <span>Bienvenue chez toi</span></div></div>
-  <div class="top-actions"><button class="icon-btn" id="openUpdates" type="button">🔔 Nouveautés <span id="updatesDot" class="updates-dot" aria-label="Nouveautés non lues"></span></button><button class="icon-btn hide-mobile" id="inviteBtn">Inviter</button><button class="icon-btn" id="openRoomSettings" type="button">⚙️ Salon</button><button class="icon-btn" id="openSettings" type="button">⚙️ Site</button><button class="icon-btn" id="helpBtn">ⓘ</button></div>
+  <div class="top-actions"><button class="icon-btn" id="openUpdates" type="button">🔔 Nouveautés <span id="updatesDot" class="updates-dot" aria-label="Nouveautés non lues"></span></button><button class="icon-btn hide-mobile" id="inviteBtn">Inviter</button><button class="icon-btn" id="openSettings" type="button">⚙️ Paramètres</button><button class="icon-btn" id="helpBtn">ⓘ</button></div>
 </header>
 <section class="content" id="content"></section>
 </main>
@@ -1068,6 +1067,7 @@ html body .login-paris-bottom{right:clamp(28px,6vw,96px)!important;bottom:clamp(
    <p>Les morceaux sont inclus dans le dossier du site. Ils seront disponibles après publication des fichiers sur GitHub.</p>
   </div></div>
   <div class="setting-card"><label for="musicVolume">🔊 Volume</label><input id="musicVolume" type="range" min="0" max="100" value="35"><output id="volumeValue">35%</output><label><input id="musicAutoplay" type="checkbox"> Reprendre automatiquement ma dernière musique</label><p class="setting-note">Les navigateurs peuvent bloquer le démarrage automatique du son. Si cela arrive, appuie une fois sur « Lancer ma musique ».</p><button class="primary" id="playMusic" type="button">▶ Lancer ma musique</button><button class="secondary" id="stopMusic" type="button">■ Arrêter</button></div>
+  <div class="setting-card"><strong>🔔 Réglages des salons</strong><p class="setting-note">Retrouve ici les réglages de chaque salon, notamment les notifications et préférences associées.</p><button class="secondary" id="openRoomSettingsFromSite" type="button">⚙️ Gérer les paramètres des salons</button></div>
  </div>
  <div class="settings-actions"><button class="secondary" id="resetSettings">Réinitialiser</button><button class="primary" id="saveSettings">Enregistrer mes choix</button></div>
 </div></div>
@@ -1811,6 +1811,7 @@ document.getElementById("profileCover").value=prefs.profileCover||"ultra";
 };
 document.getElementById("openSettings").addEventListener("click",openProfileSettings);
 document.getElementById("openRoomSettings")?.addEventListener("click",openRoomSettings);
+document.getElementById("openRoomSettingsFromSite")?.addEventListener("click",()=>{closeProfileSettings();openRoomSettings();});
 document.getElementById("closeRoomSettings")?.addEventListener("click",()=>{document.getElementById("roomSettingsOverlay").style.display="none";document.body.classList.remove("settings-open");});
 document.getElementById("roomSettingsOverlay")?.addEventListener("click",e=>{if(e.target.id==="roomSettingsOverlay"){e.currentTarget.style.display="none";document.body.classList.remove("settings-open");}});
 
