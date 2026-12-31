@@ -1497,7 +1497,7 @@ render();
 })();
 </script>
 <script>
-(()=>{const scene=document.getElementById("parisUpdateScene");if(!scene)return;const version=typeof APP_VERSION!=="undefined"?APP_VERSION:"paris-connect";const key="pc_live_scene_seen_"+version;try{if(localStorage.getItem(key)==="1"){scene.remove();return;}localStorage.setItem(key,"1");}catch{}const dismiss=()=>{scene.classList.add("pc-scene-out");setTimeout(()=>scene.remove(),1300);};setTimeout(dismiss,4400);})();
+(()=>{const scene=document.getElementById("parisUpdateScene");if(!scene)return;const version=typeof APP_VERSION!=="undefined"?APP_VERSION:"paris-connect";const key="pc_live_scene_seen_"+version;try{if(localStorage.getItem(key)==="1"){scene.remove();return;}localStorage.setItem(key,"1");}catch{}const dismiss=()=>{scene.classList.add("pc-scene-out");setTimeout(()=>scene.remove(),1300);};scene.addEventListener("click",dismiss,{once:true});setTimeout(dismiss,30000);})();
 </script>
 <script>
 window.showPSGEntranceScene=()=>{
@@ -1517,7 +1517,7 @@ window.showPSGEntranceScene=()=>{
  document.getElementById("psgEntranceLine").textContent=scenes[n][1];
  el.querySelector(".ultra-badge").textContent=scenes[n][2];
  el.classList.remove("out");void el.offsetWidth;
- setTimeout(()=>{el.classList.add("out");setTimeout(()=>el.remove(),1000);},60000);
+ const dismiss=()=>{el.classList.add("out");setTimeout(()=>el.remove(),1000);};el.addEventListener("click",dismiss,{once:true});setTimeout(dismiss,30000);
 };
 </script>
 </body></html>
