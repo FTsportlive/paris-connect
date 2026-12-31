@@ -800,6 +800,34 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
  </div>
 </div>
 
+<style>
+/* Transition live Paris Connect — apparition unique par version */
+#parisUpdateScene{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 58%,#183b70 0%,#09162d 48%,#030711 100%);color:#fff;opacity:1;visibility:visible;transition:opacity 1.15s ease,visibility 1.15s ease}
+#parisUpdateScene.pc-scene-out{opacity:0;visibility:hidden;pointer-events:none}
+#parisUpdateScene:before{content:"";position:absolute;inset:-60%;background:conic-gradient(from 0deg,transparent 0 34%,#164e9b55 39%,transparent 46% 65%,#e52b4355 72%,transparent 80%);filter:blur(45px);animation:pcSceneOrbit 7s linear infinite}
+#parisUpdateScene .pc-scene-grid{position:absolute;inset:0;opacity:.16;background-image:linear-gradient(#8eb9ff22 1px,transparent 1px),linear-gradient(90deg,#8eb9ff22 1px,transparent 1px);background-size:42px 42px;transform:perspective(500px) rotateX(58deg) scale(1.8);transform-origin:bottom;animation:pcSceneGrid 5s ease-out both}
+#parisUpdateScene .pc-scene-light{position:absolute;width:150vw;height:3px;left:-25vw;top:50%;background:linear-gradient(90deg,transparent,#174a9d,#fff,#e52b43,transparent);filter:blur(2px);box-shadow:0 0 22px #e52b43;transform:rotate(-17deg);animation:pcSceneSweep 2.8s ease-in-out both}
+#parisUpdateScene .pc-scene-card{position:relative;z-index:2;text-align:center;padding:30px 24px;max-width:560px;width:calc(100% - 34px);animation:pcSceneRise .8s cubic-bezier(.2,.8,.2,1) both}
+#parisUpdateScene .pc-scene-emblem{font-size:clamp(58px,12vw,100px);line-height:1;filter:drop-shadow(0 0 22px #6aa8ff);animation:pcScenePulse 1.7s ease-in-out infinite}
+#parisUpdateScene .pc-scene-kicker{margin:20px 0 9px;color:#a9c8ff;font-size:11px;font-weight:900;letter-spacing:.32em}
+#parisUpdateScene h2{margin:0;font-size:clamp(25px,6vw,43px);font-weight:950;letter-spacing:.035em;text-shadow:0 0 24px #3979d9}
+#parisUpdateScene p{margin:12px 0 0;color:#d4def0;font-size:13px;letter-spacing:.06em}
+#parisUpdateScene .pc-scene-tricolor{height:4px;width:min(230px,70%);margin:23px auto 0;border-radius:8px;background:linear-gradient(90deg,#17469b 0 33.33%,#fff 33.33% 66.66%,#e52b43 66.66%);box-shadow:0 0 18px #659cff;animation:pcSceneBar 2.6s ease-in-out both}
+#parisUpdateScene .pc-scene-particles{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle,#fff 0 1px,transparent 2px),radial-gradient(circle,#e52b43 0 1px,transparent 2px),radial-gradient(circle,#6aa8ff 0 1px,transparent 2px);background-size:83px 97px,127px 113px,151px 137px;background-position:0 0,30px 40px,70px 20px;animation:pcSceneDust 5s ease-out both}
+#parisUpdateScene.pc-scene-out .pc-scene-card{animation:pcSceneBreak .9s ease-in forwards}
+@keyframes pcSceneOrbit{to{transform:rotate(360deg)}}@keyframes pcSceneGrid{from{opacity:0;transform:perspective(500px) rotateX(58deg) scale(2.2) translateY(80px)}to{opacity:.16;transform:perspective(500px) rotateX(58deg) scale(1.8)}}
+@keyframes pcSceneSweep{0%{opacity:0;transform:translateX(-35%) rotate(-17deg)}35%{opacity:1}100%{opacity:.1;transform:translateX(35%) rotate(-17deg)}}
+@keyframes pcSceneRise{from{opacity:0;transform:translateY(25px) scale(.92);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes pcScenePulse{50%{transform:scale(1.08);filter:drop-shadow(0 0 35px #e52b43)}}
+@keyframes pcSceneBar{0%{transform:scaleX(0);opacity:0}35%{transform:scaleX(1);opacity:1}100%{transform:scaleX(.72);opacity:.8}}
+@keyframes pcSceneDust{0%{opacity:0;transform:scale(1.2)}35%{opacity:.65}100%{opacity:0;transform:scale(.85) translateY(-18px)}}
+@keyframes pcSceneBreak{to{opacity:0;transform:scale(1.12) translateY(-12px);filter:blur(12px)}}
+@media(prefers-reduced-motion:reduce){#parisUpdateScene *,#parisUpdateScene:before{animation:none!important;transition:none!important}}
+</style>
+<div id="parisUpdateScene" aria-hidden="true">
+ <div class="pc-scene-grid"></div><div class="pc-scene-light"></div><div class="pc-scene-particles"></div>
+ <div class="pc-scene-card"><div class="pc-scene-emblem">🗼</div><div class="pc-scene-kicker">PARIS CONNECT · LIVE</div><h2>MISE À JOUR TERMINÉE</h2><p>La capitale se reconnecte. Bienvenue dans la nouvelle scène.</p><div class="pc-scene-tricolor"></div></div>
+</div>
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.min.js" defer></script>
 <script>
@@ -1444,5 +1472,8 @@ render();
  if("requestIdleCallback" in window) requestIdleCallback(optimizeMedia,{timeout:1200});
  else setTimeout(optimizeMedia,250);
 })();
+</script>
+<script>
+(()=>{const scene=document.getElementById("parisUpdateScene");if(!scene)return;const version=typeof APP_VERSION!=="undefined"?APP_VERSION:"paris-connect";const key="pc_live_scene_seen_"+version;try{if(localStorage.getItem(key)==="1"){scene.remove();return;}localStorage.setItem(key,"1");}catch{}const dismiss=()=>{scene.classList.add("pc-scene-out");setTimeout(()=>scene.remove(),1300);};setTimeout(dismiss,4400);})();
 </script>
 </body></html>
