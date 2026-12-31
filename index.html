@@ -548,6 +548,20 @@ body.pc-high-contrast{--line:#8298ba;--muted:#c5d2e6}
 body.pc-high-contrast .muted,body.pc-high-contrast .setting-note,body.pc-high-contrast .event p{color:#d5e0f1}
 
 
+/* === Navigation fluide Paris Connect === */
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{overscroll-behavior-y:contain;-webkit-tap-highlight-color:transparent}
+.app,.main,.content,.sidebar,.rightbar{min-width:0}
+.main,.content,.sidebar,.rightbar,[class*="scroll"]{overscroll-behavior:contain;scrollbar-gutter:stable}
+.main,.content,.sidebar,.rightbar{scroll-behavior:smooth;-webkit-overflow-scrolling:touch}
+button,a,[role="button"],.channel,.tile{touch-action:manipulation}
+button,.channel,.tile,.event,.site-card,.setting-card,.psg-news-card,.voice-member,.welcome,.paris-banner,.panel,.card,.message,.room-card{transition:transform .2s ease,background-color .2s ease,border-color .2s ease,box-shadow .22s ease,opacity .2s ease}
+button:focus-visible,a:focus-visible,[role="button"]:focus-visible,.channel:focus-visible{outline:2px solid #8bbaff;outline-offset:3px;scroll-margin:90px}
+#content{animation:pcContentEnter .22s ease both}
+@keyframes pcContentEnter{from{opacity:.82;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(hover:none){button:hover,.tile:hover,.event:hover,.site-card:hover,.psg-news-card:hover,.voice-member:hover,.setting-card:hover{transform:none;filter:none;box-shadow:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
 /* Avis de mise à jour Paris Connect — affiché avant l'écran de connexion */
 #pcUpdateGate{position:fixed;inset:0;z-index:2147483647;display:none;align-items:center;justify-content:center;padding:20px;overflow-y:auto;background:radial-gradient(ellipse at 12% 10%,#2457a8 0,transparent 38%),radial-gradient(ellipse at 88% 90%,#c51e3a 0,transparent 38%),linear-gradient(145deg,#07152d 0%,#101b35 52%,#260f20 100%);}
 #pcUpdateGate:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.16;background-image:linear-gradient(120deg,transparent 48%,#fff 49%,transparent 50%);background-size:34px 34px}
