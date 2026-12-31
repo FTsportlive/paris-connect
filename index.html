@@ -1578,7 +1578,7 @@ loginForm.addEventListener("submit", async (event) => {
  document.getElementById("profilePseudo").textContent = pseudo;
  document.querySelector(".profile .avatar").textContent = pseudo.charAt(0).toUpperCase();
  loginError.style.display = "none";
- loginOverlay.style.display = "none";
+ loginOverlay.style.setProperty("display","none","important");
  loginOverlay.style.pointerEvents = "none";
  loginOverlay.setAttribute("aria-hidden","true");
  document.body.classList.remove("pc-update-locked");
@@ -1597,7 +1597,7 @@ if (savedPseudo) {
  active="accueil";
  document.getElementById("profilePseudo").textContent = savedPseudo;
  document.querySelector(".profile .avatar").textContent = prefs.accountAvatar||prefs.profileAvatar||savedPseudo.charAt(0).toUpperCase();document.querySelector(".profile .avatar").style.background=prefs.profileColor||"";applyAccountIdentity(prefs);
- loginOverlay.style.display = "none";
+ loginOverlay.style.setProperty("display","none","important");
  loginOverlay.style.pointerEvents = "none";
  loginOverlay.setAttribute("aria-hidden","true");
  appShell.style.display = "block";
