@@ -1183,7 +1183,14 @@ loginForm.addEventListener("submit", async (event) => {
  document.querySelector(".profile .avatar").textContent = pseudo.charAt(0).toUpperCase();
  loginError.style.display = "none";
  loginOverlay.style.display = "none";
+ loginOverlay.style.pointerEvents = "none";
+ loginOverlay.setAttribute("aria-hidden","true");
+ document.body.classList.remove("pc-update-locked");
+ ["pcUpdateGate","updatesOverlay","modalBackdrop","roomSettingsOverlay","settingsOverlay","accountSettingsOverlay","adminOverlay"].forEach(id=>{const el=document.getElementById(id);if(el && id!=="settingsOverlay")el.style.display="none";});
  appShell.style.display = "block";
+ appShell.style.pointerEvents = "auto";
+ appShell.removeAttribute("inert");
+ render();
  try{const p=JSON.parse(localStorage.getItem(prefKey)||"{}");if(p.autoplay&&audioPlayer.src)audioPlayer.play().catch(()=>updateMusicStatus("Clique sur Lancer ma musique pour reprendre la lecture."));}catch{}
 });
 updateUnreadBadges();
