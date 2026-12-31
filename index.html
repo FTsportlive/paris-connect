@@ -685,6 +685,82 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
  .login-box>p:not(.login-help){margin-bottom:13px}
  .login-community-tags{margin-bottom:17px}
 }
+
+/* Responsive global : toutes les pages et mises à jour PARIS CONNECT */
+html{width:100%;min-width:0;overflow-x:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{width:100%;min-width:0;overflow-x:hidden}
+img,video,iframe,canvas,svg{max-width:100%}
+button,input,select,textarea{max-width:100%;min-width:0}
+main{min-width:0;min-height:0}
+.content{min-width:0;overflow-x:hidden;overflow-wrap:anywhere}
+.content>*{max-width:100%}
+.content table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.content pre,.content code{max-width:100%;overflow-wrap:anywhere;white-space:pre-wrap}
+.content [style*="display:flex"],.content .section-head,.content .modal-actions{flex-wrap:wrap}
+.content [style*="grid-template-columns"]{min-width:0}
+.photo-grid{grid-template-columns:repeat(auto-fill,minmax(min(210px,100%),1fr))}
+@media(max-width:760px){
+  .app{width:100%;min-width:0;grid-template-columns:minmax(0,1fr)}
+  main{width:100%;height:100vh;height:100dvh;min-height:0}
+  .topbar{height:auto;min-height:58px;gap:8px;padding:9px 10px;flex-wrap:wrap}
+  .channel-heading{min-width:0;flex:1;font-size:15px;overflow-wrap:anywhere}
+  .channel-heading span{font-size:11px}
+  .top-actions{gap:6px;flex-wrap:wrap;justify-content:flex-end}
+  .icon-btn,.small-btn{padding:8px 9px;font-size:13px}
+  .content{padding:12px;min-width:0}
+  .welcome{padding:16px;margin-bottom:15px}
+  .welcome h1{font-size:clamp(22px,6vw,32px)}
+  .welcome p{font-size:13px}
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .tile{min-width:0;padding:12px;overflow-wrap:anywhere}
+  .photo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .photo-compose{padding:11px}
+  .photo-compose form{align-items:stretch}
+  .photo-compose input[type=text]{min-width:0;width:100%}
+  .chat-layout{min-height:0}
+  .composer{gap:6px;padding:7px}
+  .composer input{width:0}
+  .modal-backdrop{padding:10px;align-items:center;overflow-y:auto}
+  .modal{max-height:calc(100dvh - 20px);overflow-y:auto;padding:16px}
+  #settingsOverlay{padding:8px}
+  .settings-panel{width:100%;max-width:none;margin:0;padding:14px;border-radius:13px}
+  .settings-panel>*{min-width:0;max-width:100%}
+  .admin-overlay{padding:8px}
+  .admin-wrap{width:100%;min-width:0}
+  .admin-head{flex-wrap:wrap}
+  .admin-tabs{gap:6px}
+  .admin-tab{padding:8px 10px;font-size:12px}
+  .admin-table{min-width:560px}
+  .admin-table-wrap{max-width:100%;overflow-x:auto}
+  .psg-score{gap:4px}
+  .psg-team{font-size:11px}
+  .psg-score-num{font-size:20px}
+  .ticker{gap:7px;padding:8px}
+  .paris-banner{padding:13px}
+  .site-card{align-items:flex-start;flex-wrap:wrap}
+}
+@media(max-width:420px){
+  .tiles,.photo-grid{grid-template-columns:minmax(0,1fr)}
+  .topbar{padding:8px}
+  .channel-heading{font-size:14px}
+  .top-actions{width:100%;justify-content:flex-end}
+  .top-actions .icon-btn{font-size:12px}
+  .content{padding:9px}
+  .welcome{padding:13px}
+  .tile{min-height:0}
+  .section-head{align-items:flex-start;gap:8px;flex-wrap:wrap}
+  .message{gap:7px}
+  .message .avatar{flex-basis:32px;width:32px;height:32px}
+  .composer{flex-wrap:wrap}
+  .composer input{flex:1 1 100%;width:100%}
+  .composer button{flex:1}
+}
+@media(hover:none) and (pointer:coarse){
+  button,.channel,.community-tile{touch-action:manipulation}
+  .channel{min-height:42px}
+  button{min-height:38px}
+}
+
 </style>
 
 <style id="paris-connect-login-final">
