@@ -548,6 +548,14 @@ body.pc-high-contrast{--line:#8298ba;--muted:#c5d2e6}
 body.pc-high-contrast .muted,body.pc-high-contrast .setting-note,body.pc-high-contrast .event p{color:#d5e0f1}
 
 
+/* Séparation des préférences du site et du compte */
+#settingsOverlay .settings-grid>.setting-card:nth-child(-n+5){display:none!important}
+#accountSettingsOverlay .setting-card{min-width:0}
+#accountSettingsOverlay input,#accountSettingsOverlay select,#accountSettingsOverlay textarea{width:100%;box-sizing:border-box;margin:7px 0 12px}
+#accountSettingsOverlay label{display:block;margin-top:8px}
+#accountSettingsOverlay input[type=checkbox]{width:auto;margin-right:8px}
+.profile-summary b{display:inline-block;max-width:155px;overflow-wrap:anywhere}
+.profile-summary .team-tag{white-space:nowrap}
 /* === Navigation fluide Paris Connect === */
 html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
 body{overscroll-behavior-y:contain;-webkit-tap-highlight-color:transparent}
@@ -655,7 +663,7 @@ body.pc-update-locked #pcUpdateGate .pc-update-card{pointer-events:auto!importan
     <button class="channel" data-room="equipeidees"><span class="ico">💡</span> Suggestions et idées</button>
     <button class="channel" data-room="equipeprobleme"><span class="ico">🚩</span> Signaler un problème</button>
   </nav>
-  <div class="sidebar-bottom"><div class="profile"><div class="avatar">P</div><div class="profile-summary"><b id="profilePseudo">Membre</b><small><span class="team-tag">🔴🔵 Team PSG</span> · <span class="online-dot"></span>En ligne · Démo locale</small></div><button class="profile-settings-gear" id="openProfileSettings" type="button" onclick="document.getElementById('settingsOverlay').style.display='block';document.body.classList.add('settings-open')" aria-label="Paramètres du profil" title="Paramètres du profil">⚙️</button></div><button class="admin-entry" id="openAdmin">🔒 Espace privé · Admin</button></div>
+  <div class="sidebar-bottom"><div class="profile"><div class="avatar">P</div><div class="profile-summary"><b id="profilePseudo">Membre</b><small><span class="team-tag">🔴🔵 Team PSG</span> · <span class="online-dot"></span>En ligne · Démo locale</small></div><button class="profile-settings-gear" id="openProfileSettings" type="button" aria-label="Paramètres du profil" title="Paramètres du profil">⚙️</button></div><button class="admin-entry" id="openAdmin">🔒 Espace privé · Admin</button></div>
 </aside>
 <main>
 <header class="topbar">
@@ -708,7 +716,12 @@ body.pc-update-locked #pcUpdateGate .pc-update-card{pointer-events:auto!importan
 </div></div>
 
 
-<div id="roomSettingsOverlay" class="modal-backdrop" style="display:none;position:fixed;inset:0;z-index:2147482000;background:#030814ed;overflow-y:auto;padding:20px;overscroll-behavior:contain"><section class="settings-panel" style="max-width:620px;margin:20px auto;padding:24px;background:linear-gradient(145deg,#13294b,#101a30 65%,#35152b);border:1px solid #5476a8;border-radius:20px"><button class="close" id="closeRoomSettings" type="button" aria-label="Fermer">×</button><h2>⚙️ Paramètres du salon</h2><p class="muted">Choisis le salon et règle ses notifications. Chaque changement est enregistré automatiquement sur cet appareil.</p><label for="roomSettingsPicker">Salon concerné</label><select id="roomSettingsPicker" style="width:100%;margin:8px 0 16px"></select><div id="roomSettingsDetail"></div><p class="setting-note" id="roomSettingsSaved" aria-live="polite">Les modifications sont sauvegardées automatiquement.</p></section></div><div id="settingsOverlay"><div class="settings-panel">
+<div id="roomSettingsOverlay" class="modal-backdrop" style="display:none;position:fixed;inset:0;z-index:2147482000;background:#030814ed;overflow-y:auto;padding:20px;overscroll-behavior:contain"><section class="settings-panel" style="max-width:620px;margin:20px auto;padding:24px;background:linear-gradient(145deg,#13294b,#101a30 65%,#35152b);border:1px solid #5476a8;border-radius:20px"><button class="close" id="closeRoomSettings" type="button" aria-label="Fermer">×</button><h2>⚙️ Paramètres du salon</h2><p class="muted">Choisis le salon et règle ses notifications. Chaque changement est enregistré automatiquement sur cet appareil.</p><label for="roomSettingsPicker">Salon concerné</label><select id="roomSettingsPicker" style="width:100%;margin:8px 0 16px"></select><div id="roomSettingsDetail"></div><p class="setting-note" id="roomSettingsSaved" aria-live="polite">Les modifications sont sauvegardées automatiquement.</p></section></div><div id="accountSettingsOverlay" style="display:none;position:fixed;inset:0;z-index:2147482500;background:#030814ed;overflow-y:auto;padding:20px;overscroll-behavior:contain"><section class="settings-panel" style="max-width:680px;margin:18px auto;padding:24px;background:linear-gradient(145deg,#13294b,#101a30 65%,#35152b);border:1px solid #5476a8;border-radius:20px"><button class="close" id="closeAccountSettings" type="button" aria-label="Fermer">×</button><h2>👤 Mon compte Paris Connect</h2><p class="muted">Tes réglages personnels : identité, pseudo, couleurs, police et appartenance affichée. Les changements sont enregistrés automatiquement sur cet appareil.</p>
+<div class="settings-grid">
+<div class="setting-card"><strong>🪪 Identité et pseudo</strong><p class="setting-note">Ton pseudo de connexion reste inchangé. Choisis une couleur et un style d’écriture pour l’affichage de ton pseudo.</p><label for="accountDisplayColor">Couleur du pseudo</label><input id="accountDisplayColor" type="color" value="#477cff"><label for="accountFontFamily">Police du pseudo</label><select id="accountFontFamily"><option value="system">Classique</option><option value="Arial, sans-serif">Arial</option><option value="Georgia, serif">Georgia</option><option value="'Trebuchet MS', sans-serif">Trebuchet MS</option><option value="'Courier New', monospace">Courier New</option><option value="Impact, sans-serif">Impact</option></select><label for="accountTeamName">Nom de team affiché</label><select id="accountTeamName"><option value="Team PSG">🔴🔵 Team PSG</option><option value="Ultras">🔥 Ultras</option><option value="Supporter">⚽ Supporter</option></select><label for="accountAvatar">Avatar / emoji</label><select id="accountAvatar"><option>🔴</option><option>🔵</option><option>⭐</option><option>⚽</option><option>🎧</option><option>🎮</option><option>🗼</option><option>🔥</option><option>👑</option><option>🦁</option><option>🐼</option><option>🚀</option></select><p class="setting-note" id="accountAutoSaved">Les modifications sont sauvegardées automatiquement.</p></div>
+<div class="setting-card"><strong>🧾 Mon espace personnel</strong><p id="accountPseudoLabel"></p><p id="accountFirstSeenLabel" class="setting-note"></p><label for="accountBioInput">Présentation</label><textarea id="accountBioInput" rows="3" maxlength="160" placeholder="Présente-toi à la communauté…"></textarea><label for="accountLocationInput">Ville / quartier</label><input id="accountLocationInput" maxlength="50" placeholder="Paris, quartier…"><label for="accountPronounsInput">Pronoms (facultatif)</label><input id="accountPronounsInput" maxlength="24" placeholder="Facultatif"><label for="accountInterestsInput">Centres d’intérêt</label><input id="accountInterestsInput" maxlength="100" placeholder="PSG, musique, gaming…"></div>
+<div class="setting-card"><strong>🔐 Confidentialité du compte</strong><label><input id="accountOnlineInput" type="checkbox"> Afficher mon statut en ligne</label><label><input id="accountDMInput" type="checkbox"> Autoriser les messages privés</label><label><input id="accountDiscoverableInput" type="checkbox"> Profil trouvable par les autres membres</label></div>
+</div></section></div><div id="settingsOverlay"><div class="settings-panel">
  <button class="close" id="closeSettings" aria-label="Fermer">×</button>
  <h2>⚙️ Paramètres PARIS CONNECT</h2>
  <p class="muted">Personnalise ton profil, ton affichage et les préférences générales de Paris Connect. Les notifications se règlent directement dans chaque salon.</p>
@@ -1157,7 +1170,7 @@ loginForm.addEventListener("submit",()=>{
   try{prefs=JSON.parse(localStorage.getItem(prefKey)||"{}");}catch{prefs={};}
   applyTheme(prefs.theme||"ultra");applyPersonalDisplay(prefs);
   if(prefs.wallpaper&&prefs.wallpaper!=="custom")applyWallpaper(prefs.wallpaper);
-  const av=document.querySelector(".profile .avatar");if(av){av.textContent=prefs.profileAvatar||currentPseudo().charAt(0).toUpperCase();av.style.background=prefs.profileColor||"";}
+  const av=document.querySelector(".profile .avatar");if(av){av.textContent=prefs.accountAvatar||prefs.profileAvatar||currentPseudo().charAt(0).toUpperCase();av.style.background=prefs.profileColor||"";}applyAccountIdentity(prefs);
   if(typeof renderRoomNotificationSettings==="function")renderRoomNotificationSettings();
  },0);
 });
@@ -1182,7 +1195,7 @@ initUpdateNotifications();
 const savedPseudo = sessionStorage.getItem("pc_pseudo");
 if (savedPseudo) {
  document.getElementById("profilePseudo").textContent = savedPseudo;
- document.querySelector(".profile .avatar").textContent = prefs.profileAvatar||savedPseudo.charAt(0).toUpperCase();document.querySelector(".profile .avatar").style.background=prefs.profileColor||"";
+ document.querySelector(".profile .avatar").textContent = prefs.accountAvatar||prefs.profileAvatar||savedPseudo.charAt(0).toUpperCase();document.querySelector(".profile .avatar").style.background=prefs.profileColor||"";applyAccountIdentity(prefs);
  loginOverlay.style.display = "none";
  appShell.style.display = "block";
 }
@@ -1218,6 +1231,39 @@ function applyWallpaper(name){
 function refreshTrackList(){const select=document.getElementById("trackChoice");select.innerHTML="";if(!audioFiles.length){select.add(new Option("Aucun fichier ajouté",""));return;}audioFiles.forEach((f,i)=>select.add(new Option(f.name,String(i))));}
 function updateMusicStatus(text){document.getElementById("musicStatus").textContent=text;}
 function loadTrack(index,autoPlay=false){if(!audioFiles[index])return; if(selectedAudioUrl)URL.revokeObjectURL(selectedAudioUrl);selectedAudioUrl=URL.createObjectURL(audioFiles[index]);audioPlayer.src=selectedAudioUrl;audioPlayer.volume=(Number(document.getElementById("musicVolume").value)||35)/100;document.getElementById("trackChoice").value=String(index);localStorage.setItem(prefKey,JSON.stringify({...prefs,trackName:audioFiles[index].name,volume:audioPlayer.volume,autoplay:document.getElementById("musicAutoplay").checked,roomNotificationModes:{...getRoomModes()}}));updateMusicStatus("Sélection : "+audioFiles[index].name);if(autoPlay)audioPlayer.play().then(()=>updateMusicStatus("Lecture : "+audioFiles[index].name)).catch(()=>updateMusicStatus("Lecture bloquée par le navigateur : appuie sur Lancer ma musique."));}
+function applyAccountIdentity(p){
+ const pseudo=document.getElementById("profilePseudo"),avatar=document.querySelector(".profile .avatar"),tag=document.querySelector(".profile-summary .team-tag");
+ if(pseudo){pseudo.style.color=p.accountDisplayColor||p.profileColor||"";pseudo.style.fontFamily=p.accountFontFamily||"system";}
+ if(avatar){avatar.textContent=p.accountAvatar||p.profileAvatar||currentPseudo().charAt(0).toUpperCase();avatar.style.background=p.profileColor||"";}
+ if(tag){tag.textContent=p.accountTeamName||"Team PSG";}
+ document.querySelectorAll(".message .author,.message strong,.message .msg-author,[data-message-author]").forEach(n=>{if(n.textContent.trim()===currentPseudo()){n.style.color=p.accountDisplayColor||"";n.style.fontFamily=p.accountFontFamily||"system";}});
+}
+function openAccountSettings(){
+ const o=document.getElementById("accountSettingsOverlay");if(!o)return;
+ document.getElementById("accountPseudoLabel").textContent="Pseudo : "+currentPseudo();
+ let first=localStorage.getItem("pc_account_first_seen");document.getElementById("accountFirstSeenLabel").textContent="Première visite sur cet appareil : "+(first?new Date(first).toLocaleDateString("fr-FR"):"—");
+ document.getElementById("accountDisplayColor").value=prefs.accountDisplayColor||prefs.profileColor||"#477cff";
+ document.getElementById("accountFontFamily").value=prefs.accountFontFamily||"system";
+ document.getElementById("accountTeamName").value=prefs.accountTeamName||"Team PSG";
+ document.getElementById("accountAvatar").value=prefs.accountAvatar||prefs.profileAvatar||"🔴";
+ document.getElementById("accountBioInput").value=prefs.profileBio||"";
+ document.getElementById("accountLocationInput").value=prefs.profileLocation||"";
+ document.getElementById("accountPronounsInput").value=prefs.profilePronouns||"";
+ document.getElementById("accountInterestsInput").value=prefs.profileInterests||"";
+ document.getElementById("accountOnlineInput").checked=prefs.showOnlineStatus!==false;
+ document.getElementById("accountDMInput").checked=prefs.allowDirectMessages!==false;
+ document.getElementById("accountDiscoverableInput").checked=prefs.profileDiscoverable!==false;
+ o.style.display="block";document.body.classList.add("settings-open");
+}
+function saveAccountField(){
+ prefs={...prefs,accountDisplayColor:document.getElementById("accountDisplayColor").value,accountFontFamily:document.getElementById("accountFontFamily").value,accountTeamName:document.getElementById("accountTeamName").value,accountAvatar:document.getElementById("accountAvatar").value,profileBio:document.getElementById("accountBioInput").value,profileLocation:document.getElementById("accountLocationInput").value,profilePronouns:document.getElementById("accountPronounsInput").value,profileInterests:document.getElementById("accountInterestsInput").value,showOnlineStatus:document.getElementById("accountOnlineInput").checked,allowDirectMessages:document.getElementById("accountDMInput").checked,profileDiscoverable:document.getElementById("accountDiscoverableInput").checked};
+ try{localStorage.setItem(prefKey,JSON.stringify(prefs));}catch(e){toast("Enregistrement impossible sur cet appareil.");}
+ applyAccountIdentity(prefs);const note=document.getElementById("accountAutoSaved");if(note)note.textContent="✓ Enregistré automatiquement · "+new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
+}
+document.getElementById("openProfileSettings")?.addEventListener("click",openAccountSettings);
+document.getElementById("closeAccountSettings")?.addEventListener("click",()=>{document.getElementById("accountSettingsOverlay").style.display="none";document.body.classList.remove("settings-open");});
+document.getElementById("accountSettingsOverlay")?.addEventListener("click",e=>{if(e.target.id==="accountSettingsOverlay"){e.currentTarget.style.display="none";document.body.classList.remove("settings-open");}});
+["accountDisplayColor","accountFontFamily","accountTeamName","accountAvatar","accountBioInput","accountLocationInput","accountPronounsInput","accountInterestsInput","accountOnlineInput","accountDMInput","accountDiscoverableInput"].forEach(id=>{const el=document.getElementById(id);el?.addEventListener("input",saveAccountField);el?.addEventListener("change",saveAccountField);});
 const openProfileSettings=()=>{const overlay=document.getElementById("settingsOverlay");if(!overlay)return;overlay.style.display="block";overlay.setAttribute("aria-hidden","false");document.body.classList.add("settings-open");document.getElementById("themeChoice").value=document.body.dataset.theme||"ultra";document.getElementById("wallpaperChoice").value=prefs.wallpaper||"stadium";document.getElementById("musicVolume").value=prefs.volume!==undefined?Math.round(prefs.volume*100):35;document.getElementById("volumeValue").textContent=document.getElementById("musicVolume").value+"%";document.getElementById("musicAutoplay").checked=!!prefs.autoplay;
 const accountPseudo=currentPseudo();document.getElementById("accountPseudo").textContent=accountPseudo;const sinceKey="pc_account_first_seen";let firstSeen=localStorage.getItem(sinceKey);if(!firstSeen){firstSeen=new Date().toISOString();localStorage.setItem(sinceKey,firstSeen);}document.getElementById("accountSince").textContent="Première visite sur cet appareil : "+new Date(firstSeen).toLocaleDateString("fr-FR");document.getElementById("accountFavoriteRoom").value=prefs.accountFavoriteRoom||"general";const completionFields=[prefs.profileBio,prefs.profileInterests,prefs.profileLocation,prefs.profilePronouns];const completion=Math.round(completionFields.filter(x=>String(x||"").trim()).length/4*100);document.getElementById("profileCompletionBar").style.width=completion+"%";document.getElementById("profileCompletionText").textContent="Profil renseigné à "+completion+" % (présentation, intérêts, ville, pronoms).";
 document.getElementById("profileStatus").value=prefs.profileStatus||"online";
@@ -1242,7 +1288,7 @@ document.getElementById("openSettings").addEventListener("click",openProfileSett
 document.getElementById("openRoomSettings")?.addEventListener("click",openRoomSettings);
 document.getElementById("closeRoomSettings")?.addEventListener("click",()=>{document.getElementById("roomSettingsOverlay").style.display="none";document.body.classList.remove("settings-open");});
 document.getElementById("roomSettingsOverlay")?.addEventListener("click",e=>{if(e.target.id==="roomSettingsOverlay"){e.currentTarget.style.display="none";document.body.classList.remove("settings-open");}});
-document.getElementById("openProfileSettings")?.addEventListener("click",openProfileSettings);
+
 const closeProfileSettings=()=>{const overlay=document.getElementById("settingsOverlay");if(overlay){overlay.style.display="none";overlay.setAttribute("aria-hidden","true");}document.body.classList.remove("settings-open");};
 document.getElementById("closeSettings").addEventListener("click",closeProfileSettings);
 document.getElementById("settingsOverlay").addEventListener("click",e=>{if(e.target.id==="settingsOverlay")closeProfileSettings();});
