@@ -1309,11 +1309,37 @@ function renderTeamPSGRoom(room,c){
  };
  return true;
 }
+
+function parisWeatherDescription(code){
+ const map={0:["☀️","Ciel dégagé"],1:["🌤️","Plutôt dégagé"],2:["⛅","Partiellement nuageux"],3:["☁️","Couvert"],45:["🌫️","Brouillard"],48:["🌫️","Brouillard givrant"],51:["🌦️","Bruine légère"],53:["🌦️","Bruine"],55:["🌧️","Bruine forte"],56:["🌧️","Bruine verglaçante"],57:["🌧️","Bruine verglaçante forte"],61:["🌧️","Pluie faible"],63:["🌧️","Pluie"],65:["🌧️","Forte pluie"],66:["🌧️","Pluie verglaçante"],67:["🌧️","Forte pluie verglaçante"],71:["🌨️","Neige faible"],73:["🌨️","Neige"],75:["❄️","Forte neige"],77:["🌨️","Grains de neige"],80:["🌦️","Averses faibles"],81:["🌧️","Averses"],82:["⛈️","Fortes averses"],85:["🌨️","Averses de neige"],86:["❄️","Fortes averses de neige"],95:["⛈️","Orage"],96:["⛈️","Orage et grêle"],99:["⛈️","Orage violent"]};
+ return map[code]||["🌡️","Conditions variables"];
+}
+function renderParisWeather(host){
+ host.innerHTML='<div class="chat-intro"><h2>🌦️ Météo de Paris en direct</h2><div class="muted">Conditions actuelles et prévisions sur 7 jours pour Paris · actualisation automatique toutes les 10 minutes.</div></div><div class="voice-card" id="pcWeatherCurrent"><p class="muted">⏳ Récupération des conditions météo de Paris…</p></div><div class="section-head"><h2>📅 Prévisions des 7 prochains jours</h2><span class="muted" id="pcWeatherUpdated">Mise à jour en cours…</span></div><div class="psg-news-grid" id="pcWeatherDays"></div><p class="setting-note">📡 Données météo fournies par Open-Meteo. Les conditions actuelles et les prévisions sont récupérées automatiquement ; elles peuvent évoluer. Températures en °C, vent en km/h.</p><div class="modal-actions"><button class="secondary" type="button" id="pcWeatherRefresh">↻ Actualiser maintenant</button><a class="psg-source-link" href="https://open-meteo.com/" target="_blank" rel="noopener">Source météo ↗</a></div>';
+ const current=host.querySelector("#pcWeatherCurrent"),days=host.querySelector("#pcWeatherDays"),updated=host.querySelector("#pcWeatherUpdated"),refresh=host.querySelector("#pcWeatherRefresh");
+ let busy=false;
+ const load=async()=>{
+  if(busy)return;busy=true;refresh.disabled=true;refresh.textContent="⏳ Actualisation…";
+  try{
+   const url="https://api.open-meteo.com/v1/forecast?latitude=48.8566&longitude=2.3522&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset&timezone=Europe%2FParis&forecast_days=7";
+   const response=await fetch(url,{cache:"no-store"});if(!response.ok)throw new Error("Service météo indisponible");
+   const data=await response.json(),now=data.current,d=data.daily,condition=parisWeatherDescription(now.weather_code);
+   current.innerHTML='<div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap"><div><div class="eyebrow">📍 PARIS · CONDITIONS ACTUELLES</div><div style="font-size:clamp(42px,8vw,64px);font-weight:850;line-height:1.1">'+Math.round(now.temperature_2m)+'°C <span style="font-size:30px">'+condition[0]+'</span></div><h3 style="margin:5px 0">'+condition[1]+'</h3><div class="muted">Ressenti '+Math.round(now.apparent_temperature)+'°C</div></div><div style="display:grid;gap:9px;min-width:170px"><span>💧 Humidité : '+Math.round(now.relative_humidity_2m)+' %</span><span>🌧️ Précipitations : '+Number(now.precipitation).toLocaleString("fr-FR")+' mm</span><span>💨 Vent : '+Math.round(now.wind_speed_10m)+' km/h</span></div></div>';
+   days.innerHTML=d.time.map((date,i)=>{const day=new Date(date+"T12:00:00");const label=i===0?"Aujourd’hui":i===1?"Demain":day.toLocaleDateString("fr-FR",{weekday:"long"});const w=parisWeatherDescription(d.weather_code[i]);return '<article class="psg-news-card"><div class="news-cat">'+label+' · '+day.toLocaleDateString("fr-FR",{day:"2-digit",month:"long"})+'</div><div style="font-size:34px;margin:8px 0">'+w[0]+'</div><h3>'+w[1]+'</h3><p style="font-size:20px;font-weight:800">'+Math.round(d.temperature_2m_max[i])+'° <span class="muted" style="font-size:15px">/ '+Math.round(d.temperature_2m_min[i])+'°</span></p><p>🌧️ Risque de pluie : '+(d.precipitation_probability_max[i]??"—")+' %</p></article>';}).join("");
+   updated.textContent="Actualisé à "+new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
+  }catch(error){current.innerHTML='<p>⚠️ Impossible de charger la météo pour le moment. Vérifie ta connexion puis réessaie.</p>';updated.textContent="Données momentanément indisponibles";}
+  finally{busy=false;refresh.disabled=false;refresh.textContent="↻ Actualiser maintenant";}
+ };
+ refresh.onclick=load;load();
+ if(window.pcWeatherTimer)clearInterval(window.pcWeatherTimer);
+ window.pcWeatherTimer=setInterval(()=>{if(document.visibilityState==="visible"&&active==="meteo")load();},600000);
+}
 function render(){
  document.querySelectorAll(".channel").forEach(b=>b.classList.toggle("active",b.dataset.room===active));
  let info=roomInfo[active];document.getElementById("heading").innerHTML=info[0]+" <span>"+info[1]+"</span>";
  const c=document.getElementById("content");
  if(renderTeamPSGRoom(active,c))return;
+ if(active==="meteo"){renderParisWeather(c);return;}
  if(active==="accueil"){c.innerHTML=`
  <div class="welcome"><div class="eyebrow">🇫🇷 LE RENDEZ-VOUS DES GENS D'ICI</div><h1>Paris, c'est nous.<br>Et ça se passe ici.</h1><p>Un espace pour les Parisiens : discuter, suivre le PSG, partager ses bons plans, découvrir des sites et se retrouver en vocal.</p><button class="primary" onclick="switchRoom('general')">Rejoindre la discussion →</button> <button class="secondary" onclick="switchRoom('sites')">Découvrir les sites</button></div>
  <div class="paris-banner"><strong>🔴🔵 FIER D’ÊTRE PARISIEN · PARIS EST MAGIQUE</strong><div>Notre ville, nos couleurs, notre passion.</div></div>
