@@ -587,6 +587,12 @@ body.pc-update-locked #pcUpdateGate{pointer-events:none!important;touch-action:p
 body.pc-update-locked #pcUpdateGate .pc-update-card{pointer-events:auto!important;touch-action:pan-y!important}
 @media(max-width:480px){#pcUpdateGate{padding:14px}#pcUpdateGate .pc-update-card{padding:25px 19px 21px;border-radius:20px}#pcUpdateGate .pc-update-card:before{margin:-25px -19px 20px}}
 
+/* Optimisations de fluidité : rendu des messages hors écran différé */
+.message{content-visibility:auto;contain-intrinsic-size:auto 88px}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
+@media(hover:hover){button,a{touch-action:manipulation}}
+
 </style>
 </head>
 <body>
@@ -1412,4 +1418,18 @@ render();
 </script>
 
 
+
+<!-- Optimisations légères exécutées sans bloquer l'affichage initial -->
+<script>
+(()=> {
+ const optimizeMedia=()=>{
+  document.querySelectorAll("img").forEach(img=>{
+   if(!img.hasAttribute("loading")) img.loading="lazy";
+   if("decoding" in img) img.decoding="async";
+  });
+ };
+ if("requestIdleCallback" in window) requestIdleCallback(optimizeMedia,{timeout:1200});
+ else setTimeout(optimizeMedia,250);
+})();
+</script>
 </body></html>
