@@ -619,6 +619,12 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
 .login-help{color:#aebed6!important}
 @media(max-width:480px){.login-overlay{padding:14px}.login-box{border-radius:19px}.login-community-tags{gap:5px}.login-community-tags span{font-size:9px}}
 
+
+#parisUpdateScene .pc-scene-card{perspective:1000px}
+#parisUpdateScene #pcPsgCrest3D{display:block;width:clamp(125px,22vw,205px);height:auto;aspect-ratio:256/320;object-fit:cover;margin:0 auto 18px;border-radius:22px;border:2px solid #9dbdf0aa;box-shadow:0 24px 48px #0009,0 0 34px #3979d977;transform:rotateY(-13deg) rotateX(7deg) rotateZ(-2deg);animation:pcCrestFloat 3.2s ease-in-out infinite,pcCrestEnter .9s cubic-bezier(.2,.8,.2,1) both;transform-style:preserve-3d}
+@keyframes pcCrestFloat{0%,100%{translate:0 0;rotate:-1deg}50%{translate:0 -10px;rotate:1deg}}
+@keyframes pcCrestEnter{from{opacity:0;transform:perspective(900px) rotateY(-42deg) rotateX(18deg) scale(.72)}to{opacity:1;transform:perspective(900px) rotateY(-13deg) rotateX(7deg) rotateZ(-2deg) scale(1)}}
+@media(max-height:650px){#parisUpdateScene #pcPsgCrest3D{width:clamp(85px,15vh,125px);margin-bottom:8px}#parisUpdateScene .pc-scene-card{padding:16px 18px}}
 </style>
 </head>
 <body>
@@ -848,7 +854,7 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
 </style>
 <div id="parisUpdateScene" aria-hidden="true">
  <div class="pc-scene-grid"></div><div class="pc-scene-light"></div><div class="pc-scene-particles"></div>
- <div class="pc-scene-card"><div class="pc-scene-emblem">🗼</div><div class="pc-scene-kicker">PARIS CONNECT · LIVE</div><h2>MISE À JOUR TERMINÉE</h2><p>La capitale se reconnecte. Bienvenue dans la nouvelle scène.</p><p style="margin-top:22px;font-size:11px;font-weight:900;letter-spacing:.12em;color:#a9c8ff">CLIQUE N’IMPORTE OÙ POUR CONTINUER · OU ATTENDS 30 SECONDES</p><div class="pc-scene-tricolor"></div></div>
+ <div class="pc-scene-card"><img id="pcPsgCrest3D" alt="Écusson du Paris Saint-Germain" /><div class="pc-scene-emblem">🗼</div><div class="pc-scene-kicker">PARIS CONNECT · LIVE</div><h2>MISE À JOUR TERMINÉE</h2><p>La capitale se reconnecte. Bienvenue dans la nouvelle scène.</p><p style="margin-top:22px;font-size:11px;font-weight:900;letter-spacing:.12em;color:#a9c8ff">CLIQUE N’IMPORTE OÙ POUR CONTINUER · OU ATTENDS 30 SECONDES</p><div class="pc-scene-tricolor"></div></div>
 </div>
 <style>
 /* Entrée PSG ultra — scènes supporters aléatoires */
@@ -1533,7 +1539,7 @@ render();
 })();
 </script>
 <script>
-(()=>{const scene=document.getElementById("parisUpdateScene");if(!scene)return;const version=typeof APP_VERSION!=="undefined"?APP_VERSION:"paris-connect";const key="pc_live_scene_seen_"+version;try{if(localStorage.getItem(key)==="1"){scene.remove();return;}localStorage.setItem(key,"1");}catch{}const dismiss=()=>{scene.classList.add("pc-scene-out");setTimeout(()=>scene.remove(),1300);};scene.style.pointerEvents="auto";scene.querySelectorAll("*").forEach(node=>{node.style.pointerEvents="none";});let closed=false;const closeScene=()=>{if(closed)return;closed=true;dismiss();document.removeEventListener("pointerdown",closeScene,true);document.removeEventListener("click",closeScene,true);document.removeEventListener("touchstart",closeScene,true);};document.addEventListener("pointerdown",closeScene,true);document.addEventListener("click",closeScene,true);document.addEventListener("touchstart",closeScene,{capture:true,passive:true});scene.setAttribute("role","button");scene.setAttribute("tabindex","0");scene.setAttribute("aria-label","Cliquer pour continuer");scene.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();closeScene();}});setTimeout(closeScene,30000);})();
+(()=>{const crest=document.getElementById("pcPsgCrest3D");if(crest){fetch("assets/psg-crest-small.jpg.b64").then(r=>{if(!r.ok)throw Error("image");return r.text();}).then(data=>{crest.src="data:image/jpeg;base64,"+data.trim();}).catch(err=>console.warn("Écusson PSG indisponible",err));}const scene=document.getElementById("parisUpdateScene");if(!scene)return;const version=typeof APP_VERSION!=="undefined"?APP_VERSION:"paris-connect";const key="pc_live_scene_seen_"+version;try{if(localStorage.getItem(key)==="1"){scene.remove();return;}localStorage.setItem(key,"1");}catch{}const dismiss=()=>{scene.classList.add("pc-scene-out");setTimeout(()=>scene.remove(),1300);};scene.style.pointerEvents="auto";scene.querySelectorAll("*").forEach(node=>{node.style.pointerEvents="none";});let closed=false;const closeScene=()=>{if(closed)return;closed=true;dismiss();document.removeEventListener("pointerdown",closeScene,true);document.removeEventListener("click",closeScene,true);document.removeEventListener("touchstart",closeScene,true);};document.addEventListener("pointerdown",closeScene,true);document.addEventListener("click",closeScene,true);document.addEventListener("touchstart",closeScene,{capture:true,passive:true});scene.setAttribute("role","button");scene.setAttribute("tabindex","0");scene.setAttribute("aria-label","Cliquer pour continuer");scene.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();closeScene();}});setTimeout(closeScene,30000);})();
 </script>
 <script>
 window.showPSGEntranceScene=()=>{
