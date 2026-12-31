@@ -1194,6 +1194,7 @@ loginForm.addEventListener("submit", async (event) => {
  const submitButton=loginForm.querySelector('button[type="submit"]');submitButton.disabled=true;submitButton.textContent="Connexion sécurisée…";loginError.style.display="none";
  try{const client=await window.parisSupabaseReady;let auth=await client.auth.getSession();let session=auth.data.session;if(!session){auth=await client.auth.signInAnonymously();if(auth.error)throw auth.error;session=auth.data.session;}const profile=await client.from("profiles").upsert({id:session.user.id,pseudo},{onConflict:"id"}).select("id").single();if(profile.error)throw profile.error;window.parisSupabaseUser=session.user;const recent=await client.from("messages").select("id,room_id,user_id,pseudo,content,created_at").order("created_at",{ascending:false}).limit(500);if(recent.error)throw recent.error;recent.data.reverse().forEach(row=>{const list=(messages[row.room_id]??=[]);if(!list.some(m=>m[4]===row.id))list.push([row.pseudo,row.pseudo.charAt(0).toUpperCase(),row.content,new Date(row.created_at).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}),row.id]);});localStorage.setItem("pc_messages",JSON.stringify(messages));if(!window.parisRealtimeChannel){window.parisRealtimeChannel=client.channel("paris-connect-live-messages").on("postgres_changes",{event:"INSERT",schema:"public",table:"messages"},payload=>{const row=payload.new;if(row.user_id===window.parisSupabaseUser?.id)return;const list=(messages[row.room_id]??=[]);if(list.some(m=>m[4]===row.id))return;list.push([row.pseudo,row.pseudo.charAt(0).toUpperCase(),row.content,new Date(row.created_at).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}),row.id]);localStorage.setItem("pc_messages",JSON.stringify(messages));if(active===row.room_id&&document.getElementById("messages"))render();}).subscribe();}}catch(error){console.error("Paris Connect auth:",error);loginError.textContent="Connexion serveur refusée : "+(error.message||"vérifie la configuration Auth Supabase.");loginError.style.display="block";submitButton.disabled=false;submitButton.textContent="Réessayer la connexion";return;}
  recordSiteEntry(pseudo);
+ active="accueil";
  sessionStorage.setItem("pc_pseudo", pseudo);
  document.getElementById("profilePseudo").textContent = pseudo;
  document.querySelector(".profile .avatar").textContent = pseudo.charAt(0).toUpperCase();
@@ -1213,10 +1214,16 @@ updateUnreadBadges();
 initUpdateNotifications();
 const savedPseudo = sessionStorage.getItem("pc_pseudo");
 if (savedPseudo) {
+ active="accueil";
  document.getElementById("profilePseudo").textContent = savedPseudo;
  document.querySelector(".profile .avatar").textContent = prefs.accountAvatar||prefs.profileAvatar||savedPseudo.charAt(0).toUpperCase();document.querySelector(".profile .avatar").style.background=prefs.profileColor||"";applyAccountIdentity(prefs);
  loginOverlay.style.display = "none";
+ loginOverlay.style.pointerEvents = "none";
+ loginOverlay.setAttribute("aria-hidden","true");
  appShell.style.display = "block";
+ appShell.style.pointerEvents = "auto";
+ appShell.removeAttribute("inert");
+ render();
  window.parisSupabaseReady.then(async client=>{const auth=await client.auth.getSession();if(!auth.data.session)return;window.parisSupabaseUser=auth.data.session.user;const recent=await client.from("messages").select("id,room_id,user_id,pseudo,content,created_at").order("created_at",{ascending:false}).limit(500);if(recent.error)return;recent.data.reverse().forEach(row=>{const list=(messages[row.room_id]??=[]);if(!list.some(m=>m[4]===row.id))list.push([row.pseudo,row.pseudo.charAt(0).toUpperCase(),row.content,new Date(row.created_at).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}),row.id]);});localStorage.setItem("pc_messages",JSON.stringify(messages));if(!window.parisRealtimeChannel)window.parisRealtimeChannel=client.channel("paris-connect-live-messages").on("postgres_changes",{event:"INSERT",schema:"public",table:"messages"},payload=>{const row=payload.new;if(row.user_id===window.parisSupabaseUser?.id)return;const list=(messages[row.room_id]??=[]);if(list.some(m=>m[4]===row.id))return;list.push([row.pseudo,row.pseudo.charAt(0).toUpperCase(),row.content,new Date(row.created_at).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}),row.id]);localStorage.setItem("pc_messages",JSON.stringify(messages));if(active===row.room_id&&document.getElementById("messages"))render();}).subscribe();}).catch(error=>console.warn("Supabase session",error));
 }
 
