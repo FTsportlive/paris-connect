@@ -1332,7 +1332,10 @@ function renderParisWeather(host){
  };
  refresh.onclick=load;load();
  if(window.pcWeatherTimer)clearInterval(window.pcWeatherTimer);
- window.pcWeatherTimer=setInterval(()=>{if(document.visibilityState==="visible"&&active==="meteo")load();},600000);
+ window.pcWeatherTimer=setInterval(()=>{if(document.visibilityState==="visible"&&active==="meteo")load();},300000);
+ if(window.pcWeatherVisibilityHandler)document.removeEventListener("visibilitychange",window.pcWeatherVisibilityHandler);
+ window.pcWeatherVisibilityHandler=()=>{if(document.visibilityState==="visible"&&active==="meteo")load();};
+ document.addEventListener("visibilitychange",window.pcWeatherVisibilityHandler);
 }
 function render(){
  document.querySelectorAll(".channel").forEach(b=>b.classList.toggle("active",b.dataset.room===active));
