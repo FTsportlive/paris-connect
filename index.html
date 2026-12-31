@@ -548,14 +548,51 @@ body.pc-high-contrast{--line:#8298ba;--muted:#c5d2e6}
 body.pc-high-contrast .muted,body.pc-high-contrast .setting-note,body.pc-high-contrast .event p{color:#d5e0f1}
 
 
-/* Avis de mise à jour : écran bloquant réservé aux nouveaux visiteurs */
-#pcUpdateGate{position:fixed;inset:0;z-index:2147483647;display:none;align-items:center;justify-content:center;padding:22px;background:radial-gradient(circle at 15% 15%,#17458a99,transparent 42%),radial-gradient(circle at 85% 85%,#a8173f88,transparent 40%),#030712;}
-#pcUpdateGate .pc-update-card{width:min(440px,100%);padding:28px 22px;text-align:center;background:linear-gradient(145deg,#13294b,#111b31 60%,#35152b);border:1px solid #5476a8;border-radius:20px;box-shadow:0 24px 90px #000b;}
-#pcUpdateGate .pc-update-icon{font-size:38px;margin-bottom:10px}#pcUpdateGate h2{margin:0 0 12px;font-size:clamp(20px,5vw,25px)}#pcUpdateGate p{margin:0 0 20px;color:#d0dced;line-height:1.55;font-size:14px}#pcUpdateGate button{width:100%;min-height:48px;font-weight:800;font-size:14px}
-body.pc-update-locked{overflow-y:auto!important;overflow-x:hidden!important;touch-action:pan-y!important}body.pc-update-locked>*:not(#pcUpdateGate){pointer-events:none!important;user-select:none!important}body.pc-update-locked #pcUpdateGate{pointer-events:none!important;touch-action:pan-y!important}body.pc-update-locked #pcUpdateGate .pc-update-card{pointer-events:auto!important;touch-action:pan-y!important}
+/* Avis de mise à jour Paris Connect — affiché avant l'écran de connexion */
+#pcUpdateGate{position:fixed;inset:0;z-index:2147483647;display:none;align-items:center;justify-content:center;padding:20px;overflow-y:auto;background:radial-gradient(ellipse at 12% 10%,#2457a8 0,transparent 38%),radial-gradient(ellipse at 88% 90%,#c51e3a 0,transparent 38%),linear-gradient(145deg,#07152d 0%,#101b35 52%,#260f20 100%);}
+#pcUpdateGate:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.16;background-image:linear-gradient(120deg,transparent 48%,#fff 49%,transparent 50%);background-size:34px 34px}
+#pcUpdateGate .pc-update-card{position:relative;width:min(470px,100%);padding:30px 24px 25px;text-align:center;background:linear-gradient(150deg,#102b53 0%,#101a30 58%,#3a1428 100%);border:1px solid #8da9d8;border-radius:24px;box-shadow:0 28px 100px #000c,0 0 34px #2457a855;overflow:hidden}
+#pcUpdateGate .pc-update-card:before{content:"";display:block;height:6px;margin:-30px -24px 23px;background:linear-gradient(90deg,#173b83 0 33.33%,#fff 33.33% 66.66%,#e52b43 66.66% 100%)}
+#pcUpdateGate .pc-update-brand{display:inline-flex;align-items:center;gap:8px;margin-bottom:17px;padding:7px 13px;border:1px solid #ffffff35;border-radius:999px;background:#ffffff0d;color:#eaf1ff;font-size:10px;font-weight:900;letter-spacing:2px}
+#pcUpdateGate .pc-update-icon{font-size:56px;line-height:1;margin:2px 0 16px;filter:drop-shadow(0 5px 12px #0008)}
+#pcUpdateGate h2{margin:0 0 13px;color:#fff;font-size:clamp(21px,5vw,27px);line-height:1.2;font-weight:900;text-shadow:0 2px 15px #0008}
+#pcUpdateGate p{margin:0 0 22px;color:#d5e1f5;line-height:1.6;font-size:14px}
+#pcUpdateGate .pc-update-paris{margin:0 0 20px;color:#b9c9e6;font-size:11px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase}
+#pcUpdateGate button{width:100%;min-height:52px;font-weight:900;font-size:15px;border:1px solid #ffffff55;box-shadow:0 8px 25px #0005;background:linear-gradient(100deg,#174a9a,#245db1 48%,#d92343)!important}
+body.pc-update-locked{overflow-y:auto!important;overflow-x:hidden!important;touch-action:pan-y!important}
+body.pc-update-locked>*:not(#pcUpdateGate){pointer-events:none!important;user-select:none!important}
+body.pc-update-locked #pcUpdateGate{pointer-events:none!important;touch-action:pan-y!important}
+body.pc-update-locked #pcUpdateGate .pc-update-card{pointer-events:auto!important;touch-action:pan-y!important}
+@media(max-width:480px){#pcUpdateGate{padding:14px}#pcUpdateGate .pc-update-card{padding:25px 19px 21px;border-radius:20px}#pcUpdateGate .pc-update-card:before{margin:-25px -19px 20px}}
+
 </style>
 </head>
-<body>
+<body>\n<div id="pcUpdateGate" role="dialog" aria-modal="true" aria-labelledby="pcUpdateTitle">
+ <div class="pc-update-card"><div class="pc-update-brand">🇫🇷 PARIS CONNECT</div><div class="pc-update-icon">🗼</div><h2 id="pcUpdateTitle">Mise à jours terminé, Veuillez rafraîchir la page</h2><p>Une grande mise à niveau de Paris Connect est disponible. Actualise la page pour profiter de la nouvelle version.</p><div class="pc-update-paris">Paris • Île-de-France • Communauté</div><button class="primary" id="pcUpdateRefresh" type="button">↻ Rafraîchir la page</button></div>
+</div>
+
+<div id="pcUpdateGate" role="dialog" aria-modal="true" aria-labelledby="pcUpdateTitle">
+ <div class="pc-update-card"><div class="pc-update-icon">🔴🔵</div><h2 id="pcUpdateTitle">Mise à jours terminé, Veuillez rafraîchir la page</h2><p>Une grande mise à niveau de Paris Connect est disponible. Actualise la page pour profiter de la nouvelle version.</p><button class="primary" id="pcUpdateRefresh" type="button">↻ Rafraîchir la page</button></div>
+</div>
+
+<script>
+(()=>{
+ const gate=document.getElementById("pcUpdateGate");
+ const refresh=document.getElementById("pcUpdateRefresh");
+ if(!gate||!refresh)return;
+ const noticeKey="pc_update_notice_2026_12_31_seen";
+ const expiresAt=new Date("2027-01-30T23:59:59+01:00").getTime();
+ try{
+  if(Date.now()<=expiresAt&&!localStorage.getItem(noticeKey)){
+   gate.style.display="flex";document.body.classList.add("pc-update-locked");
+  }
+ }catch(e){if(Date.now()<=expiresAt){gate.style.display="flex";document.body.classList.add("pc-update-locked");}}
+ refresh.addEventListener("click",()=>{
+  try{localStorage.setItem(noticeKey,"1");}catch(e){}
+  window.location.reload();
+ });
+})();
+</script>\n
 <div class="login-overlay" id="loginOverlay">
  <form class="login-box" id="loginForm">
   <div class="login-mark"><div class="logo">✦</div><div><h1>PARIS CONNECT</h1><div class="muted">LA COMMUNAUTÉ PARISIENNE</div></div></div>
@@ -1302,32 +1339,5 @@ render();
 
 </script>
 
-<div id="pcUpdateGate" role="dialog" aria-modal="true" aria-labelledby="pcUpdateTitle">
- <div class="pc-update-card"><div class="pc-update-icon">🔴🔵</div><h2 id="pcUpdateTitle">Mise à jours terminé, Veuillez rafraîchir la page</h2><p>Une grande mise à niveau de Paris Connect est disponible. Actualise la page pour profiter de la nouvelle version.</p><button class="primary" id="pcUpdateRefresh" type="button">↻ Rafraîchir la page</button></div>
-</div>
 
-<div id="pcUpdateGate" role="dialog" aria-modal="true" aria-labelledby="pcUpdateTitle">
- <div class="pc-update-card"><div class="pc-update-icon">🔴🔵</div><h2 id="pcUpdateTitle">Mise à jours terminé, Veuillez rafraîchir la page</h2><p>Une grande mise à niveau de Paris Connect est disponible. Actualise la page pour profiter de la nouvelle version.</p><button class="primary" id="pcUpdateRefresh" type="button">↻ Rafraîchir la page</button></div>
-</div>
-
-<script>
-(()=>{
- const gate=document.getElementById("pcUpdateGate");
- const refresh=document.getElementById("pcUpdateRefresh");
- if(!gate||!refresh)return;
- const noticeKey="pc_update_notice_2026_12_31_seen";
- const expiresAt=new Date("2027-01-30T23:59:59+01:00").getTime();
- let alreadyKnown=false;
- try{
-  alreadyKnown=!!(sessionStorage.getItem("pc_pseudo")||localStorage.getItem("pc_account_first_seen")||Object.keys(localStorage).some(k=>k.startsWith("pc_user_preferences_")));
-  if(Date.now()<=expiresAt&&!alreadyKnown&&!localStorage.getItem(noticeKey)){
-   gate.style.display="flex";document.body.classList.add("pc-update-locked");
-  }
- }catch(e){if(Date.now()<=expiresAt){gate.style.display="flex";document.body.classList.add("pc-update-locked");}}
- refresh.addEventListener("click",()=>{
-  try{localStorage.setItem(noticeKey,"1");}catch(e){}
-  window.location.reload();
- });
-})();
-</script>
 </body></html>
