@@ -761,6 +761,25 @@ main{min-width:0;min-height:0}
   button{min-height:38px}
 }
 
+
+/* Navigation mobile : tiroir lisible, toujours au-dessus du contenu */
+@media(max-width:680px){
+  body.mobile-nav-open{overflow:hidden}
+  body.mobile-nav-open::after{content:"";position:fixed;inset:0;background:rgba(2,7,18,.68);z-index:90}
+  .sidebar{z-index:100!important;width:min(86vw,330px)!important;max-width:330px;padding:14px 12px calc(22px + env(safe-area-inset-bottom));}
+  .sidebar.open{display:flex!important;transform:translateX(0);visibility:visible}
+  .sidebar:not(.open){display:flex!important;transform:translateX(-105%);visibility:hidden;pointer-events:none}
+  .sidebar{transition:transform .22s ease,visibility .22s ease}
+  .mobile-menu{position:relative;z-index:110;min-width:42px;min-height:42px;flex:0 0 42px}
+  .topbar{position:relative;z-index:5}
+  .sidebar nav{overflow:visible;padding-bottom:12px}
+  .sidebar .channel{min-height:44px;padding:10px 11px;font-size:14px}
+  .sidebar .group-title{margin-top:13px}
+}
+@media(max-width:680px) and (prefers-reduced-motion:reduce){
+  .sidebar{transition:none}
+}
+
 </style>
 
 <style id="paris-connect-login-final">
@@ -1673,7 +1692,7 @@ function messageHTML(m,kind,index,room){
  const body=escapeHTML(m[2]).replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener noreferrer" style="color:#9fc0ff;text-decoration:underline">$1</a>').replace(/\n/g,"<br>");
  return '<div class="message"><div class="avatar" style="background:'+(colors[m[1]]||"#536987")+'">'+escapeHTML(m[1])+'</div><div style="flex:1;min-width:0"><div class="msg-meta"><strong style="'+nameStyle+'">'+escapeHTML(m[0])+'</strong> <span class="team-tag">'+escapeHTML(team)+'</span><time>'+escapeHTML(m[3]||"")+'</time><button type="button" data-delete-message data-room="'+room+'" data-kind="'+kind+'" data-index="'+index+'" style="margin-left:10px;background:transparent;border:0;color:#ff8793;font-size:11px;cursor:pointer">Supprimer</button></div><div class="msg-text">'+body+'</div></div></div>';
 }
-function switchRoom(r){active=r;clearUnread(r);render();document.getElementById("sidebar").classList.remove("open");}
+function switchRoom(r){active=r;clearUnread(r);render();closeMobileNavigation();}
 // Navigation des salons : délégation d'événement robuste (desktop et mobile).
 document.querySelectorAll(".channel").forEach(b=>b.removeAttribute("onclick"));
 document.addEventListener("click",event=>{
@@ -1688,7 +1707,12 @@ document.querySelectorAll("#sidebar .channel").forEach(button=>{
  button.style.pointerEvents="auto";
  button.setAttribute("role","button");
 });
-document.getElementById("menuBtn").onclick=()=>document.getElementById("sidebar").classList.toggle("open");
+function closeMobileNavigation(){const sidebar=document.getElementById("sidebar"),button=document.getElementById("menuBtn");sidebar.classList.remove("open");document.body.classList.remove("mobile-nav-open");button.setAttribute("aria-expanded","false");button.textContent="☰";}
+ function toggleMobileNavigation(){const sidebar=document.getElementById("sidebar"),button=document.getElementById("menuBtn"),open=!sidebar.classList.contains("open");sidebar.classList.toggle("open",open);document.body.classList.toggle("mobile-nav-open",open);button.setAttribute("aria-expanded",String(open));button.textContent=open?"✕":"☰";}
+ const mobileMenuButton=document.getElementById("menuBtn");mobileMenuButton.setAttribute("aria-label","Ouvrir le menu des salons");mobileMenuButton.setAttribute("aria-controls","sidebar");mobileMenuButton.setAttribute("aria-expanded","false");mobileMenuButton.onclick=toggleMobileNavigation;
+ document.addEventListener("click",event=>{if(document.body.classList.contains("mobile-nav-open")&&!event.target.closest("#sidebar")&&!event.target.closest("#menuBtn"))closeMobileNavigation();});
+ document.addEventListener("keydown",event=>{if(event.key==="Escape")closeMobileNavigation();});
+ window.addEventListener("resize",()=>{if(window.innerWidth>680)closeMobileNavigation();});
 function openModal(title,body){document.getElementById("modalBody").innerHTML=`<h2>${title}</h2>${body}`;document.getElementById("modalBackdrop").style.display="grid";}
 document.getElementById("closeModal").onclick=()=>document.getElementById("modalBackdrop").style.display="none";
 document.getElementById("modalBackdrop").onclick=e=>{if(e.target.id==="modalBackdrop")e.currentTarget.style.display="none"};
