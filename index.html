@@ -687,6 +687,59 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
  .login-community-tags{margin-bottom:17px}
 }
 </style>
+
+<style id="paris-connect-login-final">
+/* Écran de connexion — décor parisien visible, dernière couche de styles */
+html body .login-overlay{
+ position:fixed!important;inset:0!important;z-index:20!important;display:grid!important;place-items:center!important;
+ padding:24px!important;overflow:hidden!important;isolation:isolate!important;
+ background:
+  linear-gradient(90deg,rgba(4,12,27,.82),rgba(4,12,27,.62) 48%,rgba(5,10,23,.78)),
+  linear-gradient(180deg,rgba(5,12,27,.2),rgba(5,12,27,.45)),
+  url("https://sete.toureiffel.paris/sites/default/files/styles/1200x630/public/2023-01/Vue%20Panoramique%20Tour%20violet.jpg?itok=AN4-lagg") center 48%/cover no-repeat,
+  linear-gradient(135deg,#071a36,#160d20)!important;
+}
+html body .login-overlay:before{
+ content:""!important;position:absolute!important;inset:0!important;z-index:-1!important;pointer-events:none!important;opacity:.5!important;
+ background-image:radial-gradient(circle,#dceaff 1px,transparent 1.7px),linear-gradient(115deg,transparent 35%,rgba(24,103,206,.13) 50%,rgba(225,35,69,.13) 70%,transparent 84%)!important;
+ background-size:56px 56px,100% 100%!important;
+}
+html body .login-overlay:after{
+ content:"PARIS · 75 · ÎLE-DE-FRANCE"!important;position:absolute!important;z-index:-1!important;left:50%!important;right:auto!important;bottom:3vh!important;transform:translateX(-50%)!important;
+ width:max-content!important;max-width:96vw!important;color:rgba(232,241,255,.1)!important;font-size:clamp(28px,7vw,100px)!important;font-weight:950!important;letter-spacing:.13em!important;white-space:nowrap!important;pointer-events:none!important;line-height:1!important;
+}
+html body .login-overlay .login-box{
+ width:min(500px,100%)!important;padding:clamp(25px,4vw,38px)!important;position:relative!important;z-index:2!important;
+ border:1px solid rgba(176,207,255,.38)!important;border-radius:26px!important;
+ background:linear-gradient(145deg,rgba(8,24,48,.94),rgba(7,15,31,.91) 60%,rgba(39,12,29,.92))!important;
+ box-shadow:0 32px 100px rgba(0,0,0,.68),0 0 0 1px rgba(255,255,255,.07),0 0 70px rgba(32,111,220,.2)!important;
+ backdrop-filter:blur(20px)!important;-webkit-backdrop-filter:blur(20px)!important;
+}
+html body .login-overlay .login-box:before{height:4px!important;left:24px!important;right:24px!important;border-radius:0 0 8px 8px!important;background:linear-gradient(90deg,#1765c9 0 33.33%,#fff 33.33% 66.66%,#e52d4e 66.66%)!important}
+html body .login-overlay .login-mark .logo{width:56px!important;height:56px!important;border-radius:17px!important;background:linear-gradient(145deg,#1765c9,#e52d4e)!important;box-shadow:0 10px 32px rgba(27,105,210,.48),inset 0 1px 0 rgba(255,255,255,.4)!important}
+html body .login-overlay .login-box h1{font-size:clamp(24px,4vw,30px)!important;letter-spacing:1.5px!important;font-weight:950!important}
+html body .login-overlay .login-mark .muted{color:#c3d6f4!important;font-size:10px!important;letter-spacing:2px!important;font-weight:850!important}
+html body .login-overlay .login-paris-eyebrow{margin-top:16px!important;padding:8px 12px!important;border:1px solid rgba(135,178,239,.4)!important;border-radius:999px!important;background:rgba(23,66,119,.62)!important;color:#e0edff!important;font-size:10px!important;letter-spacing:1px!important}
+html body .login-overlay .login-box>p:not(.login-help){color:#d1dced!important;font-size:14px!important;line-height:1.65!important;margin:12px 0 19px!important}
+html body .login-overlay .login-community-tags{gap:8px!important;margin-bottom:24px!important}
+html body .login-overlay .login-community-tags span{padding:8px 11px!important;border-radius:11px!important;border:1px solid rgba(130,166,218,.35)!important;background:linear-gradient(135deg,rgba(28,59,99,.9),rgba(15,35,62,.94))!important;color:#edf4ff!important;font-size:11px!important}
+html body .login-overlay .login-box label{color:#f0f5ff!important;font-size:12px!important;margin-bottom:9px!important}
+html body .login-overlay .login-box input{min-height:52px!important;padding:14px 16px!important;border-radius:13px!important;border:1px solid #58749a!important;background:rgba(4,14,30,.94)!important;color:#fff!important}
+html body .login-overlay .login-box input:focus{border-color:#70aaff!important;box-shadow:0 0 0 4px rgba(57,133,255,.2)!important}
+html body .login-overlay .login-box button.primary{min-height:52px!important;margin-top:16px!important;border-radius:13px!important;background:linear-gradient(100deg,#1764bd,#3159b8 48%,#d52b50)!important;box-shadow:0 12px 30px rgba(21,87,170,.45),inset 0 1px 0 rgba(255,255,255,.35)!important;font-weight:900!important}
+html body .login-overlay .login-help{color:#b4c5df!important;font-size:11px!important;line-height:1.55!important}
+@media(max-width:600px){
+ html body .login-overlay{padding:16px!important;background-position:center,center,58% center,center!important}
+ html body .login-overlay .login-box{width:min(100%,470px)!important;padding:25px 21px!important;border-radius:22px!important}
+ html body .login-overlay .login-box h1{font-size:23px!important}
+ html body .login-overlay .login-community-tags{gap:6px!important}
+ html body .login-overlay .login-community-tags span{font-size:10px!important;padding:7px 9px!important}
+}
+@media(max-height:700px) and (max-width:600px){
+ html body .login-overlay{align-items:start!important;overflow-y:auto!important}
+ html body .login-overlay .login-box{margin:auto 0!important}
+}
+</style>
 </head>
 <body>
 <div class="login-overlay" id="loginOverlay">
