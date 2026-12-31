@@ -597,13 +597,35 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
 @media(hover:hover){button,a{touch-action:manipulation}}
 
+
+/* Identité Parisienne — écran de connexion communautaire */
+.login-overlay{isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 18% 18%,#174b8a88 0,transparent 38%),radial-gradient(ellipse at 82% 78%,#b51f3b66 0,transparent 40%),linear-gradient(145deg,#050b18 0%,#0b1931 52%,#1b1020 100%)}
+.login-overlay:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.22;background-image:radial-gradient(circle,#fff 0 1px,transparent 1.8px);background-size:47px 47px;mask-image:linear-gradient(#000,transparent 92%)}
+.login-overlay:after{content:"🗼";position:absolute;z-index:-1;right:clamp(-35px,5vw,90px);bottom:-.18em;font-size:clamp(170px,32vw,390px);line-height:1;opacity:.07;filter:grayscale(1);transform:rotate(-5deg);pointer-events:none}
+.login-box{position:relative;overflow:hidden;width:min(470px,100%);padding:clamp(23px,5vw,34px);background:linear-gradient(150deg,rgba(17,42,78,.97),rgba(10,19,37,.98) 62%,rgba(49,17,37,.97));border:1px solid rgba(151,187,242,.38);border-radius:24px;box-shadow:0 30px 100px #000b,0 0 48px #245eaa33}
+.login-box:before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,#17469b 0 33.33%,#fff 33.33% 66.66%,#e52b43 66.66%)}
+.login-mark{margin-top:5px;gap:14px}.login-mark .logo{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(145deg,#174b91,#e52b43);box-shadow:0 0 25px #347bd966;font-size:25px}
+.login-box h1{font-size:clamp(24px,5vw,29px);font-weight:950;letter-spacing:.045em;text-shadow:0 0 18px #3a78ce55}
+.login-mark .muted{margin-top:4px;color:#b9cceb!important;font-size:10px;letter-spacing:.16em;font-weight:850}
+.login-paris-eyebrow{display:inline-flex;margin:22px 0 0;padding:7px 10px;border:1px solid #6d91c955;border-radius:999px;background:#18345b;color:#c5d9ff;font-size:9px;font-weight:950;letter-spacing:.12em}
+.login-box p{color:#c0cde1;font-size:13px;line-height:1.65;margin:10px 0 18px}
+.login-community-tags{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 22px}
+.login-community-tags span{padding:7px 9px;border-radius:9px;background:#172b49;border:1px solid #38577f;color:#dbe8ff;font-size:10px;font-weight:800}
+.login-box label{color:#eaf1ff;font-size:11px;letter-spacing:.04em}
+.login-box input{background:#071326;border-color:#3a5278;padding:14px;border-radius:12px}
+.login-box input:focus{border-color:#82b5ff;box-shadow:0 0 0 3px #478cff22}
+.login-box button.primary{min-height:48px;border-radius:12px;background:linear-gradient(100deg,#174b91,#245fa9 48%,#b51f3b);box-shadow:0 8px 24px #123e7955;font-weight:900;letter-spacing:.02em}
+.login-box button.primary:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.login-help{color:#aebed6!important}
+@media(max-width:480px){.login-overlay{padding:14px}.login-box{border-radius:19px}.login-community-tags{gap:5px}.login-community-tags span{font-size:9px}}
+
 </style>
 </head>
 <body>
 <div class="login-overlay" id="loginOverlay">
  <form class="login-box" id="loginForm">
   <div class="login-mark"><div class="logo">✦</div><div><h1>PARIS CONNECT</h1><div class="muted">LA COMMUNAUTÉ PARISIENNE</div></div></div>
-  <p>Entre avec ton pseudo pour rejoindre les salons publics de la communauté.</p>
+  <div class="login-paris-eyebrow">🗼 PARIS · ÎLE-DE-FRANCE · COMMUNAUTÉ</div><p>Retrouve les Parisiens, échange avec la communauté, partage tes bons plans et vis ta passion du PSG.</p><div class="login-community-tags"><span>💬 Discussions</span><span>🔴🔵 Supporters</span><span>📍 Bons plans</span></div>
   <label for="loginPseudo">Ton pseudo</label>
   <input id="loginPseudo" maxlength="20" autocomplete="nickname" placeholder="Ex. Parisien75" required>
   <div class="login-help" style="margin:8px 0 0!important">ADMIN_PSG est réservé aux admins.</div>
