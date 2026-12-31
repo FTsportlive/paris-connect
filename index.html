@@ -552,7 +552,7 @@ body.pc-high-contrast .muted,body.pc-high-contrast .setting-note,body.pc-high-co
 #pcUpdateGate{position:fixed;inset:0;z-index:2147483647;display:none;align-items:center;justify-content:center;padding:22px;background:radial-gradient(circle at 15% 15%,#17458a99,transparent 42%),radial-gradient(circle at 85% 85%,#a8173f88,transparent 40%),#030712;}
 #pcUpdateGate .pc-update-card{width:min(440px,100%);padding:28px 22px;text-align:center;background:linear-gradient(145deg,#13294b,#111b31 60%,#35152b);border:1px solid #5476a8;border-radius:20px;box-shadow:0 24px 90px #000b;}
 #pcUpdateGate .pc-update-icon{font-size:38px;margin-bottom:10px}#pcUpdateGate h2{margin:0 0 12px;font-size:clamp(20px,5vw,25px)}#pcUpdateGate p{margin:0 0 20px;color:#d0dced;line-height:1.55;font-size:14px}#pcUpdateGate button{width:100%;min-height:48px;font-weight:800;font-size:14px}
-body.pc-update-locked{overflow:hidden!important;touch-action:none!important}body.pc-update-locked>*:not(#pcUpdateGate){pointer-events:none!important;user-select:none!important}
+body.pc-update-locked{overflow-y:auto!important;overflow-x:hidden!important;touch-action:pan-y!important}body.pc-update-locked>*:not(#pcUpdateGate){pointer-events:none!important;user-select:none!important}body.pc-update-locked #pcUpdateGate{pointer-events:none!important;touch-action:pan-y!important}body.pc-update-locked #pcUpdateGate .pc-update-card{pointer-events:auto!important;touch-action:pan-y!important}
 </style>
 </head>
 <body>
