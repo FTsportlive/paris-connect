@@ -827,7 +827,7 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.min.js" defer></script>
 <script>
 const PARIS_SUPABASE_URL="https://xoscinzguetrjgmiunoa.supabase.co";
-const PARIS_SUPABASE_KEY="sb_publishable_7dt-G9G03sl1EbOC9G03sl1EbOCqDL13w_0fviMjTa";
+const PARIS_SUPABASE_KEY="sb_publishable_7dt-G9G03sl1EbOCqDL13w_0fviMjTa";
 window.parisSupabaseReady=new Promise((resolve,reject)=>{const start=()=>{if(!window.supabase||!window.supabase.createClient){reject(new Error("SDK Supabase indisponible"));return;}window.parisSupabase=window.supabase.createClient(PARIS_SUPABASE_URL,PARIS_SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});resolve(window.parisSupabase);};if(window.supabase&&window.supabase.createClient)start();else{const t=setInterval(()=>{if(window.supabase&&window.supabase.createClient){clearInterval(t);start();}},25);setTimeout(()=>{clearInterval(t);if(!window.parisSupabase)reject(new Error("Délai de chargement Supabase dépassé"));},10000);}});
 </script>
 <script>
