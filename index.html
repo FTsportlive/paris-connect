@@ -848,6 +848,20 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
 @keyframes psgUltraOrbit{to{transform:rotate(360deg)}}@keyframes psgUltraFlash{to{opacity:.35;transform:scale(1.12)}}@keyframes psgUltraTifo{from{opacity:0;transform:translate(-50%,-30px) rotate(-5deg)}to{opacity:1;transform:translate(-50%,0) rotate(-2deg)}}@keyframes psgUltraRise{from{opacity:0;transform:translateY(25px) scale(.9);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}@keyframes psgUltraPulse{50%{transform:scale(1.09);filter:drop-shadow(0 0 36px #e32643)}}@keyframes psgUltraSmoke{to{transform:scale(1.3) translateY(-20px);opacity:.5}}@keyframes psgUltraSparks{to{background-position:0 -160px,40px -210px,80px -120px}}
 @media(prefers-reduced-motion:reduce){#psgEntranceScene *,#psgEntranceScene:before{animation:none!important;transition:none!important}}
 </style>
+<style>
+#parisWelcomeScene{position:fixed;inset:0;z-index:2147482500;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 65%,#153d78,#071329 60%,#02050d);color:#fff;cursor:pointer;opacity:1;transition:opacity .85s ease,visibility .85s ease}
+#parisWelcomeScene.out{opacity:0;visibility:hidden;pointer-events:none}
+#parisWelcomeScene:before{content:"";position:absolute;inset:-45%;background:conic-gradient(from 0deg,transparent 0 32%,#1760b855 40%,transparent 48% 62%,#e3264355 70%,transparent 78%);filter:blur(55px);animation:pcWelcomeOrbit 9s linear infinite}
+#parisWelcomeScene .pc-welcome-card{position:relative;z-index:2;width:min(680px,92vw);padding:36px 22px;text-align:center;animation:pcWelcomeRise .8s ease both}
+#parisWelcomeScene .pc-welcome-icon{font-size:clamp(58px,12vw,96px);filter:drop-shadow(0 0 25px #589cff);animation:pcWelcomePulse 1.6s ease-in-out infinite}
+#parisWelcomeScene .pc-welcome-kicker{margin:18px 0 10px;color:#b9d1ff;font-size:11px;font-weight:950;letter-spacing:.3em}
+#parisWelcomeScene h2{margin:0;font-size:clamp(25px,6vw,48px);font-weight:1000;text-shadow:0 0 24px #246ad4}
+#parisWelcomeScene .pc-welcome-pseudo{display:inline-block;margin-top:14px;padding:10px 20px;border:1px solid #9bbcff88;border-radius:999px;background:linear-gradient(100deg,#123b78,#4b1732);font-size:clamp(18px,4vw,27px);font-weight:950;box-shadow:0 0 28px #1d5bb866;overflow-wrap:anywhere}
+#parisWelcomeScene p{margin:17px 0 0;color:#e0e9fa;font-size:12px;letter-spacing:.12em;font-weight:850}
+#parisWelcomeScene .pc-welcome-stripe{height:5px;width:min(240px,65vw);margin:24px auto 0;background:linear-gradient(90deg,#17469b 0 33%,#fff 33% 66%,#e52b43 66%);box-shadow:0 0 18px #659cff}
+@keyframes pcWelcomeOrbit{to{transform:rotate(360deg)}}@keyframes pcWelcomeRise{from{opacity:0;transform:translateY(25px) scale(.92);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}@keyframes pcWelcomePulse{50%{transform:scale(1.07);filter:drop-shadow(0 0 34px #e32643)}}
+@media(prefers-reduced-motion:reduce){#parisWelcomeScene *,#parisWelcomeScene:before{animation:none!important;transition:none!important}}
+</style>
 <div id="psgEntranceScene" aria-hidden="true"><div class="ultra-lights"></div><div class="ultra-smoke"></div><div class="ultra-sparks"></div><div class="ultra-crowd"></div><div class="ultra-copy"><div class="ultra-badge">🔴🔵</div><div class="ultra-kicker">PARIS SAINT-GERMAIN · TRIBUNE PARISIENNE</div><h2 id="psgEntranceTitle">ICI C’EST PARIS</h2><p id="psgEntranceLine">LA CAPITALE NE CHANTE PAS À MOITIÉ</p><p class="ultra-enter-hint" style="margin-top:22px;font-size:11px;letter-spacing:.12em;color:#c9dcff">👆 CLIQUE N’IMPORTE OÙ POUR PASSER · OU ATTENDS 30 SECONDES</p><div class="ultra-stripe"></div></div></div>
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.min.js" defer></script>
@@ -1258,6 +1272,7 @@ loginForm.addEventListener("submit", async (event) => {
  appShell.style.pointerEvents = "auto";
  appShell.removeAttribute("inert");
  render();
+ window.showParisWelcomeScene?.(pseudo);
  try{const p=JSON.parse(localStorage.getItem(prefKey)||"{}");if(p.autoplay&&audioPlayer.src)audioPlayer.play().catch(()=>updateMusicStatus("Clique sur Lancer ma musique pour reprendre la lecture."));}catch{}
 });
 updateUnreadBadges();
@@ -1274,6 +1289,7 @@ if (savedPseudo) {
  appShell.style.pointerEvents = "auto";
  appShell.removeAttribute("inert");
  render();
+ window.showParisWelcomeScene?.(savedPseudo);
  window.parisSupabaseReady.then(async client=>{const auth=await client.auth.getSession();if(!auth.data.session)return;window.parisSupabaseUser=auth.data.session.user;const recent=await client.from("messages").select("id,room_id,user_id,pseudo,content,created_at").order("created_at",{ascending:false}).limit(500);if(recent.error)return;recent.data.reverse().forEach(row=>{const list=(messages[row.room_id]??=[]);if(!list.some(m=>m[4]===row.id))list.push([row.pseudo,row.pseudo.charAt(0).toUpperCase(),row.content,new Date(row.created_at).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}),row.id]);});localStorage.setItem("pc_messages",JSON.stringify(messages));if(!window.parisRealtimeChannel)window.parisRealtimeChannel=client.channel("paris-connect-live-messages").on("postgres_changes",{event:"INSERT",schema:"public",table:"messages"},payload=>{const row=payload.new;if(row.user_id===window.parisSupabaseUser?.id)return;const list=(messages[row.room_id]??=[]);if(list.some(m=>m[4]===row.id))return;list.push([row.pseudo,row.pseudo.charAt(0).toUpperCase(),row.content,new Date(row.created_at).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}),row.id]);localStorage.setItem("pc_messages",JSON.stringify(messages));if(active===row.room_id&&document.getElementById("messages"))render();}).subscribe();}).catch(error=>console.warn("Supabase session",error));
 }
 
@@ -1519,5 +1535,21 @@ window.showPSGEntranceScene=()=>{
  el.addEventListener("click",dismiss,{once:true});setTimeout(dismiss,30000);
 };
 window.showPSGEntranceScene();
+</script>
+<script>
+window.showParisWelcomeScene=(pseudo)=>{
+ const old=document.getElementById("parisWelcomeScene");if(old)old.remove();
+ const el=document.createElement("div");el.id="parisWelcomeScene";el.setAttribute("role","button");el.setAttribute("tabindex","0");el.setAttribute("aria-label","Continuer vers Paris Connect");
+ const card=document.createElement("div");card.className="pc-welcome-card";
+ const icon=document.createElement("div");icon.className="pc-welcome-icon";icon.textContent="🔴🔵";
+ const kicker=document.createElement("div");kicker.className="pc-welcome-kicker";kicker.textContent="PARIS CONNECT · ACCÈS CONFIRMÉ";
+ const title=document.createElement("h2");title.textContent="TU ES CONNECTÉ EN TANT QUE";
+ const name=document.createElement("div");name.className="pc-welcome-pseudo";name.textContent="@"+String(pseudo||"Parisien");
+ const hint=document.createElement("p");hint.textContent="CLIQUE N’IMPORTE OÙ POUR ENTRER · OU ATTENDS 30 SECONDES";
+ const stripe=document.createElement("div");stripe.className="pc-welcome-stripe";
+ card.append(icon,kicker,title,name,hint,stripe);el.append(card);document.body.append(el);
+ let closed=false;const close=()=>{if(closed)return;closed=true;el.classList.add("out");setTimeout(()=>el.remove(),900);};
+ el.addEventListener("click",close,{once:true});el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();close();}});setTimeout(close,30000);
+};
 </script>
 </body></html>
