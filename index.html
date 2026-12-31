@@ -828,6 +828,27 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
  <div class="pc-scene-grid"></div><div class="pc-scene-light"></div><div class="pc-scene-particles"></div>
  <div class="pc-scene-card"><div class="pc-scene-emblem">🗼</div><div class="pc-scene-kicker">PARIS CONNECT · LIVE</div><h2>MISE À JOUR TERMINÉE</h2><p>La capitale se reconnecte. Bienvenue dans la nouvelle scène.</p><div class="pc-scene-tricolor"></div></div>
 </div>
+<style>
+/* Entrée PSG ultra — scènes supporters aléatoires */
+#psgEntranceScene{position:fixed;inset:0;z-index:2147482000;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 70%,#123d78,#071329 58%,#02050d);color:#fff;opacity:1;transition:opacity .9s ease,visibility .9s ease}
+#psgEntranceScene.out{opacity:0;visibility:hidden;pointer-events:none}
+#psgEntranceScene:before{content:"";position:absolute;inset:-50%;background:conic-gradient(from 20deg,transparent 0 25%,#1252a855 34%,transparent 42% 59%,#e3264355 68%,transparent 78%);filter:blur(55px);animation:psgUltraOrbit 8s linear infinite}
+#psgEntranceScene .ultra-lights{position:absolute;inset:0;background:linear-gradient(112deg,transparent 15%,#1455a655 35%,transparent 49%),linear-gradient(248deg,transparent 25%,#e3264344 48%,transparent 65%);animation:psgUltraFlash 2.8s ease-in-out infinite alternate}
+#psgEntranceScene .ultra-crowd{position:absolute;bottom:-2px;left:-5%;width:110%;height:34%;opacity:.8;background:radial-gradient(ellipse at 50% 100%,#02040b 0 43%,transparent 44%),repeating-linear-gradient(78deg,transparent 0 12px,#02040b 13px 20px,transparent 21px 34px);clip-path:polygon(0 35%,4% 18%,8% 38%,12% 9%,16% 33%,20% 15%,24% 40%,28% 5%,32% 31%,36% 12%,40% 36%,44% 8%,48% 32%,52% 12%,56% 37%,60% 7%,64% 30%,68% 13%,72% 35%,76% 8%,80% 34%,84% 12%,88% 38%,92% 9%,96% 31%,100% 14%,100% 100%,0 100%)}
+#psgEntranceScene .ultra-tifo{position:absolute;top:13%;left:50%;width:min(720px,94vw);height:26%;transform:translateX(-50%) rotate(-2deg);display:grid;place-items:center;border-top:5px solid #fff;border-bottom:5px solid #e32643;background:linear-gradient(90deg,#0b3270,#102d58 50%,#8d172d);box-shadow:0 12px 50px #0009;animation:psgUltraTifo 1.1s cubic-bezier(.2,.8,.2,1) both}
+#psgEntranceScene .ultra-tifo strong{font-size:clamp(28px,8vw,72px);font-weight:1000;letter-spacing:.1em;text-shadow:4px 5px #071329,0 0 24px #fff8}
+#psgEntranceScene .ultra-copy{position:relative;z-index:3;text-align:center;width:min(760px,94vw);padding:22px;animation:psgUltraRise .8s ease both}
+#psgEntranceScene .ultra-badge{font-size:clamp(58px,12vw,100px);filter:drop-shadow(0 0 24px #559bff);animation:psgUltraPulse 1.3s ease-in-out infinite}
+#psgEntranceScene .ultra-kicker{font-size:11px;letter-spacing:.35em;font-weight:950;color:#b8d2ff;margin:12px 0}
+#psgEntranceScene h2{font-size:clamp(26px,6.5vw,54px);line-height:1.04;margin:0;font-weight:1000;text-shadow:0 0 25px #246ad4,3px 4px #071329}
+#psgEntranceScene p{margin:14px 0 0;color:#e3eaf7;font-size:clamp(12px,2.4vw,16px);font-weight:800;letter-spacing:.08em}
+#psgEntranceScene .ultra-stripe{height:5px;width:min(260px,65vw);margin:22px auto;background:linear-gradient(90deg,#1451a4 0 33%,#fff 33% 66%,#e32643 66%);box-shadow:0 0 22px #619fff}
+#psgEntranceScene .ultra-smoke{position:absolute;inset:0;opacity:.3;background:radial-gradient(ellipse at 15% 75%,#1257b8 0,transparent 35%),radial-gradient(ellipse at 85% 72%,#d51d3b 0,transparent 35%);filter:blur(22px);animation:psgUltraSmoke 3.2s ease-in-out infinite alternate}
+#psgEntranceScene .ultra-sparks{position:absolute;inset:0;opacity:.55;background-image:radial-gradient(circle,#fff 0 1px,transparent 2px),radial-gradient(circle,#ef334e 0 1px,transparent 2px),radial-gradient(circle,#65a6ff 0 1px,transparent 2px);background-size:61px 73px,97px 89px,131px 107px;animation:psgUltraSparks 4s linear infinite}
+@keyframes psgUltraOrbit{to{transform:rotate(360deg)}}@keyframes psgUltraFlash{to{opacity:.35;transform:scale(1.12)}}@keyframes psgUltraTifo{from{opacity:0;transform:translate(-50%,-30px) rotate(-5deg)}to{opacity:1;transform:translate(-50%,0) rotate(-2deg)}}@keyframes psgUltraRise{from{opacity:0;transform:translateY(25px) scale(.9);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}@keyframes psgUltraPulse{50%{transform:scale(1.09);filter:drop-shadow(0 0 36px #e32643)}}@keyframes psgUltraSmoke{to{transform:scale(1.3) translateY(-20px);opacity:.5}}@keyframes psgUltraSparks{to{background-position:0 -160px,40px -210px,80px -120px}}
+@media(prefers-reduced-motion:reduce){#psgEntranceScene *,#psgEntranceScene:before{animation:none!important;transition:none!important}}
+</style>
+<div id="psgEntranceScene" aria-hidden="true"><div class="ultra-lights"></div><div class="ultra-smoke"></div><div class="ultra-sparks"></div><div class="ultra-crowd"></div><div class="ultra-copy"><div class="ultra-badge">🔴🔵</div><div class="ultra-kicker">PARIS SAINT-GERMAIN · TRIBUNE PARISIENNE</div><h2 id="psgEntranceTitle">ICI C’EST PARIS</h2><p id="psgEntranceLine">LA CAPITALE NE CHANTE PAS À MOITIÉ</p><div class="ultra-stripe"></div></div></div>
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.min.js" defer></script>
 <script>
@@ -1237,6 +1258,7 @@ loginForm.addEventListener("submit", async (event) => {
  appShell.style.pointerEvents = "auto";
  appShell.removeAttribute("inert");
  render();
+ window.showPSGEntranceScene?.();
  try{const p=JSON.parse(localStorage.getItem(prefKey)||"{}");if(p.autoplay&&audioPlayer.src)audioPlayer.play().catch(()=>updateMusicStatus("Clique sur Lancer ma musique pour reprendre la lecture."));}catch{}
 });
 updateUnreadBadges();
@@ -1253,6 +1275,7 @@ if (savedPseudo) {
  appShell.style.pointerEvents = "auto";
  appShell.removeAttribute("inert");
  render();
+ window.showPSGEntranceScene?.();
  window.parisSupabaseReady.then(async client=>{const auth=await client.auth.getSession();if(!auth.data.session)return;window.parisSupabaseUser=auth.data.session.user;const recent=await client.from("messages").select("id,room_id,user_id,pseudo,content,created_at").order("created_at",{ascending:false}).limit(500);if(recent.error)return;recent.data.reverse().forEach(row=>{const list=(messages[row.room_id]??=[]);if(!list.some(m=>m[4]===row.id))list.push([row.pseudo,row.pseudo.charAt(0).toUpperCase(),row.content,new Date(row.created_at).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}),row.id]);});localStorage.setItem("pc_messages",JSON.stringify(messages));if(!window.parisRealtimeChannel)window.parisRealtimeChannel=client.channel("paris-connect-live-messages").on("postgres_changes",{event:"INSERT",schema:"public",table:"messages"},payload=>{const row=payload.new;if(row.user_id===window.parisSupabaseUser?.id)return;const list=(messages[row.room_id]??=[]);if(list.some(m=>m[4]===row.id))return;list.push([row.pseudo,row.pseudo.charAt(0).toUpperCase(),row.content,new Date(row.created_at).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}),row.id]);localStorage.setItem("pc_messages",JSON.stringify(messages));if(active===row.room_id&&document.getElementById("messages"))render();}).subscribe();}).catch(error=>console.warn("Supabase session",error));
 }
 
@@ -1475,5 +1498,26 @@ render();
 </script>
 <script>
 (()=>{const scene=document.getElementById("parisUpdateScene");if(!scene)return;const version=typeof APP_VERSION!=="undefined"?APP_VERSION:"paris-connect";const key="pc_live_scene_seen_"+version;try{if(localStorage.getItem(key)==="1"){scene.remove();return;}localStorage.setItem(key,"1");}catch{}const dismiss=()=>{scene.classList.add("pc-scene-out");setTimeout(()=>scene.remove(),1300);};setTimeout(dismiss,4400);})();
+</script>
+<script>
+window.showPSGEntranceScene=()=>{
+ const el=document.getElementById("psgEntranceScene");if(!el)return;
+ const scenes=[
+  ["ICI C’EST PARIS","LA CAPITALE NE CHANTE PAS À MOITIÉ","🔴🔵"],
+  ["TOUS ENSEMBLE","UN SEUL CLUB · UNE SEULE PASSION","🏟️"],
+  ["PARIS EST MAGIQUE","FAIS TREMBLER LES TRIBUNES","✨"],
+  ["LE PARC EN FUSION","ÉCHARPES LEVÉES · VOIX UNIES","🧣"],
+  ["ULTRAS PARISIENS","FIERS DE NOS COULEURS · JAMAIS SILENCIEUX","🔥"],
+  ["ROUGE & BLEU","DE PARIS JUSQU’AU BOUT","🔵🔴"]
+ ];
+ let last=Number(sessionStorage.getItem("pc_last_psg_scene")||-1),n=Math.floor(Math.random()*scenes.length);
+ if(scenes.length>1&&n===last)n=(n+1+Math.floor(Math.random()*(scenes.length-1)))%scenes.length;
+ sessionStorage.setItem("pc_last_psg_scene",String(n));
+ document.getElementById("psgEntranceTitle").textContent=scenes[n][0];
+ document.getElementById("psgEntranceLine").textContent=scenes[n][1];
+ el.querySelector(".ultra-badge").textContent=scenes[n][2];
+ el.classList.remove("out");void el.offsetWidth;
+ setTimeout(()=>{el.classList.add("out");setTimeout(()=>el.remove(),1000);},3900);
+};
 </script>
 </body></html>
