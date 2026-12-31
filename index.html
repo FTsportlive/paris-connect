@@ -1099,7 +1099,20 @@ function messageHTML(m,kind,index,room){
  return '<div class="message"><div class="avatar" style="background:'+(colors[m[1]]||"#536987")+'">'+escapeHTML(m[1])+'</div><div style="flex:1;min-width:0"><div class="msg-meta"><strong style="'+nameStyle+'">'+escapeHTML(m[0])+'</strong> <span class="team-tag">'+escapeHTML(team)+'</span><time>'+escapeHTML(m[3]||"")+'</time><button type="button" data-delete-message data-room="'+room+'" data-kind="'+kind+'" data-index="'+index+'" style="margin-left:10px;background:transparent;border:0;color:#ff8793;font-size:11px;cursor:pointer">Supprimer</button></div><div class="msg-text">'+body+'</div></div></div>';
 }
 function switchRoom(r){active=r;clearUnread(r);render();document.getElementById("sidebar").classList.remove("open");}
-document.querySelectorAll(".channel").forEach(b=>b.addEventListener("click",()=>switchRoom(b.dataset.room)));
+// Navigation des salons : délégation d'événement robuste (desktop et mobile).
+document.querySelectorAll(".channel").forEach(b=>b.removeAttribute("onclick"));
+document.addEventListener("click",event=>{
+ const button=event.target.closest && event.target.closest("#sidebar .channel[data-room]");
+ if(!button)return;
+ event.preventDefault();
+ const room=button.dataset.room;
+ if(!room || !roomInfo[room]){console.warn("Salon inconnu :",room);return;}
+ switchRoom(room);
+},true);
+document.querySelectorAll("#sidebar .channel").forEach(button=>{
+ button.style.pointerEvents="auto";
+ button.setAttribute("role","button");
+});
 document.getElementById("menuBtn").onclick=()=>document.getElementById("sidebar").classList.toggle("open");
 function openModal(title,body){document.getElementById("modalBody").innerHTML=`<h2>${title}</h2>${body}`;document.getElementById("modalBackdrop").style.display="grid";}
 document.getElementById("closeModal").onclick=()=>document.getElementById("modalBackdrop").style.display="none";
