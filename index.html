@@ -476,6 +476,77 @@ body[data-theme="ultra"] .brand .logo { animation:none!important; }
  #settingsOverlay .close{position:sticky;top:0;float:right;z-index:3;min-width:42px;min-height:42px}
  #openSettings{display:inline-flex!important;align-items:center;justify-content:center;min-height:40px;padding:8px 10px}
 }
+
+/* PARIS CONNECT — mise à niveau générale non destructive */
+:root{scroll-behavior:smooth; color-scheme:dark}
+html{min-height:100%;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{min-height:100vh;min-height:100dvh;overscroll-behavior-y:contain}
+button,a,input,select,textarea{ -webkit-tap-highlight-color:transparent}
+button{transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #8db5ff;outline-offset:3px}
+button:disabled{opacity:.55;cursor:not-allowed}
+::selection{background:#477cff66;color:#fff}
+*{scrollbar-width:thin;scrollbar-color:#45618c #0b1425}
+*::-webkit-scrollbar{width:8px;height:8px}
+*::-webkit-scrollbar-track{background:#0b1425}
+*::-webkit-scrollbar-thumb{background:#45618c;border-radius:20px;border:2px solid #0b1425}
+.sidebar{min-height:0;overflow-y:auto;overscroll-behavior:contain}
+main{min-height:0;min-width:0}
+.content{min-height:0;overscroll-behavior:contain;scrollbar-gutter:stable}
+.topbar{position:sticky;top:0;z-index:3;gap:12px;min-width:0;backdrop-filter:blur(16px)}
+.top-actions{align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.icon-btn,.small-btn,.primary,.secondary,.channel,.admin-entry{transition:transform .16s ease,filter .16s ease,background .16s ease,border-color .16s ease}
+.icon-btn:hover,.small-btn:hover,.primary:hover,.secondary:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.tile,.event,.site-card,.voice-card,.photo-card,.setting-card,.admin-card{box-shadow:0 8px 26px #00000012;transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease}
+.tile:hover,.event:hover,.site-card:hover,.voice-card:hover,.photo-card:hover{border-color:#5476a8;box-shadow:0 12px 30px #0003}
+.message{min-width:0}
+.message .msg-text{line-height:1.55}
+.composer{position:sticky;bottom:0;z-index:2;backdrop-filter:blur(14px);box-shadow:0 -8px 24px #0002}
+.composer input{font-size:16px}
+.photo-card img{max-width:100%}
+.modal-backdrop,.admin-overlay,#settingsOverlay{overscroll-behavior:contain}
+.login-box,.modal,.settings-panel,.admin-card{backdrop-filter:blur(16px)}
+.profile-settings-gear{flex-shrink:0}
+#settingsOverlay .settings-panel{scrollbar-gutter:stable}
+@media(max-width:900px){
+ .app{grid-template-columns:220px minmax(0,1fr)}
+ .rightbar{display:none}
+ .content{padding:18px}
+ .topbar{padding:0 16px}
+}
+@media(max-width:680px){
+ body{overflow-x:hidden}
+ .app{min-height:100dvh}
+ main{height:100dvh;min-height:0}
+ .sidebar{height:100dvh;max-height:100dvh;padding-top:max(14px,env(safe-area-inset-top));padding-bottom:max(14px,env(safe-area-inset-bottom))}
+ .topbar{height:auto;min-height:58px;padding:8px 11px;flex-wrap:wrap}
+ .channel-heading{font-size:15px;min-width:0}
+ .top-actions{gap:5px}
+ .icon-btn{padding:7px 9px;font-size:12px}
+ .content{padding:13px 11px calc(14px + env(safe-area-inset-bottom))}
+ .chat-layout{min-height:0}
+ .messages{min-height:180px;gap:12px}
+ .composer{padding:7px;gap:6px;margin-bottom:env(safe-area-inset-bottom)}
+ .composer input{min-height:40px}
+ .welcome{margin-bottom:15px}
+ .section-head{gap:8px;flex-wrap:wrap}
+ .admin-table{min-width:560px}
+}
+@media(max-width:390px){
+ .topbar{align-items:flex-start}
+ .top-actions{width:100%;justify-content:flex-end}
+ .tiles{gap:8px}
+ .tile{padding:11px;min-height:90px}
+ .message{gap:8px}
+ .message .avatar{flex-basis:32px;width:32px;height:32px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+body.pc-reduced-motion *,body.pc-reduced-motion *::before,body.pc-reduced-motion *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+body.pc-high-contrast{--line:#8298ba;--muted:#c5d2e6}
+body.pc-high-contrast .muted,body.pc-high-contrast .setting-note,body.pc-high-contrast .event p{color:#d5e0f1}
+
 </style>
 </head>
 <body>
