@@ -780,6 +780,10 @@ main{min-width:0;min-height:0}
   .sidebar{transition:none}
 }
 
+
+/* Journal des nouveautés : lecture persistante, propre et responsive */
+.updates-journal-list{display:grid;gap:14px;margin:18px 0}.updates-entry{background:rgba(8,19,38,.68);border:1px solid #45618c;border-radius:13px;padding:16px;min-width:0}.updates-entry h3{margin:13px 0 5px;font-size:15px}.updates-entry p{margin:5px 0;color:#d0daea;font-size:13px;line-height:1.65}.updates-entry .updates-purpose{padding:9px 11px;margin-top:9px;border-left:3px solid var(--red);background:#ffffff09;border-radius:0 8px 8px 0}.updates-entry .update-version{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.updates-entry .update-version span{font-size:10px;color:#b9c9e2;background:#263b5d;border-radius:20px;padding:4px 8px}.updates-room-count{margin-left:auto}.updates-dot.is-read{display:none!important}@media(max-width:600px){.updates-entry{padding:12px}.updates-entry p{font-size:12px}#updatesOverlay .updates-panel{padding:16px 12px}}
+
 </style>
 
 <style id="paris-connect-login-final">
@@ -1006,6 +1010,7 @@ html body .login-paris-bottom{right:clamp(28px,6vw,96px)!important;bottom:clamp(
   <nav>
     <div class="group-title">ACCUEIL</div>
     <button class="channel active" data-room="accueil"><span class="ico">🏙️</span> Accueil</button>
+     <button class="channel" data-room="nouveautes"><span class="ico">🆕</span> Nouveautés <span class="count updates-room-count" id="updatesRoomCount">NEW</span></button>
     <button class="channel" data-room="general"><span class="ico">💬</span> général</button>
     <button class="channel" data-room="annonces"><span class="ico">📢</span> salon-annonces</button>
     <div class="group-title">LA VIE PARISIENNE</div>
@@ -1174,16 +1179,15 @@ html body .login-paris-bottom{right:clamp(28px,6vw,96px)!important;bottom:clamp(
   <button type="button" class="close" id="closeUpdates" aria-label="Fermer">×</button>
   <div class="eyebrow">JOURNAL DES AMÉLIORATIONS</div>
   <h2 id="updatesTitle">🔔 PARIS CONNECT — Nouveautés</h2>
-  <p class="muted">Retrouve ici toutes les nouveautés du site. Ouvre ce journal depuis le bouton « Nouveautés ».</p>
-  <div class="update-version"><strong>Version 1.10.0</strong><span>Mobile & profil</span></div>
-  <ul class="updates-list">
-   <li><strong>📱 Mode téléphone :</strong> interface optimisée pour les écrans mobiles et utilisation verticale privilégiée.</li>
-   <li><strong>⚙️ Paramètres du profil :</strong> accès direct depuis la roue située en bas à gauche, à côté du pseudo.</li>
-   <li><strong>👤 Profil centralisé :</strong> avatar, couleur, statut, présentation, informations personnelles et confidentialité regroupés dans les paramètres.</li>
-   <li><strong>🔧 Connexion :</strong> correction de l'initialisation du formulaire de connexion.</li>
-   <li><strong>🎨 Paramètres :</strong> un accès unique aux réglages du site depuis le bouton Paramètres.</li>
-  </ul>
-  <button type="button" class="primary" id="ackUpdates">J'ai lu les nouveautés</button>
+  <p class="muted">La pastille s’efface dès que tu ouvres ce journal. Toutes les annonces restent consultables ici et dans le salon 🆕 Nouveautés, jusqu’à la prochaine mise à jour.</p>
+  <div class="updates-journal-list">
+   <article class="updates-entry"><div class="update-version"><strong>Version 1.11.0 · Navigation mobile</strong><span>Dernière mise à jour</span></div><h3>📱 Navigation sur téléphone</h3><p>Menu latéral adapté aux petits écrans : ouverture avec ☰, fermeture avec ✕, toucher à l’extérieur ou Échap. Le menu se referme après le choix d’un salon.</p><p class="updates-purpose"><b>À quoi ça sert ?</b> Accéder plus facilement à tous les salons depuis un téléphone.</p></article>
+   <article class="updates-entry"><div class="update-version"><strong>Version 1.10.0 · Affichage mobile et profil</strong><span>Interface</span></div><h3>📱 Téléphones et tablettes</h3><p>Pages, cartes, images, formulaires, fenêtres et contenus larges ajustés à la taille de l’écran.</p><p class="updates-purpose"><b>À quoi ça sert ?</b> Lire et utiliser le site sans zoomer constamment.</p><h3>⚙️ Paramètres regroupés</h3><p>Accès unique aux réglages du site et aux réglages des salons ; préférences de profil accessibles près du pseudo.</p><p class="updates-purpose"><b>À quoi ça sert ?</b> Retrouver les réglages du compte, de l’apparence et des notifications.</p><h3>🔐 Connexion</h3><p>Corrections de l’écran de connexion et de l’ouverture du panneau Paramètres.</p><p class="updates-purpose"><b>À quoi ça sert ?</b> Faciliter l’accès au site et aux réglages.</p></article>
+   <article class="updates-entry"><div class="update-version"><strong>Version 1.9.0 · Médias et culture PSG</strong><span>Salons</span></div><h3>🎬 Médias et vidéos</h3><p>Liens vers les comptes officiels PSG : YouTube, TikTok, Instagram, X, Facebook, Twitch et autres plateformes.</p><p class="updates-purpose"><b>À quoi ça sert ?</b> Retrouver les vidéos, interviews, résumés, coulisses, photos et publications du PSG au même endroit. Les posts restent sur les plateformes officielles.</p><h3>🎭 Culture et événements</h3><p>Événements PSG, matchs, visites, supporters clubs, actions communautaires et commerces, avec distinction entre enseignes officielles et indépendantes.</p><p class="updates-purpose"><b>À quoi ça sert ?</b> Repérer des sorties et adresses autour du PSG.</p><h3>🛍️ Commerce et cultures</h3><p>Monuments emblématiques de Paris et lieux/commerces utiles aux supporters, avec liens pratiques.</p><p class="updates-purpose"><b>À quoi ça sert ?</b> Découvrir Paris et préparer des sorties.</p></article>
+   <article class="updates-entry"><div class="update-version"><strong>Version 1.8.0 · Billets PSG</strong><span>Bons plans</span></div><h3>🎟️ Bons plans billets PSG masculin</h3><p>Billetterie officielle, Ticketplace, matchs de l’équipe masculine et conseils de prudence pour les reventes entre particuliers.</p><p class="updates-purpose"><b>À quoi ça sert ?</b> Trouver les circuits de vente à vérifier avant achat. Les annonces privées ne sont pas vérifiées par PARIS CONNECT.</p></article>
+   <article class="updates-entry"><div class="update-version"><strong>Version 1.7.0 · Météo</strong><span>Vie quotidienne</span></div><h3>🌦️ Météo et vie quotidienne</h3><p>Conditions météo à Paris et prévisions sur sept jours, avec actualisation manuelle et périodique lorsque le salon est ouvert.</p><p class="updates-purpose"><b>À quoi ça sert ?</b> Préparer ses sorties et déplacements.</p></article>
+  </div>
+  <button type="button" class="primary" id="ackUpdates">Fermer le journal · J’ai compris</button>
  </div>
 </div>
 
@@ -1282,7 +1286,7 @@ window.parisSupabaseReady=new Promise((resolve,reject)=>{const start=()=>{if(!wi
 </script>
 <script>
 const roomInfo={
- accueil:["🏙️ Accueil","Bienvenue chez toi"],general:["💬 général","Le grand salon où tout le monde se retrouve"],annonces:["📢 Salon annonces","Les informations et annonces importantes de PARIS CONNECT"],psg:["🔴 actu-psg","Toute l'actualité du Paris Saint-Germain"],psgsocial:["📺 Réseaux","Les réseaux sociaux, chaînes et contenus à partager"],paris:["🗼 vie-parisienne","La vie dans nos quartiers"],sorties:["🍻 sorties-et-rencontres","On se retrouve dans Paris"],bonsplans:["💡 bons-plans","Les bonnes adresses et bons plans"],entraide:["🤝 entraide-paris","Un coup de main entre Parisiens"],commerce:["🛍️ Commerce et cultures","Commerces, artisans, marchés, savoir-faire et cultures de Paris"],culture:["🎭 Culture et événements","Concerts, expositions, spectacles, festivals et événements parisiens"],meteo:["🌦️ Météo et vie quotidienne","Ce salon est pour vous montrer la météo sur paris"],transports:["🚆 Transports et déplacements","Les déplacements du Paris Saint-Germain pour ses rencontres : destination, trajet et moyen de transport pour rejoindre le stade où le club joue."],photos:["📸 Salon photo","Partage tes photos avec la communauté"],sites:["🌐 Nouveaux sites","Les sites et projets web à découvrir"],tech:["🧑‍💻 Tech et gaming","Tech, jeux vidéo et discussions numériques"],medias:["🎬 Médias et vidéos","Partage des vidéos, reportages, médias et contenus à regarder"],creations:["🎨 Vos créations","Montre ce que tu fabriques"],vocalgeneral:["🍻 L'apéro parisien","Salon vocal · discussions conviviales entre Parisiens"],vocalpsg:["🌙 Discussions nocturnes","Salon vocal · discussions en soirée et tard dans la nuit"],vocalchill:["🎵 Musique entre Parisiens","Salon vocal · musique et découvertes musicales"],equipecontact:["🛡️ Contact la modération","Échange avec l'équipe de modération. Pour un signalement urgent, utilise le salon dédié."],equipeidees:["💡 Suggestions et idées","Propose tes idées pour améliorer PARIS CONNECT."],equipeprobleme:["🚩 Signaler un problème","Décris le problème rencontré et les étapes pour le reproduire. Évite de publier des informations personnelles."]};
+ accueil:["🏙️ Accueil","Bienvenue chez toi"],nouveautes:["🆕 Nouveautés","Historique des améliorations : ce qui a été ajouté dans les salons et à quoi cela sert"],general:["💬 général","Le grand salon où tout le monde se retrouve"],annonces:["📢 Salon annonces","Les informations et annonces importantes de PARIS CONNECT"],psg:["🔴 actu-psg","Toute l'actualité du Paris Saint-Germain"],psgsocial:["📺 Réseaux","Les réseaux sociaux, chaînes et contenus à partager"],paris:["🗼 vie-parisienne","La vie dans nos quartiers"],sorties:["🍻 sorties-et-rencontres","On se retrouve dans Paris"],bonsplans:["💡 bons-plans","Les bonnes adresses et bons plans"],entraide:["🤝 entraide-paris","Un coup de main entre Parisiens"],commerce:["🛍️ Commerce et cultures","Commerces, artisans, marchés, savoir-faire et cultures de Paris"],culture:["🎭 Culture et événements","Concerts, expositions, spectacles, festivals et événements parisiens"],meteo:["🌦️ Météo et vie quotidienne","Ce salon est pour vous montrer la météo sur paris"],transports:["🚆 Transports et déplacements","Les déplacements du Paris Saint-Germain pour ses rencontres : destination, trajet et moyen de transport pour rejoindre le stade où le club joue."],photos:["📸 Salon photo","Partage tes photos avec la communauté"],sites:["🌐 Nouveaux sites","Les sites et projets web à découvrir"],tech:["🧑‍💻 Tech et gaming","Tech, jeux vidéo et discussions numériques"],medias:["🎬 Médias et vidéos","Partage des vidéos, reportages, médias et contenus à regarder"],creations:["🎨 Vos créations","Montre ce que tu fabriques"],vocalgeneral:["🍻 L'apéro parisien","Salon vocal · discussions conviviales entre Parisiens"],vocalpsg:["🌙 Discussions nocturnes","Salon vocal · discussions en soirée et tard dans la nuit"],vocalchill:["🎵 Musique entre Parisiens","Salon vocal · musique et découvertes musicales"],equipecontact:["🛡️ Contact la modération","Échange avec l'équipe de modération. Pour un signalement urgent, utilise le salon dédié."],equipeidees:["💡 Suggestions et idées","Propose tes idées pour améliorer PARIS CONNECT."],equipeprobleme:["🚩 Signaler un problème","Décris le problème rencontré et les étapes pour le reproduire. Évite de publier des informations personnelles."]};
 const seed={
  sites:[
   ["Paris Connect","PC","🔗 Sites à découvrir : https://ftsportlive.github.io/FTlive/ · https://www.fctv33go.study/fr?_simv=1",""],
@@ -1323,9 +1327,9 @@ function setUnread(v){localStorage.setItem(unreadKey,JSON.stringify(v));updateUn
 function updateUnreadBadges(){const unread=getUnread();document.querySelectorAll(".channel").forEach(btn=>{const n=Number(unread[btn.dataset.room]||0);let badge=btn.querySelector(".count");if(n>0){if(!badge){badge=document.createElement("span");badge.className="count";btn.appendChild(badge)}badge.textContent=n>99?"99+":String(n)}else if(badge)badge.remove()})}
 function clearUnread(room){const u=getUnread();delete u[room];setUnread(u)}
 
-const APP_VERSION="1.10.0";
+const APP_VERSION="1.11.0";
 const ROOM_MENTION_ALL=["psg","psgsocial","sorties","general","annonces"];
-const ROOM_LABELS={accueil:"Accueil",general:"Général",annonces:"Salon annonces",psg:"Actu PSG",psgsocial:"Réseaux",paris:"Vie parisienne",sorties:"Sorties et rencontres",bonsplans:"Bons plans",entraide:"Entraide Paris",commerce:"Commerce et cultures",culture:"Culture et événements",meteo:"Météo et vie quotidienne",transports:"Transports et déplacements",photos:"Salon photo",sites:"Nouveaux sites",tech:"Tech et gaming",medias:"Médias et vidéos",creations:"Vos créations",vocalgeneral:"L'apéro parisien",vocalpsg:"Discussions nocturnes",vocalchill:"Musique entre Parisiens",equipecontact:"Contact la modération",equipeidees:"Suggestions et idées",equipeprobleme:"Signaler un problème"};
+const ROOM_LABELS={accueil:"Accueil",nouveautes:"Nouveautés",general:"Général",annonces:"Salon annonces",psg:"Actu PSG",psgsocial:"Réseaux",paris:"Vie parisienne",sorties:"Sorties et rencontres",bonsplans:"Bons plans",entraide:"Entraide Paris",commerce:"Commerce et cultures",culture:"Culture et événements",meteo:"Météo et vie quotidienne",transports:"Transports et déplacements",photos:"Salon photo",sites:"Nouveaux sites",tech:"Tech et gaming",medias:"Médias et vidéos",creations:"Vos créations",vocalgeneral:"L'apéro parisien",vocalpsg:"Discussions nocturnes",vocalchill:"Musique entre Parisiens",equipecontact:"Contact la modération",equipeidees:"Suggestions et idées",equipeprobleme:"Signaler un problème"};
 function getRoomModes(){return prefs.roomNotificationModes||{}}
 function saveRoomNotification(room,mode){const modes={...getRoomModes(),[room]:mode};prefs={...prefs,roomNotificationModes:modes};try{localStorage.setItem(prefKey,JSON.stringify(prefs));}catch(e){toast("Enregistrement impossible sur cet appareil.");}const status=document.getElementById("roomSettingsSaved");if(status)status.textContent="✓ Enregistré automatiquement · "+new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});}
 function renderCurrentRoomSettings(){const picker=document.getElementById("roomSettingsPicker"),detail=document.getElementById("roomSettingsDetail");if(!picker||!detail)return;const room=picker.value||active||"general",mode=roomMode(room);detail.innerHTML='<div class="setting-card"><strong>'+escapeHTML(ROOM_LABELS[room]||room)+'</strong><p class="setting-note">Comment veux-tu être averti dans ce salon ?</p><label for="roomNotifMode">🔔 Niveau de notification</label><select id="roomNotifMode" style="width:100%"><option value="all">🔔 Tous les nouveaux messages</option><option value="mentions">🏷️ Mentions uniquement</option><option value="silent">🔕 Silencieuses · pastille non lue uniquement</option><option value="off">🚫 Aucune notification · salon ignoré</option></select><p class="setting-note">Le réglage s’applique uniquement à ce salon et s’enregistre dès que tu le modifies.</p></div>';const select=document.getElementById("roomNotifMode");select.value=mode;select.onchange=()=>saveRoomNotification(room,select.value);}
@@ -1354,16 +1358,16 @@ function notifyRoomMessage(room,text,pseudo){
 
 function initUpdateNotifications(){
  const key="pc_updates_seen_"+currentPseudo().toLowerCase();
- const dot=document.getElementById("updatesDot"),overlay=document.getElementById("updatesOverlay");
- const seen=localStorage.getItem(key)===APP_VERSION;
- dot?.classList.toggle("is-read",seen);
- function markRead(){localStorage.setItem(key,APP_VERSION);dot?.classList.add("is-read");overlay.style.display="none";}
- document.getElementById("openUpdates")?.addEventListener("click",()=>{overlay.style.display="grid";markRead();});
+ const dot=document.getElementById("updatesDot"),roomBadge=document.getElementById("updatesRoomCount"),overlay=document.getElementById("updatesOverlay");
+ function paint(){const seen=localStorage.getItem(key)===APP_VERSION;dot?.classList.toggle("is-read",seen);if(roomBadge)roomBadge.style.display=seen?"none":"inline-block";}
+ function markRead(){localStorage.setItem(key,APP_VERSION);paint();}
+ function openJournal(){overlay.style.display="grid";markRead();}
+ document.getElementById("openUpdates")?.addEventListener("click",openJournal);
  document.getElementById("closeUpdates")?.addEventListener("click",()=>{overlay.style.display="none";});
- document.getElementById("ackUpdates")?.addEventListener("click",markRead);
+ document.getElementById("ackUpdates")?.addEventListener("click",()=>{markRead();overlay.style.display="none";});
  overlay?.addEventListener("click",e=>{if(e.target===overlay)overlay.style.display="none";});
+ paint();
 }
-
 
 const PHOTO_DB="parisConnectPhotoGallery",PHOTO_STORE="posts";
 function openPhotoDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(PHOTO_DB,1);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains(PHOTO_STORE))req.result.createObjectStore(PHOTO_STORE,{keyPath:"id"});};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}
@@ -1437,7 +1441,17 @@ function render(){
  let info=roomInfo[active];document.getElementById("heading").innerHTML=info[0]+" <span>"+info[1]+"</span>";
  const c=document.getElementById("content");
  if(renderTeamPSGRoom(active,c))return;
- if(active==="meteo"){renderParisWeather(c);return;}
+ if(active==="nouveautes"){c.innerHTML=`
+   <div class="chat-intro"><h2>🆕 Journal des nouveautés PARIS CONNECT</h2><div class="muted">Toutes les améliorations du site, classées par version et par thème. Tu peux revenir lire ces informations à tout moment.</div></div>
+   <div class="paris-banner"><strong>🔔 UNE MISE À JOUR, UNE TRACE</strong><div>La pastille de notification disparaît après ouverture du journal. Le contenu reste disponible dans ce salon jusqu’à la prochaine mise à jour.</div></div>
+   <div class="updates-journal-list">
+    <article class="updates-entry"><div class="update-version"><strong>Version 1.11.0 · Navigation mobile</strong><span>Dernière mise à jour</span></div><h3>📱 Navigation sur téléphone</h3><p>Menu latéral adapté aux petits écrans : ouverture avec ☰, fermeture avec ✕, toucher à l’extérieur ou Échap. Le menu se referme après le choix d’un salon.</p><p class="updates-purpose"><b>À quoi ça sert ?</b> Accéder plus facilement à tous les salons depuis un téléphone.</p></article>
+    <article class="updates-entry"><div class="update-version"><strong>Version 1.10.0 · Affichage mobile et profil</strong><span>Interface</span></div><h3>📱 Téléphones et tablettes</h3><p>Pages, cartes, images, formulaires, fenêtres et contenus larges ajustés à la taille de l’écran.</p><p class="updates-purpose"><b>À quoi ça sert ?</b> Lire et utiliser le site sans zoomer constamment.</p><h3>⚙️ Paramètres regroupés</h3><p>Accès unique aux réglages du site et accès aux réglages des salons ; préférences de profil accessibles près du pseudo.</p><p class="updates-purpose"><b>À quoi ça sert ?</b> Retrouver rapidement les réglages du compte, de l’apparence et des notifications.</p><h3>🔐 Connexion</h3><p>Corrections de l’écran de connexion et de l’ouverture du panneau Paramètres.</p><p class="updates-purpose"><b>À quoi ça sert ?</b> Faciliter l’accès au site et aux réglages.</p></article>
+    <article class="updates-entry"><div class="update-version"><strong>Version 1.9.0 · Médias et culture PSG</strong><span>Salons</span></div><h3>🎬 Médias et vidéos</h3><p>Liens vers les comptes officiels PSG : YouTube, TikTok, Instagram, X, Facebook, Twitch et autres plateformes.</p><p class="updates-purpose"><b>À quoi ça sert ?</b> Retrouver les vidéos, interviews, résumés, coulisses, photos et publications du PSG au même endroit. Les posts restent sur les plateformes officielles.</p><h3>🎭 Culture et événements</h3><p>Événements PSG, matchs, visites, supporters clubs, actions communautaires et commerces, avec distinction entre enseignes officielles et indépendantes.</p><p class="updates-purpose"><b>À quoi ça sert ?</b> Repérer des sorties et adresses autour du PSG.</p><h3>🛍️ Commerce et cultures</h3><p>Monuments emblématiques de Paris et lieux/commerces utiles aux supporters, avec liens pratiques.</p><p class="updates-purpose"><b>À quoi ça sert ?</b> Découvrir Paris et préparer des sorties.</p></article>
+    <article class="updates-entry"><div class="update-version"><strong>Version 1.8.0 · Billets PSG</strong><span>Bons plans</span></div><h3>🎟️ Bons plans billets PSG masculin</h3><p>Billetterie officielle, Ticketplace, matchs de l’équipe masculine et conseils de prudence pour les reventes entre particuliers.</p><p class="updates-purpose"><b>À quoi ça sert ?</b> Trouver les circuits de vente à vérifier avant achat. Les annonces privées ne sont pas vérifiées par PARIS CONNECT.</p></article>
+    <article class="updates-entry"><div class="update-version"><strong>Version 1.7.0 · Météo</strong><span>Vie quotidienne</span></div><h3>🌦️ Météo et vie quotidienne</h3><p>Conditions météo à Paris et prévisions sur sept jours, avec actualisation manuelle et périodique lorsque le salon est ouvert.</p><p class="updates-purpose"><b>À quoi ça sert ?</b> Préparer ses sorties et déplacements.</p></article>
+   </div>`;return;}
+  if(active==="meteo"){renderParisWeather(c);return;}
  if(active==="accueil"){c.innerHTML=`
  <div class="welcome"><div class="eyebrow">🇫🇷 LE RENDEZ-VOUS DES GENS D'ICI</div><h1>Paris, c'est nous.<br>Et ça se passe ici.</h1><p>Un espace pour les Parisiens : discuter, suivre le PSG, partager ses bons plans, découvrir des sites et se retrouver en vocal.</p><button class="primary" onclick="switchRoom('general')">Rejoindre la discussion →</button> <button class="secondary" onclick="switchRoom('sites')">Découvrir les sites</button></div>
  <div class="paris-banner"><strong>🔴🔵 FIER D’ÊTRE PARISIEN · PARIS EST MAGIQUE</strong><div>Notre ville, nos couleurs, notre passion.</div></div>
