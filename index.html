@@ -1357,10 +1357,11 @@ function notifyRoomMessage(room,text,pseudo){
 // Initialisation des préférences après déclaration du formulaire de connexion (plus bas).
 
 function initUpdateNotifications(){
- const key="pc_updates_seen_"+currentPseudo().toLowerCase();
+ const getKey=()=>"pc_updates_seen_"+currentPseudo().toLowerCase();
  const dot=document.getElementById("updatesDot"),roomBadge=document.getElementById("updatesRoomCount"),overlay=document.getElementById("updatesOverlay");
- function paint(){const seen=localStorage.getItem(key)===APP_VERSION;dot?.classList.toggle("is-read",seen);if(roomBadge)roomBadge.style.display=seen?"none":"inline-block";}
- function markRead(){localStorage.setItem(key,APP_VERSION);paint();}
+ function paint(){const seen=localStorage.getItem(getKey())===APP_VERSION;dot?.classList.toggle("is-read",seen);if(roomBadge)roomBadge.style.display=seen?"none":"inline-block";}
+ function markRead(){localStorage.setItem(getKey(),APP_VERSION);paint();}
+ window.markParisUpdatesRead=markRead;
  function openJournal(){overlay.style.display="grid";markRead();}
  document.getElementById("openUpdates")?.addEventListener("click",openJournal);
  document.getElementById("closeUpdates")?.addEventListener("click",()=>{overlay.style.display="none";});
@@ -1706,7 +1707,7 @@ function messageHTML(m,kind,index,room){
  const body=escapeHTML(m[2]).replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener noreferrer" style="color:#9fc0ff;text-decoration:underline">$1</a>').replace(/\n/g,"<br>");
  return '<div class="message"><div class="avatar" style="background:'+(colors[m[1]]||"#536987")+'">'+escapeHTML(m[1])+'</div><div style="flex:1;min-width:0"><div class="msg-meta"><strong style="'+nameStyle+'">'+escapeHTML(m[0])+'</strong> <span class="team-tag">'+escapeHTML(team)+'</span><time>'+escapeHTML(m[3]||"")+'</time><button type="button" data-delete-message data-room="'+room+'" data-kind="'+kind+'" data-index="'+index+'" style="margin-left:10px;background:transparent;border:0;color:#ff8793;font-size:11px;cursor:pointer">Supprimer</button></div><div class="msg-text">'+body+'</div></div></div>';
 }
-function switchRoom(r){active=r;clearUnread(r);render();closeMobileNavigation();}
+function switchRoom(r){active=r;clearUnread(r);if(r==="nouveautes")window.markParisUpdatesRead?.();render();closeMobileNavigation();}
 // Navigation des salons : délégation d'événement robuste (desktop et mobile).
 document.querySelectorAll(".channel").forEach(b=>b.removeAttribute("onclick"));
 document.addEventListener("click",event=>{
