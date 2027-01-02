@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800">
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#06142e"/><stop offset=".52" stop-color="#123d79"/><stop offset="1" stop-color="#071126"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#ed334d" stop-opacity=".75"/><stop offset="1" stop-color="#ed334d" stop-opacity="0"/></radialGradient>
+ <linearGradient id="edge" x2="1"><stop stop-color="#ed334d"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#3987ff"/></linearGradient>
+</defs>
+<rect width="1200" height="800" rx="38" fill="url(#bg)"/>
+<circle cx="1020" cy="90" r="330" fill="url(#glow)"/>
+<path d="M0 430 Q300 330 600 420 T1200 390 V800 H0Z" fill="#071a38" opacity=".8"/>
+<path d="M0 500 Q300 400 600 500 T1200 470" fill="none" stroke="#5aa2ff" stroke-width="5" opacity=".3"/>
+<g fill="#fff" opacity=".18"><path d="M0 350h1200v8H0z"/><path d="M0 380h1200v3H0z"/></g>
+<g fill="#ed334d"><path d="M0 95 L175 40 L125 175 L0 215Z"/><path d="M1200 95 L1025 40 L1075 175 L1200 215Z"/></g>
+<g transform="translate(960 240)" fill="none" stroke="#d9eaff" stroke-width="9" opacity=".9"><path d="M0 360 L95 0 L190 360 M42 195H148 M25 270H165 M60 120H130 M0 360H190 M95 0L75 360 M95 0L115 360"/></g>
+<g fill="#fff" font-family="Arial,sans-serif"><text x="65" y="115" font-size="54" font-weight="900" letter-spacing="5">PARIS CONNECT</text><text x="68" y="165" font-size="25" letter-spacing="12">CARTE SUPPORTER</text><text x="600" y="270" text-anchor="middle" font-size="62" font-weight="900">ICI C’EST PARIS</text><text x="600" y="330" text-anchor="middle" font-size="23" letter-spacing="10">LA PASSION NOUS RASSEMBLE</text><text x="65" y="695" font-size="28" font-weight="700" letter-spacing="5">SUPPORTER PARISIEN</text><text x="1135" y="695" text-anchor="end" font-size="22" letter-spacing="3">PARIS • DEPUIS TOUJOURS</text></g>
+<g transform="translate(68 230)"><rect width="420" height="350" rx="26" fill="#07152d" stroke="#d8e8ff" stroke-width="5"/><circle cx="210" cy="145" r="92" fill="#123d79" stroke="#ed334d" stroke-width="8"/><path d="M210 65 L165 205 H255Z" fill="#fff"/><path d="M210 90 L187 205 H233Z" fill="#ed334d"/><path d="M80 270 Q210 205 340 270 V325 H80Z" fill="#ed334d" opacity=".85"/><text x="210" y="315" text-anchor="middle" fill="#fff" font-family="Arial" font-size="22" font-weight="700" letter-spacing="4">MON CLUB • MA VILLE</text></g>
+<g fill="#fff" font-family="Arial,sans-serif"><text x="555" y="420" font-size="24" letter-spacing="3">PSEUDO DU SUPPORTER</text><rect x="550" y="440" width="520" height="5" rx="2" fill="url(#edge)"/><text x="555" y="515" font-size="30" font-weight="700">SUPPORTER PSG</text><text x="555" y="570" font-size="21" opacity=".8">FIER • PASSIONNÉ • PARISIEN</text></g>
+<rect x="18" y="18" width="1164" height="764" rx="30" fill="none" stroke="url(#edge)" stroke-width="7"/>
+</svg>
